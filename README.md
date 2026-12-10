@@ -26,6 +26,7 @@
 
 | 回 | 講義日 | テーマ | ファイル |
 |---|---|---|---|
+| 後期 第10回 | 2026-12-15 | 米国の利上げ、政策金利と市場金利、金利・為替・株価 | [HTML](lectures/lecture_20261215.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/lectures/lecture_20261215.html) |
 | 後期 第9回 | 2026-12-08 | テスラとスペースXの合併、AI産業、ゼミの運用ルール | [HTML](lectures/lecture_20261208.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/lectures/lecture_20261208.html) |
 | 後期 第8回 | 2026-11-24 | APEC後の世界、台湾・イラン・AI・宇宙、日本株、2027年の投資見通し、ゼミのポートフォリオ | [HTML](lectures/lecture_20261124.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/lectures/lecture_20261124.html) |
 | 後期 第7回 | 2026-11-17 | APEC・米中ロ首脳会談、日米株式市場、IBM、ソフトバンクグループ、AI資本、NVIDIAショック、四季報の12銘柄 | [HTML](lectures/lecture_20261117.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/lectures/lecture_20261117.html) |
