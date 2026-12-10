@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>講義資料 後期 第10回｜2026年12月15日 米国の利上げ、政策金利と市場金利、金利・為替・株価の関係</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#14181f; --ink2:#3f4855; --ink3:#6b7686;
+  --line:#dfe3ea; --line2:#eef1f5;
+  --macro:#1c6fd4; --macro-bg:#e8f1fd;
+  --corp:#b8480f; --corp-bg:#fdeee6;
+  --bridge:#0e7c66; --bridge-bg:#e4f4f0;
+  --word:#6b3fb5; --word-bg:#f0eafb;
+  --up:#0f7a4d; --down:#c02626;
+  --accent:#14181f;
+  --q-bg:#fbf7e8; --q-line:#e0cf94;
+  --note-bg:#f1f3f7;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1116; --panel:#161b23; --ink:#e8ecf2; --ink2:#b6c0cd; --ink3:#8a95a4;
+    --line:#2a323d; --line2:#212832;
+    --macro:#6fb2ff; --macro-bg:#132539;
+    --corp:#ff9c66; --corp-bg:#331e12;
+    --bridge:#5fd6bb; --bridge-bg:#0f2a26;
+    --word:#c3a6f5; --word-bg:#241a36;
+    --up:#4fc98a; --down:#ff7b7b;
+    --accent:#e8ecf2;
+    --q-bg:#221f14; --q-line:#4a422a;
+    --note-bg:#1b212a;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; padding:0; background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px; margin:0 auto; padding:22px 22px 80px;}
+.backlink{display:inline-block; font-size:13px; font-weight:700; color:var(--ink3); text-decoration:none; margin-bottom:10px;}
+.backlink:hover{color:var(--macro);}
+
+/* ---------- シリーズナビ ---------- */
+.snav{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px;}
+.snav a, .snav span{
+  font-size:12.5px; font-weight:700; text-decoration:none; padding:6px 12px;
+  border:1px solid var(--line); border-radius:999px; background:var(--panel); color:var(--ink2);
+  white-space:nowrap;
+}
+.snav a:hover{border-color:var(--macro); color:var(--macro);}
+.snav .cur{background:var(--accent); color:var(--bg); border-color:var(--accent);}
+.snav .lbl{border:none; background:none; color:var(--ink3); padding:6px 2px; letter-spacing:.08em; font-size:11.5px;}
+
+/* ---------- header ---------- */
+header.masthead{
+  background:var(--panel); border:1px solid var(--line); border-radius:14px;
+  padding:26px 28px; margin-bottom:22px; border-top:6px solid var(--accent);
+}
+.vol{font-size:13px; letter-spacing:.18em; color:var(--ink3); font-weight:700;}
+h1.title{font-size:32px; line-height:1.3; margin:6px 0 14px; letter-spacing:.01em;}
+.meta{display:flex; flex-wrap:wrap; gap:10px 26px; font-size:14px; color:var(--ink2); border-top:1px solid var(--line2); padding-top:14px;}
+.meta b{color:var(--ink); font-weight:700;}
+.lede{margin-top:18px; padding:16px 18px; background:var(--note-bg); border-radius:10px; font-size:16.5px; line-height:1.9; color:var(--ink);}
+.lede strong{border-bottom:2px solid var(--macro); padding-bottom:1px;}
+
+nav.toc{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 24px; margin-bottom:22px;}
+nav.toc h2{font-size:15px; margin:0 0 12px; letter-spacing:.06em; color:var(--ink3);}
+nav.toc ol{margin:0; padding-left:1.4em; font-size:15px;}
+nav.toc li{margin-bottom:6px;}
+nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line);}
+nav.toc a:hover{color:var(--macro); border-bottom-color:var(--macro);}
+nav.toc .s{color:var(--ink3); font-size:13.5px;}
+
+section.topic{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px 28px 28px; margin-bottom:22px;}
+.badge{display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.08em; padding:4px 12px; border-radius:999px; margin-bottom:10px;}
+.badge.macro{background:var(--macro-bg); color:var(--macro);}
+.badge.corp{background:var(--corp-bg); color:var(--corp);}
+.badge.bridge{background:var(--bridge-bg); color:var(--bridge);}
+.badge.word{background:var(--word-bg); color:var(--word);}
+h2.thead{font-size:25px; line-height:1.45; margin:2px 0 6px; letter-spacing:.01em;}
+.sub{font-size:14.5px; color:var(--ink3); margin:0 0 20px;}
+h3{font-size:16px; margin:26px 0 12px; padding-left:11px; border-left:4px solid var(--accent); line-height:1.5;}
+h4{font-size:14.5px; margin:18px 0 8px; color:var(--ink2); letter-spacing:.04em;}
+ul{padding-left:1.25em;}
+.facts li{margin-bottom:9px;}
+.struct{background:var(--note-bg); border-radius:10px; padding:16px 18px 16px 34px; margin:10px 0;}
+
+/* ---------- KPIタイル ---------- */
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:10px; margin:16px 0 8px;}
+.kpi{border:1px solid var(--line); border-radius:10px; padding:13px 15px; background:var(--bg);}
+.kpi .k{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--ink3); margin-bottom:4px;}
+.kpi .v{font-size:22px; font-weight:800; line-height:1.25; font-variant-numeric:tabular-nums; letter-spacing:-.01em;}
+.kpi .n{font-size:12.5px; color:var(--ink2); line-height:1.6; margin-top:4px;}
+.kpi.m .v{color:var(--macro);} .kpi.c .v{color:var(--corp);} .kpi.g .v{color:var(--bridge);}
+
+.points{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:11px; margin:14px 0 4px;}
+.point{border:1px solid var(--line); border-radius:10px; padding:13px 15px; background:var(--bg);}
+.point .h{font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--macro); margin-bottom:5px;}
+.point.b .h{color:var(--corp);} .point.c .h{color:var(--bridge);}
+.point p{margin:0; font-size:14.5px; line-height:1.7;}
+
+.formula{background:var(--note-bg); border-left:4px solid var(--bridge); border-radius:0 9px 9px 0; padding:13px 17px; margin:12px 0; font-size:15.5px; line-height:2;}
+.formula code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; font-size:14.5px; background:transparent; font-weight:700;}
+.formula .n{display:block; font-size:13.5px; color:var(--ink2); line-height:1.7; margin-top:6px;}
+
+.chain{list-style:none; margin:14px 0 6px; padding:0; counter-reset:ch;}
+.chain li{counter-increment:ch; position:relative; padding:11px 14px 11px 46px; margin-bottom:8px; background:var(--bg); border:1px solid var(--line); border-radius:9px; font-size:14.8px; line-height:1.65;}
+.chain li::before{content:counter(ch); position:absolute; left:13px; top:11px; width:22px; height:22px; border-radius:50%; background:var(--accent); color:var(--bg); font-size:12px; font-weight:800; text-align:center; line-height:22px;}
+.chain li::after{content:"↓"; position:absolute; left:21px; bottom:-9px; font-size:13px; color:var(--ink3); font-weight:800; line-height:1;}
+.chain li:last-child::after{content:"";}
+
+/* ---------- 宿題カード ---------- */
+.hw{border:1px solid var(--line); border-top:5px solid var(--macro); border-radius:12px; padding:20px 22px 22px; margin:16px 0 0; background:var(--bg);}
+.hw.t{border-top-color:var(--corp);}
+.hw.s{border-top-color:var(--bridge);}
+.hwhead{display:flex; flex-wrap:wrap; gap:9px; align-items:baseline; margin-bottom:4px;}
+.team{font-size:12.5px; font-weight:800; letter-spacing:.06em; padding:3px 11px; border-radius:6px; background:var(--macro-bg); color:var(--macro);}
+.hw.t .team{background:var(--corp-bg); color:var(--corp);}
+.hw.s .team{background:var(--bridge-bg); color:var(--bridge);}
+.hwtime{font-size:12.5px; color:var(--ink3); font-weight:700;}
+.hwttl{font-size:19px; font-weight:800; line-height:1.5; margin:2px 0 10px;}
+.hw h4{margin-top:16px;}
+
+/* ---------- 問いリスト ---------- */
+.q{list-style:none; margin:8px 0 0; padding:0; counter-reset:qq;}
+.q>li{counter-increment:qq; position:relative; padding:12px 15px 12px 44px; margin-bottom:8px; background:var(--q-bg); border:1px solid var(--q-line); border-radius:9px; font-size:15px; line-height:1.7;}
+.q>li::before{content:"Q" counter(qq); position:absolute; left:12px; top:12px; font-size:12px; font-weight:800; color:var(--ink3); letter-spacing:.03em;}
+.q>li b{font-weight:800;}
+.q .hint{display:block; margin-top:6px; font-size:13.5px; color:var(--ink2); line-height:1.65;}
+
+.deliv{background:var(--note-bg); border-radius:9px; padding:13px 16px; margin-top:14px; font-size:14px; line-height:1.75;}
+.deliv b{font-weight:800;}
+
+table.calc{width:100%; border-collapse:collapse; font-size:14.5px; margin:12px 0;}
+table.calc th, table.calc td{border-bottom:1px solid var(--line2); padding:8px 10px; text-align:right; vertical-align:top;}
+table.calc th:first-child, table.calc td:first-child{text-align:left;}
+table.calc thead th{border-bottom:2px solid var(--line); font-size:13px; color:var(--ink3); text-align:right;}
+table.calc thead th:first-child{text-align:left;}
+table.calc td.num{font-variant-numeric:tabular-nums;}
+.pos{color:var(--up); font-weight:700;} .neg{color:var(--down); font-weight:700;}
+.tblwrap{overflow-x:auto;}
+
+/* ---------- タイムテーブル ---------- */
+.tl{margin:12px 0 0; padding:0; list-style:none;}
+.tl li{display:flex; gap:14px; padding:9px 0; border-bottom:1px solid var(--line2); font-size:14.5px;}
+.tl .t{flex:0 0 78px; font-weight:800; color:var(--ink3); font-variant-numeric:tabular-nums; font-size:13.5px; padding-top:2px;}
+.tl .c{flex:1;}
+.tl .c b{font-weight:800;}
+
+.views{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-top:12px;}
+.view{border:1px solid var(--line); border-left:4px solid var(--macro); border-radius:8px; padding:13px 15px; background:var(--bg);}
+.view .who{font-size:12.5px; font-weight:800; color:var(--macro); margin-bottom:5px;}
+.view p{margin:0; font-size:14.5px; line-height:1.7;}
+.view.b{border-left-color:var(--corp);} .view.b .who{color:var(--corp);}
+.view.c{border-left-color:var(--bridge);} .view.c .who{color:var(--bridge);}
+
+.gloss dl{margin:0; border-top:1px solid var(--line2);}
+.gloss dt{font-size:15px; font-weight:800; padding:12px 0 0; color:var(--ink);}
+.gloss dt .en{font-size:12.5px; font-weight:700; color:var(--ink3); margin-left:7px;}
+.gloss dd{margin:3px 0 0; padding:0 0 12px; border-bottom:1px solid var(--line2); font-size:14.5px; line-height:1.75; color:var(--ink2);}
+.gloss dd b{color:var(--ink); font-weight:700;}
+.gloss.compact dl{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); column-gap:26px;}
+.gloss.compact dd{font-size:14px;}
+
+.rel{margin-top:16px; font-size:13.5px; color:var(--ink2); background:var(--note-bg); border-radius:8px; padding:11px 15px;}
+.rel b{color:var(--ink);}
+.rel a{color:var(--macro); text-decoration:none; border-bottom:1px solid rgba(120,150,190,.45);}
+.tag{display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:4px; background:var(--note-bg); color:var(--ink3); margin-left:5px; vertical-align:1px;}
+.tag.chk{background:var(--q-bg); color:#8a6d1f; border:1px solid var(--q-line);}
+@media (prefers-color-scheme: dark){ .tag.chk{color:#d9c07a;} }
+
+.src{font-size:13px; color:var(--ink3); margin-top:14px; border-top:1px dashed var(--line); padding-top:11px;}
+.src b{color:var(--ink2); font-weight:700; letter-spacing:.06em; font-size:11.5px;}
+.src ul{margin:6px 0 0; padding-left:1.15em;}
+.src li{margin-bottom:4px; line-height:1.6;}
+.src a{color:var(--macro); text-decoration:none; word-break:break-all;}
+.src a:hover{border-bottom:1px solid var(--macro);}
+
+footer{margin-top:22px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 28px; font-size:13.5px; color:var(--ink2);}
+footer h2{font-size:16px; margin:0 0 10px; color:var(--ink);}
+footer ul{margin:0 0 14px; padding-left:1.25em;}
+footer li{margin-bottom:6px;}
+.next{border-top:1px solid var(--line2); padding-top:13px; font-size:14.5px; color:var(--ink);}
+footer a{color:var(--macro); text-decoration:none; border-bottom:1px solid rgba(120,150,190,.45);}
+
+@media print{
+  body{background:#fff; font-size:10.5pt;}
+  .wrap{max-width:100%; padding:0;}
+  nav.toc, .snav{display:none;}
+  header.masthead, section.topic, footer{border:1px solid #ccc; page-break-inside:avoid; margin-bottom:12px;}
+  a{color:#000 !important;}
+}
+@media (max-width:640px){
+  h1.title{font-size:24px;} h2.thead{font-size:20px;} .hwttl{font-size:17px;}
+  .wrap{padding:14px 13px 50px;}
+  section.topic, header.masthead, nav.toc, footer{padding:18px 16px;}
+  .hw{padding:16px 15px 18px;}
+  .gloss.compact dl{grid-template-columns:1fr;}
+  .tl li{flex-direction:column; gap:2px;}
+}
+</style>
+<style>
+/* ---------- 第3回で追加したパーツ ---------- */
+.scorecard{width:100%; border-collapse:collapse; font-size:14.5px; margin:14px 0 4px;}
+.scorecard th,.scorecard td{border-bottom:1px solid var(--line2); padding:10px; vertical-align:top; text-align:left;}
+.scorecard thead th{border-bottom:2px solid var(--line); font-size:12.5px; color:var(--ink3); letter-spacing:.05em;}
+.scorecard td.h{font-weight:700; color:var(--ink); width:27%;}
+.mark{display:inline-block; font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:5px; white-space:nowrap;}
+.mark.o{background:var(--bridge-bg); color:var(--bridge);}
+.mark.x{background:var(--corp-bg); color:var(--corp);}
+.mark.p{background:var(--q-bg); color:#8a6d1f; border:1px solid var(--q-line);}
+@media (prefers-color-scheme: dark){ .mark.p{color:#d9c07a;} }
+.cal{margin:12px 0 0; padding:0; list-style:none;}
+.cal li{display:flex; gap:14px; padding:10px 0; border-bottom:1px solid var(--line2); font-size:14.5px; align-items:baseline;}
+.cal .d{flex:0 0 96px; font-weight:800; color:var(--macro); font-variant-numeric:tabular-nums; font-size:13.5px;}
+.cal .c{flex:1;}
+.cal li.hot .d{color:var(--corp);}
+.cal li.hot{background:var(--corp-bg); border-radius:8px; padding-left:10px; padding-right:10px; border-bottom-color:transparent;}
+.flow{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 6px; font-size:14px;}
+.flow .n{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:9px 13px; font-weight:700; line-height:1.5;}
+.flow .a{color:var(--ink3); font-weight:800;}
+.callout{background:var(--q-bg); border:1px solid var(--q-line); border-radius:10px; padding:15px 18px; margin:16px 0 4px; font-size:15px; line-height:1.8;}
+.callout b{font-weight:800;}
+.callout .lbl{display:block; font-size:11.5px; font-weight:800; letter-spacing:.09em; color:#8a6d1f; margin-bottom:5px;}
+@media (prefers-color-scheme: dark){ .callout .lbl{color:#d9c07a;} }
+.unsure{font-size:12px; color:var(--ink3); font-weight:700;}
+
+/* ---------- 配布版で追加したパーツ ---------- */
+/* 記入欄（採点表の判定列など。ここは自分で埋める） */
+.fill{display:block; min-height:26px; border:1px dashed var(--q-line); border-radius:6px;
+      background:var(--q-bg); font-size:11.5px; color:#8a6d1f; font-weight:700;
+      padding:4px 8px; text-align:center; letter-spacing:.04em;}
+@media (prefers-color-scheme: dark){ .fill{color:#d9c07a;} }
+.scorecard td.j{width:16%;}
+
+/* 必答／余力 */
+.tagm,.tago{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.08em;
+      padding:2px 8px; border-radius:5px; margin-right:7px; vertical-align:2px; white-space:nowrap;}
+.tagm{background:var(--corp-bg); color:var(--corp); border:1px solid rgba(184,72,15,.35);}
+.tago{background:var(--note-bg); color:var(--ink3); border:1px solid var(--line);}
+
+/* 役割カード */
+.roles{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin:16px 0 6px;}
+.role{border:1px solid var(--line); border-left:4px solid var(--bridge); border-radius:0 10px 10px 0;
+      background:var(--panel); padding:14px 16px;}
+.role .nm{font-size:15.5px; font-weight:800; margin-bottom:2px;}
+.role .rl{font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--bridge); margin-bottom:6px;}
+.role p{margin:0; font-size:13.5px; line-height:1.7; color:var(--ink2);}
+
+/* 出典の格付けタグ */
+.st{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.06em;
+    padding:1px 6px; border-radius:4px; margin-right:6px; vertical-align:1px;}
+.st.p1{background:var(--bridge-bg); color:var(--bridge);}   /* 一次 */
+.st.p2{background:var(--macro-bg); color:var(--macro);}     /* 報道 */
+.st.p3{background:var(--word-bg); color:var(--word);}       /* 解説 */
+.st.p4{background:var(--corp-bg); color:var(--corp);}       /* 二次・要確認 */
+
+/* 空欄の式 */
+.blank{display:inline-block; min-width:84px; border-bottom:2px dashed var(--q-line);
+       text-align:center; color:#8a6d1f; font-weight:800;}
+@media (prefers-color-scheme: dark){ .blank{color:#d9c07a;} }
+</style>
+<style>
+/* ---------- 第4回で追加したパーツ ---------- */
+.promptbox{background:var(--note-bg); border:1px solid var(--line); border-left:4px solid var(--word);
+  border-radius:0 10px 10px 0; padding:15px 17px; margin:12px 0;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  font-size:13px; line-height:1.95; white-space:pre-wrap; word-break:break-word; color:var(--ink);}
+.promptbox .cap{display:block; font-family:inherit; font-size:11.5px; font-weight:800;
+  letter-spacing:.09em; color:var(--word); margin-bottom:8px;}
+.twocol{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin:14px 0 4px;}
+.card{border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:var(--bg);}
+.card .ch{font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--macro); margin-bottom:6px;}
+.card.b .ch{color:var(--corp);} .card.c .ch{color:var(--bridge);} .card.d .ch{color:var(--word);}
+.card p{margin:0; font-size:14.5px; line-height:1.75;}
+.card p+p{margin-top:8px;}
+.quote{border-left:4px solid var(--word); background:var(--word-bg); border-radius:0 9px 9px 0;
+  padding:13px 17px; margin:13px 0; font-size:15px; line-height:1.9;}
+.quote .src2{display:block; font-size:12.5px; color:var(--ink3); font-weight:700; margin-top:7px;}
+table.cmp{width:100%; border-collapse:collapse; font-size:14.5px; margin:14px 0 4px;}
+table.cmp th, table.cmp td{border-bottom:1px solid var(--line2); padding:10px; vertical-align:top; text-align:left;}
+table.cmp thead th{border-bottom:2px solid var(--line); font-size:12.5px; color:var(--ink3); letter-spacing:.05em;}
+table.cmp td.h{font-weight:700; color:var(--ink); width:22%;}
+@media (max-width:640px){ .promptbox{font-size:12px;} }
+</style>
+<style>
+/* ---------- 第5回で追加したパーツ ---------- */
+/* サプライズ表（実績 − 予想） */
+table.surp{width:100%; border-collapse:collapse; font-size:14.5px; margin:14px 0 4px;}
+table.surp th, table.surp td{border-bottom:1px solid var(--line2); padding:9px 10px; text-align:right; vertical-align:top;}
+table.surp th:first-child, table.surp td:first-child{text-align:left;}
+table.surp thead th{border-bottom:2px solid var(--line); font-size:12.5px; color:var(--ink3); letter-spacing:.05em; text-align:right;}
+table.surp thead th:first-child{text-align:left;}
+table.surp td.num{font-variant-numeric:tabular-nums;}
+table.surp td.h{font-weight:700; color:var(--ink); text-align:left;}
+/* 答え合わせカード */
+.ac{border:1px solid var(--line); border-left:4px solid var(--bridge); border-radius:0 10px 10px 0;
+    background:var(--bg); padding:14px 16px; margin-bottom:10px;}
+.ac .qq{font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--ink3); margin-bottom:5px;}
+.ac .aa{font-size:15px; line-height:1.75; margin:0;}
+.ac .aa b{font-weight:800;}
+.ac.miss{border-left-color:var(--corp);}
+.ac.miss .qq{color:var(--corp);}
+/* 時点ラベル（同じ銘柄・違う時点） */
+.snap{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:2px;
+      background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:14px 0 6px;}
+.snap div{background:var(--panel); padding:12px 14px;}
+.snap .w{font-size:11.5px; color:var(--ink3); font-weight:800; letter-spacing:.04em; margin-bottom:4px; line-height:1.45;}
+.snap .r{font-size:19px; font-weight:800; font-variant-numeric:tabular-nums; line-height:1.3;}
+.snap .r.up{color:var(--up);} .snap .r.down{color:var(--down);}
+.snap .z{font-size:12px; color:var(--ink2); margin-top:3px; line-height:1.55;}
+</style>
+<style>
+/* ---------- リードの3点箇条書き（第6回で追加） ---------- */
+/* リードの3点箇条書き */
+.lede ul.three{margin:9px 0 0; padding-left:1.15em; list-style:none;}
+.lede ul.three li{position:relative; margin-bottom:3px; line-height:1.75;}
+.lede ul.three li::before{content:""; position:absolute; left:-0.95em; top:.72em;
+  width:5px; height:5px; border-radius:50%; background:var(--macro);}
+.lede ul.three strong{border-bottom:none; padding-bottom:0;}
+</style>
+<style>
+/* ---------- ポートフォリオ報告・ネットキャッシュ（第5回で追加） ---------- */
+.pf{display:grid; grid-template-columns:repeat(auto-fit,minmax(238px,1fr)); gap:11px; margin:14px 0 6px;}
+.pf a{display:block; border:1px solid var(--line); border-left:4px solid var(--macro);
+      border-radius:0 10px 10px 0; background:var(--bg); padding:13px 15px;
+      text-decoration:none; color:var(--ink);}
+.pf a:hover{border-color:var(--macro);}
+.pf .tm{display:block; font-size:12.5px; font-weight:800; letter-spacing:.06em; color:var(--macro); margin-bottom:4px;}
+.pf .u{display:block; font-size:12.5px; color:var(--ink3); line-height:1.55; word-break:break-all;}
+.pf a.b{border-left-color:var(--corp);} .pf a.b .tm{color:var(--corp);} .pf a.b:hover{border-color:var(--corp);}
+.pf a.c{border-left-color:var(--bridge);} .pf a.c .tm{color:var(--bridge);} .pf a.c:hover{border-color:var(--bridge);}
+/* ネットキャッシュの記入表 */
+table.nc{width:100%; border-collapse:collapse; font-size:14px; margin:12px 0 4px;}
+table.nc th, table.nc td{border-bottom:1px solid var(--line2); padding:8px 9px; text-align:left; vertical-align:middle;}
+table.nc thead th{border-bottom:2px solid var(--line); font-size:12px; color:var(--ink3); letter-spacing:.04em;}
+table.nc td.h{font-weight:700; color:var(--ink); white-space:nowrap;}
+@media print{ .pf a{border:1px solid #ccc;} }
+</style>
+<style>
+/* ---------- 前回回答できなかった質問（第6回の書式をそのまま使う） ---------- */
+/* 分類タグ。色の意味は既存の変数に合わせる（macro＝マクロの論点／corp＝株と実務） */
+.tag.m{background:var(--macro-bg); color:var(--macro);}
+.tag.c{background:var(--corp-bg); color:var(--corp);}
+.tag.w{background:var(--word-bg); color:var(--word);}
+.qtags{display:inline;}
+.meta a{color:var(--macro); text-decoration:none; border-bottom:1px solid rgba(120,150,190,.45);}
+/* 教室で出た答え／着地点 */
+#qa .q .said, #qa .q .hint{
+  display:block; margin-top:7px; padding-left:11px;
+  font-size:13.5px; line-height:1.7; color:var(--ink2);
+}
+#qa .q .said{border-left:3px solid var(--q-line);}
+#qa .q .hint{border-left:3px solid var(--bridge);}
+#qa .q .lb{font-weight:800; letter-spacing:.04em; margin-right:5px;}
+#qa .q .said .lb{color:var(--ink3);}
+#qa .q .hint .lb{color:var(--bridge);}
+/* Q番号を3つのまとまりをまたいで通す */
+#qa{counter-reset:qq;}
+#qa .q{counter-reset:none;}
+#qa h3{margin-top:26px;}
+#qa h3:first-of-type{margin-top:18px;}
+</style>
+<style>
+/* ---------- 記入欄・宿題 ---------- */
+.entry{background:var(--q-bg); border:1px solid var(--q-line); border-radius:9px;
+  padding:12px 16px; margin:10px 0; font-size:15px; line-height:2.2;}
+.entry b{font-weight:800;}
+.entry .blank{min-width:96px; margin:0 4px;}
+.entry .wide{min-width:100%;}
+.chain a{color:var(--macro); text-decoration:none; border-bottom:1px solid rgba(120,150,190,.45);}
+</style>
+<style>
+/* ---------- 9/19 追記：図（第7回の書式をそのまま使う） ---------- */
+.fig{margin:14px 0 6px; padding:14px 12px 10px; background:var(--bg); border:1px solid var(--line); border-radius:12px;}
+.fig svg{width:100%; height:auto; display:block; font-family:inherit;}
+.fig .cap{font-size:13px; color:var(--ink3); margin:8px 4px 0; line-height:1.6;}
+.fig .ax{stroke:var(--line); stroke-width:1.5; fill:none;}
+.fig .gl{stroke:var(--line2); stroke-width:1; fill:none;}
+.fig .zl{stroke:var(--line); stroke-width:1.5; fill:none;}
+.fig .ln{fill:none; stroke-width:2.8; stroke-linejoin:round;}
+.fig .ln.a{stroke:var(--macro);} .fig .ln.b{stroke:var(--corp);} .fig .ln.c{stroke:var(--bridge);}
+.fig .vl{stroke:var(--down); stroke-width:1.5; stroke-dasharray:5 4; fill:none;}
+.fig .tick{font-size:11.5px; fill:var(--ink3);}
+.fig .lab{font-size:12.5px; font-weight:700; fill:var(--ink);}
+.fig .lab.c{fill:var(--corp);}
+.fig .val{font-size:12px; font-weight:800; fill:var(--ink2); font-variant-numeric:tabular-nums;}
+.fig .bar.a{fill:var(--macro);} .fig .bar.b{fill:var(--corp);} .fig .bar.c{fill:var(--bridge);}
+.fig a{fill:var(--macro);}
+/* 10/1 追記：スマホ画面のスクリーンショット */
+.shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px;}
+.shots figure{margin:0;}
+.shots img{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px;}
+.shots figcaption{font-size:12px; font-weight:700; color:var(--ink2); margin-top:4px; text-align:center;}
+@media print{ .shots{grid-template-columns:repeat(3,1fr);} .fig{page-break-inside:avoid;} }
+/* この回の問いは「問」番号で、3つの節をまたいで通す */
+body{counter-reset:qq;}
+.q{counter-reset:none;}
+section.topic .q>li::before{content:"問" counter(qq);}
+section.topic .q>li{padding-left:50px;}
+section.topic .q .hint{display:block; margin-top:7px; padding-left:11px; border-left:3px solid var(--bridge);
+  font-size:13.5px; line-height:1.7; color:var(--ink2);}
+section.topic .q .hint .lb{font-weight:800; letter-spacing:.04em; margin-right:5px; color:var(--bridge);}
+.pfnote{font-size:13.5px; color:var(--ink2); line-height:1.75; margin:10px 0 0;}
+/* 4つの立場のカード（2×2） */
+.four{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0 4px;}
+@media(max-width:640px){ .four{grid-template-columns:1fr;} }
+</style>
+<style>
+/* ---------- 第10回で追加：原文＋欄外の照合、照合結果リスト ---------- */
+.legend{display:flex; flex-wrap:wrap; gap:8px 14px; margin:12px 0 4px; font-size:13px; color:var(--ink2);}
+.legend .lg{display:inline-flex; align-items:center; gap:6px;}
+.mk{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em; padding:2px 8px; border-radius:5px; white-space:nowrap;}
+.mk.ng{background:var(--corp-bg); color:var(--corp); border:1px solid rgba(184,72,15,.4);}
+.mk.sm{background:var(--q-bg); color:#8a6d1f; border:1px solid var(--q-line);}
+.mk.ck{background:var(--word-bg); color:var(--word); border:1px solid rgba(107,63,181,.35);}
+.mk.ev{background:var(--note-bg); color:var(--ink2); border:1px solid var(--line);}
+.mk.nt{background:var(--macro-bg); color:var(--macro); border:1px solid rgba(28,111,212,.3);}
+.mk.ok{background:var(--bridge-bg); color:var(--bridge); border:1px solid rgba(14,124,102,.35);}
+@media (prefers-color-scheme: dark){ .mk.sm{color:#d9c07a;} }
+
+.artlbl{display:block; margin:26px 0 6px; font-size:12.5px; font-weight:800; letter-spacing:.09em; color:var(--ink3); border-top:2px solid var(--line); padding-top:12px;}
+.artlbl:first-of-type{margin-top:16px;}
+.ar{display:grid; grid-template-columns:minmax(0,1fr) 262px; gap:0 20px; align-items:start;}
+.ar p.tx{margin:0 0 14px; font-size:15.5px; line-height:1.95;}
+.ar .mg{font-size:12.5px; line-height:1.65; color:var(--ink2);}
+.ar .mg .nn{border-left:3px solid var(--line); background:var(--note-bg); border-radius:0 8px 8px 0; padding:8px 11px; margin-bottom:8px;}
+.ar .mg .nn.ng{border-left-color:var(--corp);}
+.ar .mg .nn.sm{border-left-color:var(--q-line);}
+.ar .mg .nn.ck{border-left-color:var(--word);}
+.ar .mg .nn.nt{border-left-color:var(--macro);}
+.ar .mg .nn b{color:var(--ink); font-weight:800;}
+.ar .mg .nn .mk{margin-right:5px;}
+mark.ng,mark.sm,mark.ck,mark.ev,mark.nt{color:inherit; padding:0 1px; border-radius:2px;}
+mark.ng{background:rgba(184,72,15,.22); border-bottom:2px solid var(--corp);}
+mark.sm{background:rgba(224,207,148,.45); border-bottom:2px solid var(--q-line);}
+mark.ck{background:rgba(107,63,181,.16); border-bottom:2px solid var(--word);}
+mark.ev{background:rgba(120,130,145,.18); border-bottom:2px dotted var(--ink3);}
+mark.nt{background:rgba(28,111,212,.14); border-bottom:2px solid var(--macro);}
+@media (max-width:820px){
+  .ar{grid-template-columns:1fr;}
+  .ar .mg{margin:-4px 0 14px;}
+}
+@media print{ mark{background:none !important;} .ar{grid-template-columns:1fr 200px;} }
+
+.chk ul{list-style:none; margin:0; padding:0;}
+.chk h4{margin:20px 0 6px;}
+.chk li{padding:9px 0; border-bottom:1px solid var(--line2); font-size:14.3px; line-height:1.7;}
+.chk li .lk{display:block; font-size:12.5px; color:var(--ink3); margin-top:2px; line-height:1.6;}
+.chk li .lk a{color:var(--macro); text-decoration:none; word-break:break-all; border-bottom:1px solid rgba(120,150,190,.45);}
+.hwhint{font-size:13.5px; color:var(--ink2); line-height:1.7; margin:10px 0 0; padding-left:11px; border-left:3px solid var(--bridge);}
+.hwhint .lb{font-weight:800; letter-spacing:.04em; color:var(--bridge); margin-right:5px;}
+</style>
+<style>
+/* ---------- ポップ版（第10回から。色の意味づけ macro/corp/bridge/word/q は踏襲） ---------- */
+:root{
+  --bg:#fff8ef; --panel:#ffffff; --ink:#1d1633; --ink2:#443b5e; --ink3:#7a7091;
+  --line:#1d1633; --line2:#efe6f7;
+  --macro:#2f6bff; --macro-bg:#e3ecff;
+  --corp:#ff5a36; --corp-bg:#ffe7df;
+  --bridge:#00a88a; --bridge-bg:#d9f7ef;
+  --word:#8a3ffc; --word-bg:#efe3ff;
+  --accent:#1d1633;
+  --q-bg:#fff4c2; --q-line:#f2c230;
+  --note-bg:#f6f1ff;
+  --pop-y:#ffd23f; --pop-p:#ff6fb5;
+  --shadow:4px 4px 0 var(--ink);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15112a; --panel:#1f1a3a; --ink:#f4f0ff; --ink2:#cdc4ea; --ink3:#9d93c0;
+    --line:#f4f0ff; --line2:#2e2752;
+    --macro:#7aa2ff; --macro-bg:#1d2a5c;
+    --corp:#ff8a6b; --corp-bg:#4a2219;
+    --bridge:#3fe0bf; --bridge-bg:#0f3a33;
+    --word:#b98cff; --word-bg:#34205c;
+    --accent:#f4f0ff;
+    --q-bg:#3a3214; --q-line:#c9a227;
+    --note-bg:#28224a;
+    --pop-y:#ffd23f; --pop-p:#ff6fb5;
+    --shadow:4px 4px 0 #000;
+  }
+}
+body{
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255,111,181,.16) 0 120px, transparent 121px),
+    radial-gradient(circle at 92% 22%, rgba(47,107,255,.14) 0 160px, transparent 161px),
+    radial-gradient(circle at 80% 70%, rgba(255,210,63,.16) 0 140px, transparent 141px),
+    var(--bg);
+  background-attachment:fixed;
+}
+
+/* 表紙 */
+header.masthead{
+  position:relative; overflow:hidden;
+  background:linear-gradient(135deg,#2f6bff 0%,#8a3ffc 52%,#ff6fb5 100%);
+  color:#fff; border:3px solid var(--ink); border-top-width:3px; border-radius:22px;
+  box-shadow:6px 6px 0 var(--ink);
+}
+header.masthead::before,header.masthead::after{content:""; position:absolute; border-radius:50%; pointer-events:none;}
+header.masthead::before{width:220px; height:220px; right:-60px; top:-70px; background:var(--pop-y); opacity:.9;}
+header.masthead::after{width:90px; height:90px; right:150px; bottom:-30px; background:#fff; opacity:.25;}
+header.masthead > *{position:relative; z-index:1;}
+header.masthead .vol{color:#fff; opacity:.9; display:inline-block; background:rgba(0,0,0,.22); padding:4px 12px; border-radius:999px; font-size:12px;}
+header.masthead h1.title{color:#fff; font-size:34px; font-weight:900; text-shadow:3px 3px 0 rgba(29,22,51,.35); margin-right:120px;}
+header.masthead .meta{color:#fff; border-top:2px dashed rgba(255,255,255,.5);}
+header.masthead .meta b{color:var(--pop-y);}
+header.masthead .lede{background:#fff; color:#1d1633; border:3px solid #1d1633; border-radius:16px; box-shadow:4px 4px 0 #1d1633;}
+header.masthead .lede ul.three li::before{width:12px; height:12px; left:-1.25em; top:.5em; border-radius:4px; transform:rotate(12deg);}
+header.masthead .lede ul.three li:nth-child(1)::before{background:#2f6bff;}
+header.masthead .lede ul.three li:nth-child(2)::before{background:#8a3ffc;}
+header.masthead .lede ul.three li:nth-child(3)::before{background:#ff5a36;}
+header.masthead .lede ul.three{padding-left:1.5em;}
+@media (max-width:640px){ header.masthead h1.title{font-size:25px; margin-right:40px;} header.masthead::before{width:130px; height:130px; right:-50px; top:-50px;} }
+
+/* ナビ・目次 */
+.snav a,.snav span{border:2px solid var(--ink); font-weight:800;}
+.snav .cur{background:var(--pop-y); color:#1d1633; border-color:var(--ink); box-shadow:2px 2px 0 var(--ink);}
+.snav .lbl{border:none;}
+.snav a:hover{background:var(--macro-bg);}
+nav.toc{border:3px solid var(--ink); border-radius:20px; box-shadow:var(--shadow);}
+nav.toc ol{list-style:none; padding:0; counter-reset:tc;}
+nav.toc li{counter-increment:tc; position:relative; padding:8px 0 8px 46px; margin:0;}
+nav.toc li::before{content:counter(tc); position:absolute; left:0; top:6px; width:32px; height:32px; border-radius:10px; border:2px solid var(--ink); font-weight:900; text-align:center; line-height:28px; color:#fff; background:#2f6bff;}
+nav.toc li:nth-child(2)::before{background:#2f6bff;}
+nav.toc li:nth-child(3)::before{background:#2f6bff;}
+nav.toc li:nth-child(4)::before{background:#ff5a36;}
+nav.toc li:nth-child(5)::before{background:#8a3ffc;}
+nav.toc li:nth-child(6)::before{background:#00a88a;}
+nav.toc a{font-weight:800; border-bottom:none; background:linear-gradient(transparent 62%, rgba(255,210,63,.6) 62%);}
+
+/* 節 */
+section.topic{border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 var(--ink); position:relative;}
+section.topic#s-fr,section.topic#s-imf,section.topic#s-jpy{border-top:14px solid #2f6bff;}
+section.topic#s-arb{border-top:14px solid #ff5a36;}
+section.topic#s-opt{border-top:14px solid #8a3ffc;}
+section.topic#s-pf{border-top:14px solid #00a88a;}
+.fig .ln.r{stroke:var(--ink3); stroke-width:1.6; stroke-dasharray:4 4; fill:none;}
+.badge{border:2px solid var(--ink); font-size:13px; font-weight:900; padding:4px 14px; transform:rotate(-2deg); box-shadow:2px 2px 0 var(--ink);}
+.badge.macro{background:#2f6bff; color:#fff;}
+.badge.word{background:#8a3ffc; color:#fff;}
+.badge.corp{background:#ff5a36; color:#fff;}
+.badge.bridge{background:#00a88a; color:#fff;}
+h2.thead{font-size:27px; font-weight:900;}
+h3{border-left:none; padding:4px 14px; display:inline-block; background:var(--pop-y); color:#1d1633; border:2px solid var(--ink); border-radius:999px; box-shadow:2px 2px 0 var(--ink); font-size:15px;}
+.chk h3{margin-top:30px;}
+
+/* 宿題カード */
+.hw{border:3px solid var(--ink); border-top:3px solid var(--ink); border-radius:18px;
+    background:repeating-linear-gradient(-45deg, var(--q-bg) 0 14px, var(--panel) 14px 28px);
+    box-shadow:5px 5px 0 var(--pop-p);}
+.hw .hwttl{font-size:21px; font-weight:900; background:var(--panel); display:inline; padding:0 4px; box-decoration-break:clone; -webkit-box-decoration-break:clone; line-height:1.8;}
+.hw .hwtime{display:inline-block; background:var(--ink); color:var(--bg); padding:2px 10px; border-radius:999px; margin-bottom:8px;}
+.hw .hwhint{background:var(--panel); border-radius:10px; padding:8px 12px; border:2px solid var(--bridge); border-left-width:6px; margin-top:12px;}
+
+/* 凡例・欄外 */
+.legend{background:var(--note-bg); border:2px dashed var(--ink3); border-radius:14px; padding:10px 14px;}
+.mk{border-width:2px; border-radius:999px; font-weight:900;}
+.artlbl{display:inline-block; border:2px solid var(--ink); border-radius:999px; padding:4px 14px; background:var(--macro-bg); color:var(--macro); box-shadow:2px 2px 0 var(--ink);}
+.ar .mg .nn{border:2px solid var(--ink); border-left-width:6px; border-radius:12px; background:var(--panel); box-shadow:3px 3px 0 var(--line2);}
+.ar .mg .nn.ng{border-left-color:var(--corp); background:var(--corp-bg);}
+.ar .mg .nn.sm{border-left-color:var(--q-line); background:var(--q-bg);}
+.ar .mg .nn.ck{border-left-color:var(--word); background:var(--word-bg);}
+.ar .mg .nn.nt{border-left-color:var(--macro); background:var(--macro-bg);}
+mark.ng{background:rgba(255,90,54,.28);} mark.ck{background:rgba(138,63,252,.2);} mark.nt{background:rgba(47,107,255,.18);} mark.sm{background:rgba(255,210,63,.5);}
+.chk li{border-bottom:2px dotted var(--line2);}
+
+/* カード・KPI・図・式 */
+.kpi,.card,.fig,.pf a{border:2px solid var(--ink); border-radius:16px; box-shadow:4px 4px 0 var(--ink);}
+.kpi:nth-child(1){background:var(--q-bg);} .kpi:nth-child(2){background:var(--macro-bg);} .kpi:nth-child(3){background:var(--corp-bg);}
+.kpi .v{font-weight:900;}
+.card{border-top:8px solid var(--macro);} .card.b{border-top-color:var(--corp);}
+.fig{background:var(--panel);}
+.formula{border:2px solid var(--ink); border-left:8px solid var(--bridge); border-radius:14px; background:var(--bridge-bg);}
+.pf a{border-left-width:8px; transition:transform .12s ease, box-shadow .12s ease;}
+.pf a:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink);}
+.chain li{border:2px solid var(--ink); border-radius:14px;}
+.chain li::before{background:var(--pop-p); color:#fff; border:2px solid var(--ink); width:26px; height:26px; line-height:22px; left:11px; top:9px;}
+
+/* 問い */
+.q>li{border:2px solid var(--ink); border-radius:16px; box-shadow:3px 3px 0 var(--q-line);}
+section.topic .q>li::before{content:"問" counter(qq); background:var(--pop-y); color:#1d1633; border:2px solid var(--ink); border-radius:8px; padding:0 5px; left:9px; font-weight:900;}
+section.topic .q>li{padding-left:58px;}
+
+.rel{border:2px dashed var(--ink3); border-radius:14px;}
+footer{border:3px solid var(--ink); border-radius:22px; box-shadow:6px 6px 0 var(--ink);}
+
+@media print{
+  body{background:#fff;}
+  header.masthead{background:#fff; color:#000; box-shadow:none;}
+  header.masthead::before,header.masthead::after{display:none;}
+  header.masthead h1.title,header.masthead .meta,header.masthead .vol{color:#000; text-shadow:none; background:none;}
+  section.topic,nav.toc,footer,.kpi,.card,.fig,.hw,.q>li,.pf a{box-shadow:none !important;}
+  .hw{background:#fff;}
+}
+</style>
+<style>
+/* ---------- 後期 第5回：節ごとに背景の色調を変える ---------- */
+:root{
+  --sec-elec:#eef4ff; --sec-earn:#fff1ea; --sec-ai:#f7efff; --sec-pf:#e9f8f2;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --sec-elec:#1b2448; --sec-earn:#3a231d; --sec-ai:#2d2149; --sec-pf:#14332c; }
+}
+section.topic#s-elec{background:var(--sec-elec);}
+section.topic#s-earn{background:var(--sec-earn); border-top-color:var(--corp);}
+section.topic#s-ai{background:var(--sec-ai); border-top-color:#8a3ffc;}
+section.topic#s-pf{background:var(--sec-pf);}
+.shots.wide{grid-template-columns:1fr; gap:14px;}
+pre.prompt{white-space:pre-wrap; word-break:break-all; font-family:inherit; font-size:14px; line-height:1.75; background:var(--panel); border:2px dashed var(--line); border-radius:10px; padding:14px 16px; margin:8px 0 10px; color:var(--ink);}
+pre.prompt a{color:var(--macro);}
+section.topic#s-fut{background:var(--sec-fut); border-top-color:#c27c00;}
+section.topic#s-opt{background:var(--sec-opt); border-top-color:#8a3ffc;}
+table.cmp td.n{font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right;}
+table.cmp td.n.neg{color:var(--corp); font-weight:700;} table.cmp td.n.pos{color:var(--bridge); font-weight:700;}
+table.cmp tr.grp td{background:var(--note-bg); font-size:12.5px; font-weight:800; color:var(--ink3); padding:6px 10px;}
+table.cmp td .p{display:block; font-size:11.5px; color:var(--ink3); font-weight:400;}
+section.topic#s-ant{background:var(--sec-ant); border-top-color:var(--corp);}
+:root{--sec-ant:#fff4ec;}
+@media (prefers-color-scheme: dark){ :root{--sec-ant:#3a2620;} }
+:root{--sec-opt:#f7efff;}
+@media (prefers-color-scheme: dark){ :root{--sec-opt:#2d2149;} }
+#s-fut .badge.word{background:#c27c00;}
+:root{--sec-fut:#fff7e3;}
+@media (prefers-color-scheme: dark){ :root{--sec-fut:#352a14;} }
+.pf a.v{border-left-color:#c27c00;}
+section.topic .sub a{color:var(--macro);}
+.fig .bar{fill:var(--corp);} .fig .rng{fill:var(--corp); opacity:.38;}
+.fig .val{font-size:12px; font-weight:700; fill:var(--ink2);}
+.fig .bar2{fill:var(--ink3); opacity:.55;} .fig .bar3{fill:var(--macro);}
+.fig .dot{fill:var(--corp); stroke:var(--panel); stroke-width:2;}
+/* 上院・下院の図：Cook の評価の色（両モード共通）、改選なしの州は薄い色 */
+.fig .st{stroke:var(--panel); stroke-width:1;}
+.fig .r-SR{fill:#b2182b;} .fig .r-LiR{fill:#d6604d;} .fig .r-LeR{fill:#f4a582;} .fig .r-T{fill:#f2c94c;}
+.fig .r-LeD{fill:#92c5de;} .fig .r-LiD{fill:#4393c3;} .fig .r-SD{fill:#2166ac;}
+.fig .p-D{fill:#2166ac;} .fig .p-R{fill:#b2182b;} .fig .p-V{fill:var(--line);} .fig .p-I{fill:#8a94a6;}
+.fig .n-RR{fill:#f2dede;} .fig .n-DD{fill:#dde7f3;} .fig .n-RD{fill:#e9e4ef;}
+.fig .sl{font-size:11px; font-weight:800; fill:#1d2330;} .fig .sl.w{fill:#fff;} .fig .sl.tu{font-size:12.5px;}
+.fig .sl.nl,.fig .sl.cl{fill:var(--ink2);} .fig .dg{font-size:8.5px; font-weight:700;}
+.fig .lead{stroke:var(--ink3); stroke-width:.8; fill:none;}
+.fig .bl{font-size:11.5px; font-weight:800; fill:#1d2330;} .fig .bl.w{fill:#fff;} .fig .bl.nn{fill:var(--ink2);}
+.lgd{display:flex; flex-wrap:wrap; gap:6px 14px; margin:10px 4px 0; font-size:12.5px; color:var(--ink2);}
+.lgd span{display:inline-flex; align-items:center; gap:5px;}
+.lgd i{display:inline-block; width:14px; height:14px; border-radius:3px; border:1px solid var(--line);}
+@media (prefers-color-scheme: dark){
+  .fig .n-RR{fill:#4a3036;} .fig .n-DD{fill:#2a3850;} .fig .n-RD{fill:#3a3346;}
+}
+@media print{ section.topic{background:#fff !important;} }
+</style>
+<style>
+/* ---------- 後期 第6回 ---------- */
+:root{--sec-mkt:#e8f8fb; --sec-lib:#f7efff; --sec-60k:#fff7e3;}
+@media (prefers-color-scheme: dark){ :root{--sec-mkt:#132f38; --sec-lib:#2d2149; --sec-60k:#352a14;} }
+section.topic#s-mkt{background:var(--sec-mkt); border-top-color:#00a3c4;}
+section.topic#s-lib{background:var(--sec-lib); border-top-color:#8a3ffc;}
+section.topic#s-60k{background:var(--sec-60k); border-top-color:#c27c00;}
+#s-mkt .badge.macro{background:#00a3c4;}
+#s-60k .badge.bridge{background:#c27c00;}
+.fig .x-DH{fill:#9cc6ef;} .fig .x-DF{fill:#1e5bd8;} .fig .x-RH{fill:#b2182b;} .fig .x-UN{fill:#f2c94c;}
+mark.ok{color:inherit; padding:0 1px; border-radius:2px; background:rgba(0,168,138,.18); border-bottom:2px solid var(--bridge);}
+.ar .mg .nn.ok{border-left-color:var(--bridge);}
+@media print{ section.topic{background:#fff !important;} }
+</style>
+<style>
+/* ---------- 後期 第7回 ---------- */
+:root{--sec-apec:#eef4ff; --sec-pfz:#e9f8f2; --sec-ibm:#fff1ea; --sec-sbg:#f7efff;}
+@media (prefers-color-scheme: dark){ :root{--sec-apec:#1b2448; --sec-pfz:#14332c; --sec-ibm:#3a231d; --sec-sbg:#2d2149;} }
+section.topic#s-apec{background:var(--sec-apec);}
+section.topic#s-pfz{background:var(--sec-pfz);}
+section.topic#s-ibm{background:var(--sec-ibm); border-top-color:var(--corp);}
+section.topic#s-sk{background:var(--sec-pfz); border-top-color:var(--bridge);}
+table.cmp td.n{font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right;}
+section.topic#s-nv{background:var(--sec-ibm); border-top-color:var(--corp);}
+section.topic#s-sbg{background:var(--sec-sbg); border-top-color:#8a3ffc;}
+#s-sbg .badge.corp{background:#8a3ffc;}
+section.topic#s-ai{background:var(--sec-pfz); border-top-color:var(--bridge);}
+@media print{ section.topic{background:#fff !important;} }
+</style>
+<style>
+/* ---------- 後期 第10回 ---------- */
+:root{--sec-geo:#e8f8fb; --sec-work:#fff7e3;}
+@media (prefers-color-scheme: dark){ :root{--sec-geo:#132f38; --sec-work:#352a14;} }
+section.topic#s-rate{background:var(--sec-geo); border-top-color:#00a3c4;}
+#s-rate .badge.macro{background:#00a3c4;}
+section.topic#s-work{background:var(--sec-work); border-top-color:#c27c00;}
+#s-work .badge.word{background:#c27c00;}
+@media print{ section.topic{background:#fff !important;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="../seminar.html">← 夏期集中講座の一覧へ</a>
+<div class="snav">
+  <span class="lbl">夏期集中講座</span>
+  <a href="lecture_20261124.html">後期 第8回 11/24 講義資料</a>
+  <a href="lecture_20261208.html">後期 第9回 12/8 講義資料</a>
+  <span class="cur">後期 第10回 12/15 講義資料</span>
+</div>
+<header class="masthead">
+  <div class="vol">LECTURE HANDOUT ／ 講義資料　後期 第10回</div>
+  <h1 class="title">米国の利上げ、政策金利と市場金利、金利・為替・株価の関係</h1>
+  <div class="meta">
+    <span><b>講義</b>　2026年12月15日（火）16:20から</span>
+    <span><b>作成</b>　2026年12月10日（木）</span>
+    <span><b>数字の時点</b>　米国は12/8〜12/9、日本は12/9〜12/10</span>
+  </div>
+  <div class="lede">
+    <ul class="three">
+      <li><strong>12/9 の米国の利上げ　決まったことと、当日の金利・為替・株価の動き</strong></li>
+      <li><strong>政策金利と市場金利　誰が決めるか、何で動くか</strong></li>
+      <li><strong>金利・為替・株価のつながり　3つの経路と、12/18 の日銀会合</strong></li>
+    </ul>
+  </div>
+</header>
+<nav class="toc">
+  <h2>この資料の構成</h2>
+  <ol>
+    <li><a href="#s-fomc">米国の利上げ（12/9 の FOMC）</a> <span class="s">― 決まったことと、当日の動き。問1</span></li>
+    <li><a href="#s-rate">政策金利と市場金利（日米・2026年12月）</a> <span class="s">― 2つのカード、日米の金利は図1。問2・問3</span></li>
+    <li><a href="#s-link">金利・為替・株価の3つの経路</a> <span class="s">― 経路の連鎖、12/9 の順番。問4・問5</span></li>
+    <li><a href="#s-work">自分で説明する</a> <span class="s">― 宿題1行</span></li>
+  </ol>
+</nav>
+
+<!-- ============ §1 FOMC ============ -->
+<section class="topic" id="s-fomc">
+  <span class="badge macro">§1 実物</span>
+  <h2 class="thead">米国の利上げ（12/9 の FOMC）</h2>
+  <p class="sub">きっかけのニュース：<a href="https://www.instagram.com/reel/DgE6qq2II5H/" target="_blank" rel="noopener">Instagram のリール</a>（講義の最初に見る）</p>
+  <h3>実物：12/9〜12/10</h3>
+  <ul class="cal">
+    <li class="hot"><span class="d">12/9</span><span class="c">FRB が政策金利（FF金利の誘導目標）を0.25％上げ、4.00〜4.25％に。12人全員が賛成。2026年で2回目（1回目は9月）<span class="st p1">一次</span></span></li>
+    <li><span class="d">12/9</span><span class="c">参加者の見通しの中央値：2027年末に4.6％（9月時点は4.1％）。2027年にあと2回の利上げを示す<span class="st p1">一次</span></span></li>
+    <li><span class="d">12/9</span><span class="c">事前の織り込みは約95％。発表直後、S&amp;P500 は一時 −1.4％、ドル円は161円70銭付近まで円安<span class="st p2">報道</span></span></li>
+    <li><span class="d">12/9</span><span class="c">議長の会見の後、米10年国債の利回りは低下（4.9％台）。ドル円は161円00〜10銭、S&amp;P500 は前日とほぼ同じで終わる<span class="st p2">報道</span></span></li>
+    <li><span class="d">12/10</span><span class="c">東京市場。日経平均は朝に1,000円高（6万円台）<span class="st p2">報道</span></span></li>
+    <li><span class="d">12/17〜18</span><span class="c">日銀の金融政策決定会合。今の政策金利は1.25％。市場は1.5％への利上げを予想<span class="st p4">推計</span></span></li>
+  </ul>
+  <h3>問い</h3>
+  <ol class="q">
+    <li><b>金利を上げたのに、その日の米10年国債の利回りは下がった。なぜか。</b>
+      <span class="hint"><span class="lb">着地点</span>§2 の市場金利。<b>利上げは95％織り込み済み。動いたのは、会見で予想より追加利上げの話が少なかった部分。</b><a href="lecture_20260901.html">第5回</a>（予想との差で値段が動く）。</span></li>
+  </ol>
+</section>
+
+<!-- ============ §2 政策金利と市場金利 ============ -->
+<section class="topic" id="s-rate">
+  <span class="badge macro">§2 仕組み</span>
+  <h2 class="thead">政策金利と市場金利（日米・2026年12月）</h2>
+  <div class="twocol">
+    <div class="card">
+      <div class="ch">政策金利</div>
+      <p><b>決める人</b>　中央銀行（米国は FRB の FOMC、日本は日銀の金融政策決定会合）</p>
+      <p><b>対象</b>　銀行どうしが1日だけお金を貸し借りする金利（翌日物）</p>
+      <p><b>動く日</b>　会合の日だけ。米国は年8回、日本は年8回</p>
+      <p><b>今</b>　米国 4.00〜4.25％、日本 1.25％程度</p>
+    </div>
+    <div class="card b">
+      <div class="ch">市場金利</div>
+      <p><b>決める人</b>　国債を売り買いする投資家。値段（国債価格）が下がると利回りが上がる</p>
+      <p><b>対象</b>　2年・10年などの国債の利回り。住宅ローン・社債の金利の基準</p>
+      <p><b>動く日</b>　毎日。将来の政策金利の予想と、インフレの予想で動く</p>
+      <p><b>代表</b>　10年国債の利回り＝長期金利</p>
+    </div>
+  </div>
+  <div class="fig">
+<svg viewBox="0 0 960 300" role="img" aria-label="日米の政策金利と国債利回り。米国：政策金利の上限4.25%、2年4.83%、10年5.01%（12/8）。日本：政策金利1.25%、2年1.82%、10年2.65%（12/9）">
+<path class="gl" d="M70,250 L930,250"/><text class="tick" x="62" y="254" text-anchor="end">0%</text>
+<path class="gl" d="M70,213 L930,213"/><text class="tick" x="62" y="217" text-anchor="end">1%</text>
+<path class="gl" d="M70,177 L930,177"/><text class="tick" x="62" y="181" text-anchor="end">2%</text>
+<path class="gl" d="M70,140 L930,140"/><text class="tick" x="62" y="144" text-anchor="end">3%</text>
+<path class="gl" d="M70,103 L930,103"/><text class="tick" x="62" y="107" text-anchor="end">4%</text>
+<path class="gl" d="M70,67 L930,67"/><text class="tick" x="62" y="71" text-anchor="end">5%</text>
+<path class="gl" d="M70,30 L930,30"/><text class="tick" x="62" y="34" text-anchor="end">6%</text>
+<rect class="bar a" x="130" y="94" width="90" height="156" rx="4"/><text class="val" x="175" y="86" text-anchor="middle">4.25%</text><text class="tick" x="175" y="268" text-anchor="middle">政策金利（上限）</text>
+<rect class="bar b" x="238" y="73" width="90" height="177" rx="4"/><text class="val" x="283" y="65" text-anchor="middle">4.83%</text><text class="tick" x="283" y="268" text-anchor="middle">2年国債</text>
+<rect class="bar c" x="346" y="66" width="90" height="184" rx="4"/><text class="val" x="391" y="58" text-anchor="middle">5.01%</text><text class="tick" x="391" y="268" text-anchor="middle">10年国債</text>
+<text class="lab" x="283" y="292" text-anchor="middle">米国</text>
+<rect class="bar a" x="570" y="204" width="90" height="46" rx="4"/><text class="val" x="615" y="196" text-anchor="middle">1.25%</text><text class="tick" x="615" y="268" text-anchor="middle">政策金利</text>
+<rect class="bar b" x="678" y="183" width="90" height="67" rx="4"/><text class="val" x="723" y="175" text-anchor="middle">1.82%</text><text class="tick" x="723" y="268" text-anchor="middle">2年国債</text>
+<rect class="bar c" x="786" y="153" width="90" height="97" rx="4"/><text class="val" x="831" y="145" text-anchor="middle">2.65%</text><text class="tick" x="831" y="268" text-anchor="middle">10年国債</text>
+<text class="lab" x="723" y="292" text-anchor="middle">日本</text>
+</svg>
+    <div class="cap">図1　<b>日米の政策金利と国債利回り</b>。米国の国債は12/8 の値（FRB のデータ<span class="st p1">一次</span>）、日本の国債は12/9 の値（財務省の公表値の報道<span class="st p2">報道</span>）。日付がそろっていない。日本の10年国債は10/7 に3.111％（約30年ぶり）をつけた後、下がっている。</div>
+  </div>
+  <h3>問い</h3>
+  <ol class="q">
+    <li><b>米国の2年国債の利回りが、政策金利の上限より高いのはなぜか。</b>
+      <span class="hint"><span class="lb">着地点</span>2年国債は、これから2年の政策金利の予想の平均に近い。<b>市場は2027年もまだ上がると見ている。</b>§1 の見通しの中央値。</span></li>
+    <li><b>日銀が12/18 に利上げしても、日本の10年国債の利回りが上がらないことはあるか。</b>
+      <span class="hint"><span class="lb">着地点</span>問1 と同じ形。<b>織り込み済みなら動かない。</b>動くのは、日銀総裁の会見で次の利上げの時期の見方が変わったとき。後期 第8回 §2。</span></li>
+  </ol>
+</section>
+
+<!-- ============ §3 3つの経路 ============ -->
+<section class="topic" id="s-link">
+  <span class="badge bridge">§3 つながり</span>
+  <h2 class="thead">金利・為替・株価の3つの経路</h2>
+  <h3>経路1　金利 → 為替</h3>
+  <ol class="chain">
+    <li><b>米国の金利が上がる</b>（または上がると予想される）</li>
+    <li><b>日米の金利差が広がる</b>　今の差は図1</li>
+    <li><b>ドルで持つほうが利息が多い</b>　円を売ってドルを買う人が増える</li>
+    <li><b>円安・ドル高</b>　12/9 は発表直後に161円70銭付近</li>
+  </ol>
+  <h3>経路2　金利 → 株価</h3>
+  <ol class="chain">
+    <li><b>金利が上がる</b></li>
+    <li><b>国債で得られる利回りが上がる</b>　株を持つ理由が相対的に弱くなる</li>
+    <li><b>将来の利益の今の価値が下がる</b>　遠い将来に利益を見込む会社（成長株・AI 関連）ほど効く</li>
+    <li><b>株価が下がる</b>　12/9 の発表直後の S&amp;P500 −1.4％</li>
+  </ol>
+  <h3>経路3　為替 → 日本株</h3>
+  <ol class="chain">
+    <li><b>円安</b></li>
+    <li><b>輸出企業の売上を円に直すと増える</b>　自動車・電機・機械</li>
+    <li><b>円建ての利益が増える予想</b></li>
+    <li><b>日経平均が上がる</b>　輸入企業（電力・食品）には逆に働く</li>
+  </ol>
+  <h3>問い</h3>
+  <ol class="q">
+    <li><b>12/9 の夜から12/10 の朝までの動きを、3つの経路のどれで説明できるか。</b>
+      <span class="hint"><span class="lb">着地点</span>§1 の実物。<b>米国の長期金利の低下（経路2）と、円安のまま（経路3）。</b>1つの出来事に複数の経路が同時に効く。</span></li>
+    <li><b>日銀が12/18 に利上げし、米国が2027年に2回上げると、日米の金利差はどうなるか。ドル円はどちらに動きやすいか。</b>
+      <span class="hint"><span class="lb">着地点</span>経路1。<b>差が縮まるか広がるかは、両方の上げ幅で決まる。</b><a href="lecture_20260825.html">第4回</a>（金利と為替）、<a href="lecture_20260922.html">第8回</a>（日米の利上げ）。</span></li>
+  </ol>
+</section>
+
+<!-- ============ §4 ワーク ============ -->
+<section class="topic" id="s-work">
+  <span class="badge word">§4 ワーク</span>
+  <h2 class="thead">自分で説明する</h2>
+  <div class="rel"><b>宿題</b>　12/18 の日銀会合の結果を見て、ドル円・日本の10年国債の利回り・日経平均の動きを、§3 の経路を使って3行で説明する。</div>
+</section>
+
+<footer>
+  <h2>数字の扱いについて</h2>
+  <ul>
+    <li><b>§1 の決定内容（4.00〜4.25％、全員賛成、2027年末の見通し4.6％）は FRB の声明。</b>当日の値動きは報道で、記事によって数字に幅がある（米10年国債は 4.94％〜4.97％）。</li>
+    <li><b>12/10 の日経平均は朝の値。</b>終値は確かめていない。</li>
+    <li><b>日銀の12/18 の利上げは、金利先物から計算した市場の予想。</b>決定ではない。</li>
+    <li><b>図1 の米国の国債は12/8、日本の国債は12/9 の値で、日付がそろっていない。</b>日本の2年国債は 1.823％ を 1.82％ に丸めた。</li>
+    <li><b>きっかけのリールは内容を確かめていない。</b>リンクは提供されたもの。</li>
+  </ul>
+  <div class="src">
+    <b>出典</b>
+    <ul>
+      <li><span class="st p1">一次</span>FOMC の声明 — <a href="https://www.federalreserve.gov/monetarypolicy/files/monetary20261209a1.pdf" target="_blank" rel="noopener">FRB（12/9）</a>　<span class="st p2">報道</span>決定の解説 — <a href="https://www.kiplinger.com/investing/live/december-fed-meeting-2026-updates-and-commentary" target="_blank" rel="noopener">Kiplinger</a>／<a href="https://www.gaitame.com/media/entry/2026/12/10/072944" target="_blank" rel="noopener">外為どっとコム</a></li>
+      <li><span class="st p2">報道</span>ドル円 — <a href="https://www.nikkei.com/article/DGXZQOFL1000I0Q6A211C2000000/" target="_blank" rel="noopener">日本経済新聞</a>　米国株・米国債 — <a href="https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/" target="_blank" rel="noopener">Vista Partners</a>／<a href="https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-211912648.html" target="_blank" rel="noopener">Yahoo Finance（AP）</a></li>
+      <li><span class="st p2">報道</span>日経平均 — <a href="https://fx.minkabu.jp/news/386753" target="_blank" rel="noopener">みんかぶ（12/10）</a>　日本の国債 — <a href="https://www.jp-bond.com/kokusai-kinri" target="_blank" rel="noopener">jp-bond（財務省の公表値）</a>／<a href="https://www.oanda.jp/lab-education/market_news/kn_2026120801001232/" target="_blank" rel="noopener">共同通信（OANDA）</a></li>
+      <li><span class="st p4">推計</span>日銀の利上げ予想・日程 — <a href="https://www.jp-bond.com/nichigin-kaigi" target="_blank" rel="noopener">jp-bond</a>　<span class="st p1">一次</span>米国債の利回り — FRB・財務省（FRED）</li>
+    </ul>
+  </div>
+  <div class="next">
+    <b>前回（後期 第9回・12/8）</b>　<a href="lecture_20261208.html">テスラとスペースXの合併、AI産業、ゼミの運用ルール</a><br>
+    <b>関連</b>　<a href="lecture_20260825.html">第4回</a>（金利と為替）／<a href="lecture_20260915.html">第7回</a>（米国債・金利・ドル円・株）／<a href="lecture_20260922.html">第8回</a>（日米の利上げ）
+  </div>
+</footer>
+</div>
+</body>
+</html>
