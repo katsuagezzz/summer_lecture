@@ -121,6 +121,7 @@
 ## 構成
 
 - `news_briefs/lecture_news_YYYYMMDD.html` — 速報 各号の本体（単一HTML・CSSインライン・ダークモード対応・印刷可）
+- `tools/build_quiz_result.py` — 基礎クイズの集計ページを作るスクリプト
 - `quizzes/quiz_result_NN.html` — 基礎クイズの集計ページ（同上）。氏名はイニシャルと仮名
 - `reviews/lecture_review_YYYYMMDD.html` — 各回の復習ページ（同上）
 - `lectures/lecture_YYYYMMDD.html` — 各回の講義資料（同上）。個別指導回は `lecture_<名字ローマ字>_YYYYMMDD.html`
