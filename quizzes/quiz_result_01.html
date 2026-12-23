@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基礎クイズ 第1回 集計｜営業利益、減価償却費、不動産の利回り、国債の利回り</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#14181f; --ink2:#3f4855; --ink3:#6b7686;
+  --line:#dfe3ea; --line2:#eef1f5;
+  --macro:#1c6fd4; --macro-bg:#e8f1fd;
+  --corp:#b8480f; --corp-bg:#fdeee6;
+  --bridge:#0e7c66; --bridge-bg:#e4f4f0;
+  --word:#6b3fb5; --word-bg:#f0eafb;
+  --up:#0f7a4d; --up-bg:#e3f5ec; --down:#c02626; --down-bg:#fdecec;
+  --q-bg:#fbf7e8; --q-line:#e0cf94;
+  --note-bg:#f1f3f7;
+  --hero1:#1c6fd4; --hero2:#6b3fb5; --hero3:#d6457a;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1116; --panel:#161b23; --ink:#e8ecf2; --ink2:#b6c0cd; --ink3:#8a95a4;
+    --line:#2a323d; --line2:#212832;
+    --macro:#6fb2ff; --macro-bg:#132539;
+    --corp:#ff9c66; --corp-bg:#331e12;
+    --bridge:#5fd6bb; --bridge-bg:#0f2a26;
+    --word:#c3a6f5; --word-bg:#241a36;
+    --up:#4fc98a; --up-bg:#10291d; --down:#ff7b7b; --down-bg:#331717;
+    --q-bg:#221f14; --q-line:#4a422a;
+    --note-bg:#1b212a;
+    --hero1:#174f96; --hero2:#4b2c85; --hero3:#8f2c52;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px; margin:0 auto; padding:22px 22px 80px;}
+.backlink{display:inline-block; font-size:13px; font-weight:700; color:var(--ink3); text-decoration:none; margin-bottom:10px;}
+.backlink:hover{color:var(--macro);}
+
+header.hero{
+  background:linear-gradient(120deg,var(--hero1),var(--hero2) 55%,var(--hero3));
+  color:#fff; border-radius:16px; padding:28px 30px; margin-bottom:22px;
+}
+.vol{font-size:13px; letter-spacing:.18em; font-weight:700; opacity:.85;}
+h1{font-size:30px; line-height:1.35; margin:6px 0 12px;}
+.meta{display:flex; flex-wrap:wrap; gap:8px 24px; font-size:14px; opacity:.95;}
+
+.tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px;}
+.tile{border-radius:14px; padding:18px 18px 16px; border:1px solid var(--line);}
+.tile .k{font-size:12.5px; font-weight:700; letter-spacing:.08em;}
+.tile .v{font-size:34px; font-weight:800; line-height:1.2; margin-top:4px;}
+.tile .v small{font-size:15px; font-weight:700; margin-left:3px;}
+.tile.t1{background:var(--macro-bg); color:var(--macro);}
+.tile.t2{background:var(--word-bg); color:var(--word);}
+.tile.t3{background:var(--bridge-bg); color:var(--bridge);}
+.tile.t4{background:var(--corp-bg); color:var(--corp);}
+
+section{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px 26px 26px; margin-bottom:22px;}
+h2{font-size:21px; margin:0 0 16px; padding-left:12px; border-left:6px solid var(--macro);}
+section.people h2{border-left-color:var(--word);}
+section.rate h2{border-left-color:var(--bridge);}
+
+/* 個人別 */
+.person{display:grid; grid-template-columns:90px 1fr 70px; gap:14px; align-items:center; padding:12px 0; border-top:1px solid var(--line2);}
+.person:first-of-type{border-top:none;}
+.person .nm{font-size:18px; font-weight:800;}
+.marks{display:flex; gap:8px; flex-wrap:wrap;}
+.mk{min-width:64px; text-align:center; font-size:13px; font-weight:700; padding:6px 8px; border-radius:10px;}
+.mk.ok{background:var(--up-bg); color:var(--up);}
+.mk.ng{background:var(--down-bg); color:var(--down);}
+.person .sc{font-size:22px; font-weight:800; text-align:right;}
+.person .sc small{font-size:13px; color:var(--ink3); font-weight:700;}
+
+/* 問題別の正答者数 */
+.bar{display:grid; grid-template-columns:150px 1fr 70px; gap:12px; align-items:center; margin-bottom:10px; font-size:14.5px;}
+.bar .lab{font-weight:700;}
+.track{height:18px; background:var(--line2); border-radius:999px; overflow:hidden;}
+.fill{height:100%; border-radius:999px;}
+.c1 .fill{background:var(--macro);} .c2 .fill{background:var(--corp);}
+.c3 .fill{background:var(--bridge);} .c4 .fill{background:var(--word);}
+.bar .num{text-align:right; font-weight:800;}
+
+/* 問題ごと */
+section.q{border-top:6px solid var(--macro);}
+section.q.c2{border-top-color:var(--corp);}
+section.q.c3{border-top-color:var(--bridge);}
+section.q.c4{border-top-color:var(--word);}
+.qhead{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px;}
+.badge{font-size:12.5px; font-weight:700; letter-spacing:.08em; padding:4px 12px; border-radius:999px;}
+.c1 .badge{background:var(--macro-bg); color:var(--macro);}
+.c2 .badge{background:var(--corp-bg); color:var(--corp);}
+.c3 .badge{background:var(--bridge-bg); color:var(--bridge);}
+.c4 .badge{background:var(--word-bg); color:var(--word);}
+.qhead .rt{font-size:13.5px; font-weight:700; color:var(--ink3);}
+.qtext{font-size:17.5px; font-weight:700; line-height:1.7; margin:0 0 14px;}
+.choices{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px;}
+.ch{border:1px solid var(--line); border-radius:10px; padding:10px 14px; display:flex; justify-content:space-between; gap:10px; font-size:15px;}
+.ch .who{font-size:13px; color:var(--ink3); font-weight:700; white-space:nowrap;}
+.ch.ans{border-color:var(--up); background:var(--up-bg); font-weight:800;}
+.ch.ans .who{color:var(--up);}
+.ch.miss{border-color:var(--down); background:var(--down-bg);}
+.ch.miss .who{color:var(--down);}
+.exp{background:var(--q-bg); border:1px solid var(--q-line); border-radius:10px; padding:14px 18px;}
+.exp h3{font-size:13px; letter-spacing:.1em; margin:0 0 6px; color:var(--ink3);}
+.exp ul{margin:0; padding-left:1.2em;}
+.exp li{margin-bottom:3px;}
+.exp .f{font-weight:800;}
+
+footer{font-size:13px; color:var(--ink3); line-height:1.8; padding:0 4px;}
+footer ul{margin:0; padding-left:1.2em;}
+
+@media (max-width:720px){
+  .tiles{grid-template-columns:repeat(2,1fr);}
+  .choices{grid-template-columns:1fr;}
+  .person{grid-template-columns:70px 1fr 56px;}
+  .bar{grid-template-columns:100px 1fr 56px;}
+  h1{font-size:24px;}
+}
+@media print{
+  body{background:#fff;} section,.tile{break-inside:avoid;}
+  header.hero{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="../seminar.html">← ゼミの資料一覧へ</a>
+
+<header class="hero">
+  <div class="vol">基礎クイズ 第1回 集計</div>
+  <h1>営業利益、減価償却費、不動産の利回り、国債の利回り</h1>
+  <div class="meta">
+    <span>対象：3年生</span>
+    <span>形式：4択・全4問・各1点</span>
+    <span>配信：2026年12月16日</span>
+  </div>
+</header>
+
+<div class="tiles">
+  <div class="tile t1"><div class="k">回答者</div><div class="v">3<small>人</small></div></div>
+  <div class="tile t2"><div class="k">平均点</div><div class="v">3.0<small>/ 4点</small></div></div>
+  <div class="tile t3"><div class="k">満点</div><div class="v">1<small>人</small></div></div>
+  <div class="tile t4"><div class="k">全員正解の問題</div><div class="v">1<small>/ 4問</small></div></div>
+</div>
+
+<section class="people">
+  <h2>個人別の結果</h2>
+  <div class="person">
+    <div class="nm">F井</div>
+    <div class="marks"><span class="mk ok">問1 ○</span><span class="mk ok">問2 ○</span><span class="mk ok">問3 ○</span><span class="mk ok">問4 ○</span></div>
+    <div class="sc">4<small> / 4</small></div>
+  </div>
+  <div class="person">
+    <div class="nm">T中</div>
+    <div class="marks"><span class="mk ok">問1 ○</span><span class="mk ng">問2 ×</span><span class="mk ok">問3 ○</span><span class="mk ok">問4 ○</span></div>
+    <div class="sc">3<small> / 4</small></div>
+  </div>
+  <div class="person">
+    <div class="nm">Kツ</div>
+    <div class="marks"><span class="mk ok">問1 ○</span><span class="mk ok">問2 ○</span><span class="mk ng">問3 ×</span><span class="mk ng">問4 ×</span></div>
+    <div class="sc">2<small> / 4</small></div>
+  </div>
+</section>
+
+<section class="rate">
+  <h2>問題別の正答者数（回答者3人）</h2>
+  <div class="bar c1"><div class="lab">問1 営業利益</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">3 / 3人</div></div>
+  <div class="bar c2"><div class="lab">問2 減価償却費</div><div class="track"><div class="fill" style="width:66.7%"></div></div><div class="num">2 / 3人</div></div>
+  <div class="bar c3"><div class="lab">問3 不動産の利回り</div><div class="track"><div class="fill" style="width:66.7%"></div></div><div class="num">2 / 3人</div></div>
+  <div class="bar c4"><div class="lab">問4 国債の利回り</div><div class="track"><div class="fill" style="width:66.7%"></div></div><div class="num">2 / 3人</div></div>
+</section>
+
+<section class="q c1">
+  <div class="qhead"><span class="badge">問1 会計</span><span class="rt">正答 3 / 3人</span></div>
+  <p class="qtext">売上総利益が50億円、販管費が40億円のとき、営業利益はいくらか。</p>
+  <div class="choices">
+    <div class="ch"><span>90億円</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>10億円（正解）</span><span class="who">3人</span></div>
+    <div class="ch"><span>40億円</span><span class="who">0人</span></div>
+    <div class="ch"><span>−10億円</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">営業利益 ＝ 売上総利益 − 販管費 ＝ 50 − 40 ＝ 10億円</li>
+      <li>売上総利益：売上高 − 売上原価</li>
+      <li>販管費：販売費及び一般管理費。人件費、広告費、家賃、減価償却費など</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c2">
+  <div class="qhead"><span class="badge">問2 会計</span><span class="rt">正答 2 / 3人</span></div>
+  <p class="qtext">問1に加えて、減価償却費5億円が販管費に追加で計上された。営業利益はいくらになるか。</p>
+  <div class="choices">
+    <div class="ch miss"><span>15億円</span><span class="who">1人</span></div>
+    <div class="ch"><span>10億円</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>5億円（正解）</span><span class="who">2人</span></div>
+    <div class="ch"><span>45億円</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">販管費 40 ＋ 5 ＝ 45億円。営業利益 ＝ 50 − 45 ＝ 5億円</li>
+      <li>減価償却費：費用。営業利益を減らす</li>
+      <li>15億円：減価償却費を足した値。足し戻すのは EBITDA とキャッシュフローの計算</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c3">
+  <div class="qhead"><span class="badge">問3 金融</span><span class="rt">正答 2 / 3人</span></div>
+  <p class="qtext">写真の貼り紙の物件は、利回り5.06%、年間賃料収入18,240,000円。物件の価格はおよそいくらか。</p>
+  <div class="choices">
+    <div class="ch"><span>約92万円</span><span class="who">0人</span></div>
+    <div class="ch"><span>約3,600万円</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>約3億6,000万円（正解）</span><span class="who">2人</span></div>
+    <div class="ch miss"><span>約36億円</span><span class="who">1人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">物件価格 ＝ 年間賃料収入 ÷ 利回り ＝ 18,240,000 ÷ 0.0506 ≒ 3億6,000万円</li>
+      <li>概算：1,824万円 ÷ 0.05 ＝ 1,824万円 × 20 ≒ 3.6億円</li>
+      <li>約36億円：桁の取り違え。5%なら価格は賃料の20倍、200倍ではない</li>
+      <li>貼り紙の利回り：表面利回り。管理費・修繕費・空室を引く前の値</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c4">
+  <div class="qhead"><span class="badge">問4 金融</span><span class="rt">正答 2 / 3人</span></div>
+  <p class="qtext">10年後に1億円で償還される割引国債（利払いなし）が、いま9,000万円で売買されている。年率の利回りはおよそいくらか。</p>
+  <div class="choices">
+    <div class="ch miss"><span>約1.0%</span><span class="who">1人</span></div>
+    <div class="ch ans"><span>約1.1%（正解）</span><span class="who">2人</span></div>
+    <div class="ch"><span>約10%</span><span class="who">0人</span></div>
+    <div class="ch"><span>約11.1%</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">10年間の利益 1,000万円 → 1年あたり100万円。100万円 ÷ 9,000万円 ≒ 1.1%</li>
+      <li>分母：投資額の9,000万円。額面の1億円ではない</li>
+      <li>約1.0%：額面1億円で割った値</li>
+      <li>計算方法：上は単利。複利では約1.06%で、丸めると同じ約1.1%</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <ul>
+    <li>出典：Googleフォームの回答記録（スプレッドシート「ゼミ問題」シート1）</li>
+    <li>集計対象：1人1回。再回答が1件あり、初回の回答を採用</li>
+    <li>氏名：イニシャルと仮名による表記</li>
+    <li>問4の利回り：例題用の数字。実在の国債の値ではない</li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>

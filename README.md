@@ -18,7 +18,7 @@
 
 ## ゼミ（毎週火曜 16:20）
 
-`seminar.html` は「次回 → 後期 → 夏期集中講座 → 講義ネタ速報」の順に区切ってある。
+`seminar.html` は「次回 → 後期 → 夏期集中講座 → 基礎クイズ → 講義ネタ速報」の順に区切ってある。
 
 ### 後期（2026年10月〜）
 
@@ -71,6 +71,12 @@
 | 夏期 第2回 | 2026-08-11 | 為替介入、金利、減価償却、原価率 | [HTML](reviews/lecture_review_20260811.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/reviews/lecture_review_20260811.html) |
 | 夏期 第1回 | 2026-08-04 | 為替・金利・株式投資と企業財務分析 | [HTML](reviews/lecture_review_20260804.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/reviews/lecture_review_20260804.html) |
 
+### 基礎クイズ（3年生）
+
+| 回 | 配信日 | テーマ | ファイル |
+|---|---|---|---|
+| 第1回・集計 | 2026-12-16 | 営業利益、減価償却費、不動産の利回り、国債の利回り | [HTML](quizzes/quiz_result_01.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/quiz_result_01.html) |
+
 ### 講義ネタ速報
 
 | Vol. | 配信日 | 対象期間 | トピック | ファイル |
@@ -114,6 +120,7 @@
 ## 構成
 
 - `news_briefs/lecture_news_YYYYMMDD.html` — 速報 各号の本体（単一HTML・CSSインライン・ダークモード対応・印刷可）
+- `quizzes/quiz_result_NN.html` — 基礎クイズの集計ページ（同上）。氏名はイニシャルと仮名
 - `reviews/lecture_review_YYYYMMDD.html` — 各回の復習ページ（同上）
 - `lectures/lecture_YYYYMMDD.html` — 各回の講義資料（同上）。個別指導回は `lecture_<名字ローマ字>_YYYYMMDD.html`
 - `index.html` — トラック振り分けのハブ。`seminar.html` / `sasaki.html` / `toyonaga.html` — トラック別ポータル
