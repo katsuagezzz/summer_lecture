@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基礎クイズ 第2回 集計｜金融・会計の略語、営業利益、AIのサプライチェーン、OpenAIの株主</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#14181f; --ink2:#3f4855; --ink3:#6b7686;
+  --line:#dfe3ea; --line2:#eef1f5;
+  --macro:#1c6fd4; --macro-bg:#e8f1fd;
+  --corp:#b8480f; --corp-bg:#fdeee6;
+  --bridge:#0e7c66; --bridge-bg:#e4f4f0;
+  --word:#6b3fb5; --word-bg:#f0eafb;
+  --up:#0f7a4d; --up-bg:#e3f5ec; --down:#c02626; --down-bg:#fdecec;
+  --q-bg:#fbf7e8; --q-line:#e0cf94;
+  --note-bg:#f1f3f7;
+  --hero1:#1c6fd4; --hero2:#6b3fb5; --hero3:#d6457a;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1116; --panel:#161b23; --ink:#e8ecf2; --ink2:#b6c0cd; --ink3:#8a95a4;
+    --line:#2a323d; --line2:#212832;
+    --macro:#6fb2ff; --macro-bg:#132539;
+    --corp:#ff9c66; --corp-bg:#331e12;
+    --bridge:#5fd6bb; --bridge-bg:#0f2a26;
+    --word:#c3a6f5; --word-bg:#241a36;
+    --up:#4fc98a; --up-bg:#10291d; --down:#ff7b7b; --down-bg:#331717;
+    --q-bg:#221f14; --q-line:#4a422a;
+    --note-bg:#1b212a;
+    --hero1:#174f96; --hero2:#4b2c85; --hero3:#8f2c52;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px; margin:0 auto; padding:22px 22px 80px;}
+.backlink{display:inline-block; font-size:13px; font-weight:700; color:var(--ink3); text-decoration:none; margin-bottom:10px;}
+.backlink:hover{color:var(--macro);}
+
+header.hero{
+  background:linear-gradient(120deg,var(--hero1),var(--hero2) 55%,var(--hero3));
+  color:#fff; border-radius:16px; padding:28px 30px; margin-bottom:22px;
+}
+.vol{font-size:13px; letter-spacing:.18em; font-weight:700; opacity:.85;}
+h1{font-size:30px; line-height:1.35; margin:6px 0 12px;}
+.meta{display:flex; flex-wrap:wrap; gap:8px 24px; font-size:14px; opacity:.95;}
+
+.tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:22px;}
+.tile{border-radius:14px; padding:18px 18px 16px; border:1px solid var(--line);}
+.tile .k{font-size:12.5px; font-weight:700; letter-spacing:.08em;}
+.tile .v{font-size:34px; font-weight:800; line-height:1.2; margin-top:4px;}
+.tile .v small{font-size:15px; font-weight:700; margin-left:3px;}
+.tile.t1{background:var(--macro-bg); color:var(--macro);}
+.tile.t2{background:var(--word-bg); color:var(--word);}
+.tile.t3{background:var(--bridge-bg); color:var(--bridge);}
+.tile.t4{background:var(--corp-bg); color:var(--corp);}
+
+section{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px 26px 26px; margin-bottom:22px;}
+h2{font-size:21px; margin:0 0 16px; padding-left:12px; border-left:6px solid var(--macro);}
+section.people h2{border-left-color:var(--word);}
+section.rate h2{border-left-color:var(--bridge);}
+
+/* 個人別 */
+.person{display:grid; grid-template-columns:90px 1fr 70px; gap:14px; align-items:center; padding:12px 0; border-top:1px solid var(--line2);}
+.person:first-of-type{border-top:none;}
+.person .nm{font-size:18px; font-weight:800;}
+.marks{display:flex; gap:8px; flex-wrap:wrap;}
+.mk{min-width:64px; text-align:center; font-size:13px; font-weight:700; padding:6px 8px; border-radius:10px;}
+.mk.ok{background:var(--up-bg); color:var(--up);}
+.mk.ng{background:var(--down-bg); color:var(--down);}
+.person .sc{font-size:22px; font-weight:800; text-align:right;}
+.person .sc small{font-size:13px; color:var(--ink3); font-weight:700;}
+
+/* 問題別の正答者数 */
+.bar{display:grid; grid-template-columns:170px 1fr 70px; gap:12px; align-items:center; margin-bottom:10px; font-size:14.5px;}
+.bar .lab{font-weight:700;}
+.track{height:18px; background:var(--line2); border-radius:999px; overflow:hidden;}
+.fill{height:100%; border-radius:999px;}
+.c1 .fill{background:var(--macro);} .c2 .fill{background:var(--corp);}
+.c3 .fill{background:var(--bridge);} .c4 .fill{background:var(--word);}
+.bar .num{text-align:right; font-weight:800;}
+
+/* 問題ごと */
+section.q{border-top:6px solid var(--macro);}
+section.q.c2{border-top-color:var(--corp);}
+section.q.c3{border-top-color:var(--bridge);}
+section.q.c4{border-top-color:var(--word);}
+.qhead{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px;}
+.badge{font-size:12.5px; font-weight:700; letter-spacing:.08em; padding:4px 12px; border-radius:999px;}
+.c1 .badge{background:var(--macro-bg); color:var(--macro);}
+.c2 .badge{background:var(--corp-bg); color:var(--corp);}
+.c3 .badge{background:var(--bridge-bg); color:var(--bridge);}
+.c4 .badge{background:var(--word-bg); color:var(--word);}
+.qhead .rt{font-size:13.5px; font-weight:700; color:var(--ink3);}
+.qtext{font-size:17.5px; font-weight:700; line-height:1.7; margin:0 0 14px;}
+.choices{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:16px;}
+.ch{border:1px solid var(--line); border-radius:10px; padding:10px 14px; display:flex; justify-content:space-between; gap:10px; font-size:15px;}
+.ch .who{font-size:13px; color:var(--ink3); font-weight:700; white-space:nowrap;}
+.ch.ans{border-color:var(--up); background:var(--up-bg); font-weight:800;}
+.ch.ans .who{color:var(--up);}
+.ch.miss{border-color:var(--down); background:var(--down-bg);}
+.ch.miss .who{color:var(--down);}
+.passage{background:var(--note-bg); border-radius:10px; padding:12px 16px; font-size:15px; margin:0 0 14px;}
+.exp{background:var(--q-bg); border:1px solid var(--q-line); border-radius:10px; padding:14px 18px;}
+.exp h3{font-size:13px; letter-spacing:.1em; margin:0 0 6px; color:var(--ink3);}
+.exp ul{margin:0; padding-left:1.2em;}
+.exp li{margin-bottom:3px;}
+.exp .f{font-weight:800;}
+
+footer{font-size:13px; color:var(--ink3); line-height:1.8; padding:0 4px;}
+footer ul{margin:0; padding-left:1.2em;}
+
+@media (max-width:720px){
+  .tiles{grid-template-columns:repeat(2,1fr);}
+  .choices{grid-template-columns:1fr;}
+  .person{grid-template-columns:70px 1fr 56px;}
+  .bar{grid-template-columns:100px 1fr 56px;}
+  h1{font-size:24px;}
+}
+@media print{
+  body{background:#fff;} section,.tile{break-inside:avoid;}
+  header.hero{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="../seminar.html">← ゼミの資料一覧へ</a>
+
+<header class="hero">
+  <div class="vol">基礎クイズ 第2回 集計</div>
+  <h1>金融・会計の略語、営業利益、AIのサプライチェーン、OpenAIの株主</h1>
+  <div class="meta">
+    <span>対象：3年生</span>
+    <span>形式：4択・全9問・各1点</span>
+    <span>配信：2026年12月22日</span>
+  </div>
+</header>
+
+<div class="tiles">
+  <div class="tile t1"><div class="k">回答者</div><div class="v">2<small>人</small></div></div>
+  <div class="tile t2"><div class="k">平均点</div><div class="v">9.0<small>/ 9点</small></div></div>
+  <div class="tile t3"><div class="k">満点</div><div class="v">2<small>人</small></div></div>
+  <div class="tile t4"><div class="k">全員正解の問題</div><div class="v">9<small>/ 9問</small></div></div>
+</div>
+
+<section class="people">
+  <h2>個人別の結果</h2>
+  <div class="person">
+    <div class="nm">T中</div>
+    <div class="marks"><span class="mk ok">問1 ○</span><span class="mk ok">問2 ○</span><span class="mk ok">問3 ○</span><span class="mk ok">問4 ○</span><span class="mk ok">問5 ○</span><span class="mk ok">問6 ○</span><span class="mk ok">問7 ○</span><span class="mk ok">問8 ○</span><span class="mk ok">問9 ○</span></div>
+    <div class="sc">9<small> / 9</small></div>
+  </div>
+  <div class="person">
+    <div class="nm">Kツ</div>
+    <div class="marks"><span class="mk ok">問1 ○</span><span class="mk ok">問2 ○</span><span class="mk ok">問3 ○</span><span class="mk ok">問4 ○</span><span class="mk ok">問5 ○</span><span class="mk ok">問6 ○</span><span class="mk ok">問7 ○</span><span class="mk ok">問8 ○</span><span class="mk ok">問9 ○</span></div>
+    <div class="sc">9<small> / 9</small></div>
+  </div>
+</section>
+
+<section class="rate">
+  <h2>問題別の正答者数（回答者2人）</h2>
+  <div class="bar c4"><div class="lab">問1 ECB</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">2 / 2人</div></div>
+  <div class="bar c4"><div class="lab">問2 CPI</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">2 / 2人</div></div>
+  <div class="bar c4"><div class="lab">問3 FRB</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">2 / 2人</div></div>
+  <div class="bar c4"><div class="lab">問4 EPS</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">2 / 2人</div></div>
+  <div class="bar c4"><div class="lab">問5 SOX（指数）</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">2 / 2人</div></div>
+  <div class="bar c4"><div class="lab">問6 RPO</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">2 / 2人</div></div>
+  <div class="bar c2"><div class="lab">問7 営業利益</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">2 / 2人</div></div>
+  <div class="bar c3"><div class="lab">問8 上流と下流</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">2 / 2人</div></div>
+  <div class="bar c1"><div class="lab">問9 OpenAIの株主</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="num">2 / 2人</div></div>
+</section>
+
+<section class="q c4">
+  <div class="qhead"><span class="badge">問1 語句</span><span class="rt">正答 2 / 2人</span></div>
+  <p class="qtext">次の語句の正式名称（英語）を選べ。ECB</p>
+  <div class="choices">
+    <div class="ch"><span>European Credit Bureau</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>European Central Bank（正解）</span><span class="who">2人</span></div>
+    <div class="ch"><span>Euro Currency Board</span><span class="who">0人</span></div>
+    <div class="ch"><span>European Commercial Bank</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">European Central Bank ＝ 欧州中央銀行</li>
+      <li>役割：ユーロ圏の金融政策</li>
+      <li>本部：フランクフルト</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c4">
+  <div class="qhead"><span class="badge">問2 語句</span><span class="rt">正答 2 / 2人</span></div>
+  <p class="qtext">次の語句の正式名称（英語）を選べ。CPI</p>
+  <div class="choices">
+    <div class="ch ans"><span>Consumer Price Index（正解）</span><span class="who">2人</span></div>
+    <div class="ch"><span>Corporate Profit Index</span><span class="who">0人</span></div>
+    <div class="ch"><span>Consumer Purchasing Indicator</span><span class="who">0人</span></div>
+    <div class="ch"><span>Core Price Inflation</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">Consumer Price Index ＝ 消費者物価指数</li>
+      <li>中身：消費者が買う財・サービスの価格の動き</li>
+      <li>公表：日本は総務省、米国は労働省労働統計局。毎月</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c4">
+  <div class="qhead"><span class="badge">問3 語句</span><span class="rt">正答 2 / 2人</span></div>
+  <p class="qtext">次の語句の正式名称（英語）を選べ。FRB</p>
+  <div class="choices">
+    <div class="ch"><span>Federal Revenue Board</span><span class="who">0人</span></div>
+    <div class="ch"><span>Financial Regulation Board</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>Federal Reserve Board（正解）</span><span class="who">2人</span></div>
+    <div class="ch"><span>Federal Reserve Bureau</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">Federal Reserve Board ＝ 米連邦準備制度理事会</li>
+      <li>位置づけ：米国の中央銀行制度の最高機関</li>
+      <li>政策金利の決定：FOMC（連邦公開市場委員会）</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c4">
+  <div class="qhead"><span class="badge">問4 語句</span><span class="rt">正答 2 / 2人</span></div>
+  <p class="qtext">次の語句の正式名称（英語）を選べ。EPS</p>
+  <div class="choices">
+    <div class="ch"><span>Equity Per Share</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>Earnings Per Share（正解）</span><span class="who">2人</span></div>
+    <div class="ch"><span>Earnings Profit Statement</span><span class="who">0人</span></div>
+    <div class="ch"><span>Expected Price of Stock</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">Earnings Per Share ＝ 1株当たり利益</li>
+      <li>式：純利益 ÷ 発行済株式数</li>
+      <li>関連：PER ＝ 株価 ÷ EPS</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c4">
+  <div class="qhead"><span class="badge">問5 語句</span><span class="rt">正答 2 / 2人</span></div>
+  <p class="qtext">次の語句の正式名称（英語）を選べ。SOX（指数）</p>
+  <div class="choices">
+    <div class="ch"><span>Sarbanes-Oxley Index</span><span class="who">0人</span></div>
+    <div class="ch"><span>Standard Options Exchange Index</span><span class="who">0人</span></div>
+    <div class="ch"><span>S&amp;P Software Sector Index</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>PHLX Semiconductor Sector Index（正解）</span><span class="who">2人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">PHLX Semiconductor Sector Index ＝ フィラデルフィア半導体株指数</li>
+      <li>中身：米国上場の半導体関連株の指数</li>
+      <li>Sarbanes-Oxley：米国の企業改革法。略称は同じ SOX で、指数とは別物</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c4">
+  <div class="qhead"><span class="badge">問6 語句</span><span class="rt">正答 2 / 2人</span></div>
+  <p class="qtext">次の語句の正式名称（英語）を選べ。RPO</p>
+  <div class="choices">
+    <div class="ch ans"><span>Remaining Performance Obligations（正解）</span><span class="who">2人</span></div>
+    <div class="ch"><span>Revenue Per Order</span><span class="who">0人</span></div>
+    <div class="ch"><span>Recurring Profit Outlook</span><span class="who">0人</span></div>
+    <div class="ch"><span>Return on Purchase Obligations</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">Remaining Performance Obligations ＝ 残存履行義務</li>
+      <li>中身：契約済みで、まだ売上に計上していない金額</li>
+      <li>在り処：決算書の注記</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c2">
+  <div class="qhead"><span class="badge">問7 会計</span><span class="rt">正答 2 / 2人</span></div>
+  <p class="qtext">売上100万円、売上原価30万円、営業費用20万円（減価償却費を除く）、減価償却費5万円のとき、営業利益（損益）はいくらか。</p>
+  <div class="choices">
+    <div class="ch"><span>70万円</span><span class="who">0人</span></div>
+    <div class="ch"><span>55万円</span><span class="who">0人</span></div>
+    <div class="ch"><span>50万円</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>45万円（正解）</span><span class="who">2人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">営業利益 ＝ 100 − 30 − 20 − 5 ＝ 45万円</li>
+      <li>70万円：売上総利益（100 − 30）</li>
+      <li>50万円：減価償却費を引く前の値</li>
+      <li>55万円：減価償却費を足した値</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c3">
+  <div class="qhead"><span class="badge">問8 サプライチェーン</span><span class="rt">正答 2 / 2人</span></div>
+  <p class="qtext">下の文章から、マイクロンとオラクルはどちらがサプライチェーンの上流か。</p>
+  <p class="passage">同じAI需要で、キャッシュの向きが逆。マイクロンはメモリを売る側で、代金がすぐ入る。オラクルはデータセンターを建てて貸す側で、建設費が先に出て、代金は数年かけて入る。損益計算書は両社とも黒字。</p>
+  <div class="choices">
+    <div class="ch"><span>オラクル</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>マイクロン（正解）</span><span class="who">2人</span></div>
+    <div class="ch"><span>同じ階層</span><span class="who">0人</span></div>
+    <div class="ch"><span>文章からは判断できない</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">上流：マイクロン。メモリ（部品）を売る側</li>
+      <li>下流：オラクル。部品を積んだデータセンターを建てて貸す側</li>
+      <li>上流と下流の区別：モノが流れる順番。会社の規模や利益の大小ではない</li>
+    </ul>
+  </div>
+</section>
+
+<section class="q c1">
+  <div class="qhead"><span class="badge">問9 企業</span><span class="rt">正答 2 / 2人</span></div>
+  <p class="qtext">次のうち、OpenAIの株主はどれか。</p>
+  <div class="choices">
+    <div class="ch"><span>オラクル</span><span class="who">0人</span></div>
+    <div class="ch"><span>マイクロン</span><span class="who">0人</span></div>
+    <div class="ch ans"><span>マイクロソフト（正解）</span><span class="who">2人</span></div>
+    <div class="ch"><span>アルファベット（グーグル）</span><span class="who">0人</span></div>
+  </div>
+  <div class="exp">
+    <h3>解説</h3>
+    <ul>
+      <li class="f">マイクロソフト。2019年から出資</li>
+      <li>株主：出資して株式を持つ会社</li>
+      <li>取引先：モノやサービスを売り買いする会社。株主とは別の関係</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <ul>
+    <li>出典：Googleフォームの回答記録（スプレッドシート「ゼミ問題」シート2）</li>
+    <li>集計対象：1人1回。再回答なし</li>
+    <li>氏名：イニシャルと仮名による表記</li>
+    <li>問8の文章：出題用に書いた要約。両社の決算書の引用ではない</li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>
