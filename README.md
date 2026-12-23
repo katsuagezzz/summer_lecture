@@ -75,6 +75,7 @@
 
 | 回 | 配信日 | テーマ | ファイル |
 |---|---|---|---|
+| 第2回・集計 | 2026-12-22 | 金融・会計の略語、営業利益、AIのサプライチェーン、OpenAIの株主 | [HTML](quizzes/quiz_result_02.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/quiz_result_02.html) |
 | 第1回・集計 | 2026-12-16 | 営業利益、減価償却費、不動産の利回り、国債の利回り | [HTML](quizzes/quiz_result_01.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/quiz_result_01.html) |
 
 ### 講義ネタ速報
