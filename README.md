@@ -85,6 +85,12 @@
 | 2 | 2026-08-25 | 2026-08-21 〜 08-25 | 金利・株・円の需給 | [HTML](news_briefs/lecture_news_20260825.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/news_briefs/lecture_news_20260825.html) |
 | 1 | 2026-08-09 | 2026-08-05 〜 08-09 | 為替介入とトヨタ・ソフトバンクG | [HTML](news_briefs/lecture_news_20260809.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/news_briefs/lecture_news_20260809.html) |
 
+### 参考資料
+
+| 配信日 | 対象 | テーマ | ファイル |
+|---|---|---|---|
+| 2026-12-25 | 1年生向け | Gartner 戦略的テクノロジのトップ・トレンド 2027年版 | [HTML](extras/tech_trends_2027.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/tech_trends_2027.html) |
+
 ## 個別指導 — 佐々木さん
 
 決算ケーススタディ。各資料の上部のタブで前後の回に行き来できる。
@@ -123,6 +129,7 @@
 - `news_briefs/lecture_news_YYYYMMDD.html` — 速報 各号の本体（単一HTML・CSSインライン・ダークモード対応・印刷可）
 - `tools/build_quiz_result.py` — 基礎クイズの集計ページを作るスクリプト
 - `quizzes/quiz_result_NN.html` — 基礎クイズの集計ページ（同上）。氏名はイニシャルと仮名
+- `extras/` — 講義回に属さない参考資料（同上）。ゼミのポータルの「参考資料」に載せる
 - `reviews/lecture_review_YYYYMMDD.html` — 各回の復習ページ（同上）
 - `lectures/lecture_YYYYMMDD.html` — 各回の講義資料（同上）。個別指導回は `lecture_<名字ローマ字>_YYYYMMDD.html`
 - `index.html` — トラック振り分けのハブ。`seminar.html` / `sasaki.html` / `toyonaga.html` — トラック別ポータル
