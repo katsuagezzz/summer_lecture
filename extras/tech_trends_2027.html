@@ -6,134 +6,144 @@
 <title>Gartner 戦略的テクノロジのトップ・トレンド 2027年版｜非テキストAI、AIエージェントの統制、ソブリン・テック</title>
 <style>
 :root{
-  --bg:#f6f7f9; --panel:#ffffff; --ink:#14181f; --ink2:#3f4855; --ink3:#6b7686;
-  --line:#dfe3ea; --line2:#eef1f5;
-  --macro:#1c6fd4; --macro-bg:#e8f1fd;
-  --corp:#b8480f; --corp-bg:#fdeee6;
-  --bridge:#0e7c66; --bridge-bg:#e4f4f0;
-  --word:#6b3fb5; --word-bg:#f0eafb;
-  --accent:#14181f;
-  --note-bg:#f1f3f7;
+  --bg:#fdf6ec; --dot:#efd9bf; --panel:#ffffff; --ink:#1d1a17; --ink2:#4a443d; --ink3:#7a7168; --edge:#1d1a17;
+  --line:#e6dccd; --line2:#f3ebdf;
+  --macro:#2f7be6; --macro-bg:#e3efff;
+  --corp:#f2557a; --corp-bg:#fde6ec;
+  --bridge:#1fa463; --bridge-bg:#ddf5e8;
+  --word:#8b4fe0; --word-bg:#efe6fd;
+  --sun:#f9c74f; --sun-bg:#fdf3d1;
+  --accent:#1d1a17; --note-bg:#fdf3d1;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0e1116; --panel:#161b23; --ink:#e8ecf2; --ink2:#b6c0cd; --ink3:#8a95a4;
-    --line:#2a323d; --line2:#212832;
-    --macro:#6fb2ff; --macro-bg:#132539;
-    --corp:#ff9c66; --corp-bg:#331e12;
-    --bridge:#5fd6bb; --bridge-bg:#0f2a26;
-    --word:#c3a6f5; --word-bg:#241a36;
-    --accent:#e8ecf2;
-    --note-bg:#1b212a;
+    --bg:#1b1815; --dot:#332c25; --panel:#25211d; --ink:#f5efe6; --ink2:#d4ccc1; --ink3:#a59b8f; --edge:#f0e8dc;
+    --line:#3a332c; --line2:#2e2823;
+    --macro:#6aa6ff; --macro-bg:#1b2a40;
+    --corp:#ff7f9c; --corp-bg:#3d2229;
+    --bridge:#4fd08e; --bridge-bg:#183324;
+    --word:#b48cff; --word-bg:#2c2140;
+    --sun:#f2c53d; --sun-bg:#3a3014;
+    --accent:#f5efe6; --note-bg:#3a3014;
   }
 }
 *{box-sizing:border-box;}
 body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  margin:0; background-color:var(--bg); background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px); background-size:22px 22px; color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
   font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1040px; margin:0 auto; padding:22px 22px 80px;}
-.backlink{display:inline-block; font-size:13px; font-weight:700; color:var(--ink3); text-decoration:none; margin-bottom:10px;}
-@media print{.backlink{display:none;}}
-header.masthead{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; border-top:6px solid var(--accent);}
-.vol{font-size:13px; letter-spacing:.18em; color:var(--ink3); font-weight:700;}
-h1.title{font-size:30px; line-height:1.35; margin:6px 0 14px;}
-.meta{display:flex; flex-wrap:wrap; gap:8px 26px; font-size:14px; color:var(--ink2); border-top:1px solid var(--line2); padding-top:14px;}
-.meta b{color:var(--ink);}
-.lede{margin:18px 0 0; padding:14px 18px 14px 38px; background:var(--note-bg); border-radius:10px; font-size:16.5px; line-height:1.9;}
-.lede li{margin:2px 0;}
+.backlink{display:inline-block; font-size:13px; font-weight:800; color:var(--ink2); text-decoration:none; margin-bottom:14px; background:var(--panel); border:2px solid var(--edge); border-radius:999px; padding:3px 14px;}
+header.masthead{position:relative; overflow:hidden; background:linear-gradient(100deg,#2f7be6 0%,#8b4fe0 45%,#f2557a 100%); color:#fff; border:4px solid var(--edge); border-radius:26px; box-shadow:6px 7px 0 var(--edge); padding:24px 28px 22px; margin-bottom:26px;}
+.vol{display:inline-block; font-size:13px; letter-spacing:.08em; font-weight:900; color:#1d1a17; background:#fff; border:3px solid #1d1a17; border-radius:999px; padding:2px 16px;}
+h1.title{font-size:31px; line-height:1.35; margin:12px 0 14px; font-weight:900; text-shadow:0 2px 0 rgba(0,0,0,.2); max-width:720px;}
+.hero{position:absolute; right:14px; top:10px; width:210px; height:150px; opacity:.95;}
+.meta{display:flex; flex-wrap:wrap; gap:8px 10px; font-size:13.5px;}
+.meta span{background:rgba(255,255,255,.92); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:2px 14px; font-weight:600;}
+.meta b{font-weight:900;}
+.lede{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; font-size:15.5px; font-weight:800; line-height:1.5;}
+.lede li{background:#fff; color:#1d1a17; border:3px solid #1d1a17; border-radius:16px; padding:10px 14px; box-shadow:3px 3px 0 #1d1a17;}
+.lede li::before{display:block; font-size:22px; line-height:1.2;}
+.lede li:nth-child(1)::before{content:"🔟";} .lede li:nth-child(2)::before{content:"🔢🎙️🌍";} .lede li:nth-child(3)::before{content:"🛡️";}
 
-nav.toc{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 24px; margin-bottom:22px;}
-nav.toc h2{font-size:15px; margin:0 0 10px; letter-spacing:.06em; color:var(--ink3);}
-nav.toc ol{margin:0; padding-left:1.4em; font-size:15px;}
+nav.toc{background:var(--panel); border:3px solid var(--edge); border-radius:18px; box-shadow:4px 4px 0 var(--edge); padding:16px 22px; margin-bottom:26px;}
+nav.toc h2{display:inline-block; font-size:14px; margin:0 0 10px; font-weight:900; background:var(--ink); color:var(--bg); border-radius:999px; padding:2px 16px;}
+nav.toc ol{margin:0; padding-left:1.4em; font-size:15px; font-weight:700;}
 nav.toc li{margin-bottom:4px;}
-nav.toc a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line);}
+nav.toc a{color:var(--ink); text-decoration:none; border-bottom:3px dotted var(--sun);}
 
-section.topic{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px 28px 28px; margin-bottom:22px;}
-.badge{display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.08em; padding:4px 12px; border-radius:999px; margin-bottom:10px;}
-.badge.macro{background:var(--macro-bg); color:var(--macro);}
-.badge.corp{background:var(--corp-bg); color:var(--corp);}
-.badge.bridge{background:var(--bridge-bg); color:var(--bridge);}
-.badge.word{background:var(--word-bg); color:var(--word);}
-h2.h{font-size:23px; line-height:1.4; margin:0 0 6px;}
-.sub{font-size:14.5px; color:var(--ink3); margin:0 0 18px;}
-h3{font-size:16px; margin:22px 0 8px;}
+section.topic{background:var(--panel); border:4px solid var(--edge); border-radius:24px; box-shadow:6px 7px 0 var(--edge); padding:26px 28px 28px; margin-bottom:30px;}
+section.topic.t1{border-top:14px solid var(--macro);} section.topic.t2{border-top:14px solid var(--corp);} section.topic.t3{border-top:14px solid var(--bridge);}
+.badge{display:inline-block; font-size:13px; font-weight:900; letter-spacing:.06em; padding:3px 16px; border-radius:999px; margin-bottom:10px; border:3px solid var(--edge); color:#fff;}
+.badge.macro{background:var(--macro);} .badge.corp{background:var(--corp);} .badge.bridge{background:var(--bridge);} .badge.word{background:var(--word);}
+@media (prefers-color-scheme: dark){.badge{color:#1b1815;}}
+h2.h{font-size:25px; line-height:1.4; margin:0 0 6px; font-weight:900;}
+.sub{font-size:14.5px; color:var(--ink2); margin:0 0 18px; font-weight:600;}
+h3{font-size:16px; margin:22px 0 8px; font-weight:900;}
+section.topic > h3{display:inline-block; background:var(--panel); border:3px solid var(--edge); border-radius:999px; padding:1px 16px; margin-bottom:12px;}
 
-/* 基本事項 */
-.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 6px;}
-.fact{border:1px solid var(--line); border-radius:10px; padding:12px 14px;}
-.fact .lb{font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--ink3);}
-.fact .v{font-size:15.5px; font-weight:700; line-height:1.5; margin-top:2px;}
+.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 6px;}
+.fact{border:3px solid var(--edge); border-radius:16px; padding:12px 14px; background:var(--sun-bg); box-shadow:3px 3px 0 var(--edge);}
+.fact .lb{font-size:12px; font-weight:900; letter-spacing:.08em; color:var(--ink2);}
+.fact .v{font-size:16px; font-weight:900; line-height:1.5; margin-top:2px;}
 .fact .n{font-size:13px; color:var(--ink2); line-height:1.6; margin-top:4px;}
 
-/* 用語 */
 dl.words{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0;}
-dl.words div{background:var(--word-bg); border-radius:10px; padding:10px 14px;}
-dl.words dt{font-weight:700; color:var(--word); font-size:14.5px;}
+dl.words div{background:var(--word-bg); border:2px solid var(--word); border-radius:14px; padding:10px 14px;}
+dl.words dt{font-weight:900; color:var(--word); font-size:15px;}
 dl.words dd{margin:2px 0 0; font-size:14px; line-height:1.65; color:var(--ink);}
 
-/* 図 */
-figure{margin:18px 0 4px;}
-figcaption{font-size:13px; color:var(--ink3); margin-top:8px; line-height:1.6;}
-.map{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
-.map .col{border-radius:12px; padding:14px; border:1px solid var(--line);}
+figure{margin:22px 0 4px;}
+figcaption{font-size:13px; color:var(--ink3); margin-top:10px; line-height:1.6;}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.map .col{border-radius:18px; padding:14px; border:3px solid var(--edge); box-shadow:4px 4px 0 var(--edge);}
 .map .col.t1{background:var(--macro-bg);} .map .col.t2{background:var(--corp-bg);} .map .col.t3{background:var(--bridge-bg);}
-.map .th{font-size:12px; font-weight:700; letter-spacing:.08em;}
-.map .tn{font-size:15.5px; font-weight:700; line-height:1.45; margin:2px 0 10px;}
-.map .t1 .th,.map .t1 .tn{color:var(--macro);} .map .t2 .th,.map .t2 .tn{color:var(--corp);} .map .t3 .th,.map .t3 .tn{color:var(--bridge);}
-.map a{display:flex; align-items:center; gap:8px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:7px 10px; margin-top:6px; font-size:14px; font-weight:700; color:var(--ink); text-decoration:none; line-height:1.4;}
-.map a .no{font-size:12px; color:var(--ink3); min-width:1.4em;}
+.map .th{display:inline-block; font-size:12px; font-weight:900; letter-spacing:.08em; color:#fff; border-radius:999px; padding:0 12px; border:2px solid var(--edge);}
+.map .t1 .th{background:var(--macro);} .map .t2 .th{background:var(--corp);} .map .t3 .th{background:var(--bridge);}
+@media (prefers-color-scheme: dark){.map .th{color:#1b1815;}}
+.map .tn{font-size:15.5px; font-weight:900; line-height:1.45; margin:6px 0 10px;}
+.map a{display:flex; align-items:center; gap:8px; background:var(--panel); border:2px solid var(--edge); border-radius:12px; padding:7px 10px; margin-top:7px; font-size:14px; font-weight:800; color:var(--ink); text-decoration:none; line-height:1.4;}
+.map a .no{font-size:12px; font-weight:900; min-width:1.9em; text-align:center; border-radius:999px; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17;}
 
-/* トレンドカード */
-.trend{border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-top:14px; break-inside:avoid;}
-.trend .top{display:flex; gap:14px; align-items:center; margin-bottom:10px;}
-.trend .ico{flex:none; width:60px; height:60px; border-radius:12px; display:flex; align-items:center; justify-content:center;}
+.trend{border:3px solid var(--edge); border-radius:20px; padding:18px 20px; margin-top:18px; break-inside:avoid; background:var(--panel); box-shadow:4px 4px 0 var(--edge);}
+.trend .top{display:flex; gap:16px; align-items:center; margin-bottom:12px;}
+.trend .ico{flex:none; width:132px; height:99px; border-radius:16px; border:3px solid var(--edge); overflow:hidden;}
 .t1 .ico{background:var(--macro-bg); color:var(--macro);} .t2 .ico{background:var(--corp-bg); color:var(--corp);} .t3 .ico{background:var(--bridge-bg); color:var(--bridge);}
-.ico svg{width:40px; height:40px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round;}
-.trend .no{font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--ink3);}
-.trend h3{font-size:19px; margin:0; line-height:1.4;}
-.trend .en{font-size:13px; color:var(--ink3);}
+.ico svg{width:100%; height:100%; display:block;}
+.ico .s{fill:none; stroke:var(--edge); stroke-width:3; stroke-linecap:round; stroke-linejoin:round;}
+.ico .c{fill:currentColor; stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .y{fill:var(--sun); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .w{fill:var(--panel); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .k{fill:var(--edge);}
+.trend .no{display:inline-block; font-size:13px; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 12px;}
+.trend h3{font-size:21px; margin:4px 0 0; line-height:1.4; font-weight:900;}
+.trend .en{font-size:13px; color:var(--ink3); font-weight:700;}
 .trend ul{margin:0; padding-left:1.3em; font-size:15px;}
 .trend li{margin:3px 0;}
-.row{display:grid; grid-template-columns:7.2em 1fr; gap:4px 12px; margin-top:10px; font-size:14.5px; align-items:start;}
-.row .k{font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--ink3); padding-top:3px;}
-.pred{background:var(--note-bg); border-radius:8px; padding:8px 12px; line-height:1.65;}
-.tag{display:inline-block; font-size:11px; font-weight:700; border:1px solid var(--line); border-radius:4px; padding:0 6px; margin-right:6px; color:var(--ink2); background:var(--panel); white-space:nowrap;}
-.w{background:var(--word-bg); border-radius:8px; padding:8px 12px; line-height:1.65;}
-.w b{color:var(--word);}
+.trend li::marker{color:var(--ink3);}
+.row{display:grid; grid-template-columns:7.4em 1fr; gap:4px 12px; margin-top:10px; font-size:14.5px; align-items:start;}
+.row .k{font-size:12px; font-weight:900; letter-spacing:.04em; color:var(--ink2); padding-top:6px;}
+.pred{background:var(--sun-bg); border:2px solid var(--edge); border-radius:12px; padding:8px 12px; line-height:1.65; font-weight:700;}
+.tag{display:inline-block; font-size:11px; font-weight:900; border:2px solid var(--edge); border-radius:999px; padding:0 9px; margin-right:6px; color:#1d1a17; background:var(--sun); white-space:nowrap;}
+.w{background:var(--word-bg); border-radius:12px; padding:8px 12px; line-height:1.65;}
+.w b{color:var(--word); font-weight:900;}
 .co{display:flex; flex-wrap:wrap; gap:6px;}
-.co span{border:1px solid var(--line); border-radius:8px; padding:4px 10px; font-size:13.5px; line-height:1.5; background:var(--panel);}
-.co span b{font-weight:700;} .co span i{font-style:normal; color:var(--ink3); font-size:12.5px;}
+.co span{border:2px solid var(--edge); border-radius:999px; padding:3px 12px; font-size:13.5px; line-height:1.5; background:var(--panel);}
+.co span b{font-weight:900;} .co span i{font-style:normal; color:var(--ink3); font-size:12.5px;}
 
-/* 図2 */
 .chart text{font-family:inherit; fill:var(--ink);}
-.chart .lab{font-size:13px; font-weight:700;}
+.chart .lab{font-size:13px; font-weight:900;}
 .chart .den{font-size:11.5px; fill:var(--ink3);}
-.chart .val{font-size:13px; font-weight:700;}
+.chart .val{font-size:14px; font-weight:900;}
 .chart .ax{font-size:11px; fill:var(--ink3);}
-.chart .grid{stroke:var(--line); stroke-width:1;}
+.chart .grid{stroke:var(--line); stroke-width:1.5; stroke-dasharray:3 4;}
 .chart .bg{fill:var(--line2);}
-.chart .b1{fill:var(--macro);} .chart .b2{fill:var(--corp);} .chart .b3{fill:var(--bridge);}
-.chart .now{stroke:var(--ink); stroke-width:2.5;}
+.chart .b1{fill:var(--macro); stroke:var(--edge); stroke-width:2;} .chart .b2{fill:var(--corp); stroke:var(--edge); stroke-width:2;} .chart .b3{fill:var(--bridge); stroke:var(--edge); stroke-width:2;}
+.chart .now{stroke:var(--sun); stroke-width:5; stroke-linecap:round;}
 
-footer{font-size:13px; color:var(--ink2); line-height:1.8; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 24px;}
-footer h2{font-size:14px; margin:0 0 6px; color:var(--ink3); letter-spacing:.06em;}
+footer{font-size:13px; color:var(--ink2); line-height:1.8; background:var(--panel); border:3px solid var(--edge); border-radius:18px; padding:20px 24px;}
+footer h2{font-size:14px; margin:0 0 6px; color:var(--ink); font-weight:900;}
 footer h2:not(:first-child){margin-top:16px;}
 footer ul{margin:0; padding-left:1.3em;}
 footer a{color:var(--macro); word-break:break-all;}
 
 @media (max-width:760px){
-  .facts,.map,dl.words{grid-template-columns:1fr;}
+  .facts,.map,dl.words,.lede{grid-template-columns:1fr;}
   .row{grid-template-columns:1fr;}
-  h1.title{font-size:24px;}
-  section.topic,header.masthead{padding:20px 18px;}
+  h1.title{font-size:23px;}
+  .hero{display:none;}
+  section.topic,header.masthead{padding:20px 16px;}
+  .trend{padding:14px 14px;}
+  .trend .ico{width:96px; height:72px;}
+  .trend h3{font-size:18px;}
 }
 @media print{
   body{background:#fff; font-size:12.5px;}
   .wrap{max-width:none; padding:0;}
-  section.topic,header.masthead,footer,nav.toc{border-radius:0; break-inside:auto;}
-  nav.toc{display:none;}
+  section.topic,header.masthead,footer,nav.toc,.trend,.fact,.map .col,.lede li{box-shadow:none;}
+  header.masthead{background:#fff; color:#000;} h1.title{text-shadow:none;}
+  nav.toc,.backlink,.hero{display:none;}
 }
 </style>
 </head>
@@ -142,6 +152,13 @@ footer a{color:var(--macro); word-break:break-all;}
 <a class="backlink" href="../seminar.html">&larr; ゼミ 資料ポータル</a>
 
 <header class="masthead">
+  <svg class="hero" viewBox="0 0 210 150" aria-hidden="true" fill="none" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="62" y="44" width="86" height="70" rx="16" fill="#fff"/><circle cx="88" cy="74" r="9" fill="#f9c74f"/><circle cx="122" cy="74" r="9" fill="#f9c74f"/><path d="M90 96h30"/><path d="M105 44V26"/><circle cx="105" cy="20" r="7" fill="#f2557a"/><path d="M62 78H48M148 78h14"/>
+    <circle cx="30" cy="36" r="16" fill="#fff"/><path d="M14 36h32M30 20c-7 9-7 23 0 32M30 20c7 9 7 23 0 32"/>
+    <rect x="166" y="22" width="12" height="26" rx="6" fill="#fff"/><path d="M160 42a12 12 0 0 0 24 0M172 54v8"/>
+    <rect x="16" y="104" width="8" height="26" fill="#fff"/><rect x="28" y="92" width="8" height="38" fill="#f9c74f"/><rect x="40" y="82" width="8" height="48" fill="#fff"/>
+    <path d="M180 92l14 6v10c0 10-6 16-14 20-8-4-14-10-14-20V98z" fill="#fff"/><path d="M174 110l5 5 8-9"/>
+  </svg>
   <div class="vol">テクノロジー動向の要約　大学1年生向け</div>
   <h1 class="title">Gartner 戦略的テクノロジのトップ・トレンド 2027年版<br>非テキストAI、AIエージェントの統制、ソブリン・テック</h1>
   <div class="meta">
@@ -223,7 +240,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t01">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><path d="M6 42h36"/><rect x="9" y="26" width="6" height="12"/><rect x="21" y="18" width="6" height="20"/><rect x="33" y="10" width="6" height="28"/><path d="M8 18l10-6 8 3 12-9"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="w" x="14" y="12" width="92" height="66" rx="8"/><rect class="c" x="26" y="50" width="12" height="20"/><rect class="c" x="46" y="40" width="12" height="30"/><rect class="c" x="66" y="30" width="12" height="40"/><path class="s" d="M24 42l22-12 18 4 26-16"/><circle class="y" cx="90" cy="18" r="6"/><path class="s" d="M84 60h14M91 53v14"/></svg></div>
       <div><div class="no">01</div><h3>大規模定量モデル（LQM）</h3><div class="en">Large Quantitative Models</div></div>
     </div>
     <ul>
@@ -239,7 +256,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t02">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><rect x="18" y="6" width="12" height="22" rx="6"/><path d="M11 23a13 13 0 0 0 26 0M24 36v6M17 42h14"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="c" x="26" y="12" width="22" height="40" rx="11"/><path class="s" d="M17 42a20 20 0 0 0 40 0M37 62v12M26 76h22"/><path class="w" d="M64 16h42v34H84l-10 10V50H64z"/><path class="s" d="M72 33v-4M79 38V24M86 36V28M93 40V22M100 34v-4"/></svg></div>
       <div><div class="no">02</div><h3>音声推論モデル</h3><div class="en">Speech Reasoning Models</div></div>
     </div>
     <ul>
@@ -254,7 +271,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t03">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-9 9-9 25 0 34M24 7c9 9 9 25 0 34"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><circle class="c" cx="46" cy="45" r="30"/><path class="s" d="M16 45h60M46 15c-14 16-14 44 0 60M46 15c14 16 14 44 0 60"/><rect class="y" x="80" y="16" width="26" height="22" rx="5"/><circle class="k" cx="88" cy="26" r="2.5"/><circle class="k" cx="98" cy="26" r="2.5"/><path class="s" d="M93 16v-7M86 46v10l-8 8M100 46v10l8 8M86 38h14v10H86z"/></svg></div>
       <div><div class="no">03</div><h3>ワールド・モデル</h3><div class="en">World Models</div></div>
     </div>
     <ul>
@@ -277,7 +294,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t04">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><circle cx="9" cy="10" r="4"/><circle cx="39" cy="10" r="4"/><circle cx="9" cy="38" r="4"/><circle cx="39" cy="38" r="4"/><path d="M12 13l8 7M36 13l-8 7M12 35l8-7M36 35l-8-7"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="s" d="M60 45L24 20M60 45l36-25M60 45L24 72M60 45l36 27"/><circle class="w" cx="24" cy="20" r="10"/><circle class="w" cx="96" cy="20" r="10"/><circle class="w" cx="24" cy="72" r="10"/><circle class="w" cx="96" cy="72" r="10"/><rect class="c" x="42" y="28" width="36" height="34" rx="6"/><path class="s" d="M50 39h20M50 46h20M50 53h12" style="stroke:var(--panel)"/><circle class="y" cx="96" cy="20" r="4"/></svg></div>
       <div><div class="no">04</div><h3>AIコンテキスト・プラットフォーム</h3><div class="en">AI Context Platforms</div></div>
     </div>
     <ul>
@@ -293,7 +310,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t05">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><path d="M16 14L6 24l10 10M32 14l10 10-10 10"/><path d="M19 25l4 4 7-9"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="w" x="12" y="12" width="96" height="66" rx="8"/><path class="c" d="M12 20a8 8 0 0 1 8-8h80a8 8 0 0 1 8 8v8H12z"/><circle class="k" cx="23" cy="20" r="2.5"/><circle class="k" cx="32" cy="20" r="2.5"/><path class="s" d="M34 44l-10 9 10 9M48 44l10 9-10 9"/><circle class="y" cx="86" cy="55" r="15"/><path class="s" d="M79 55l5 6 10-12"/></svg></div>
       <div><div class="no">05</div><h3>エージェント・コーディング・ハーネス</h3><div class="en">AI Coding Agent Harness</div></div>
     </div>
     <ul>
@@ -308,7 +325,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t06">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4"/><circle cx="17" cy="21" r="4"/><path d="M10 32c1-5 13-5 14 0M29 19h9M29 26h9M29 32h6"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="w" x="10" y="16" width="100" height="60" rx="9"/><rect class="c" x="22" y="32" width="32" height="30" rx="7"/><circle class="w" cx="32" cy="45" r="4"/><circle class="w" cx="44" cy="45" r="4"/><path class="s" d="M38 32v-8M33 55h10"/><circle class="y" cx="38" cy="22" r="3.5"/><path class="s" d="M66 36h32M66 47h32M66 58h20"/></svg></div>
       <div><div class="no">06</div><h3>AIエージェントのアイデンティティ</h3><div class="en">AI Agent Identity</div></div>
     </div>
     <ul>
@@ -323,7 +340,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t07">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><path d="M24 5l15 6v11c0 10-6 17-15 21-9-4-15-11-15-21V11z"/><path d="M17 24l5 5 9-10"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><path class="c" d="M48 10l30 11v20c0 19-12 31-30 39-18-8-30-20-30-39V21z"/><path class="s" d="M35 44l10 11 18-20" style="stroke:var(--panel);stroke-width:5"/><circle class="y" cx="94" cy="58" r="15"/><path class="s" d="M88 64l12-12M98 50a5 5 0 1 0 4 4"/><path class="s" d="M84 22h18M93 13v18"/></svg></div>
       <div><div class="no">07</div><h3>自律型エクスポージャ修復</h3><div class="en">Autonomous Exposure Remediation</div></div>
     </div>
     <ul>
@@ -345,7 +362,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t08">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><path d="M10 42V8M10 9h26l-6 8 6 8H10"/><path d="M5 42h14"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="w" x="46" y="42" width="60" height="14" rx="4"/><rect class="w" x="46" y="60" width="60" height="14" rx="4"/><circle class="k" cx="56" cy="49" r="2.5"/><circle class="k" cx="56" cy="67" r="2.5"/><path class="s" d="M68 49h28M68 67h28"/><path class="s" d="M22 80V10"/><path class="c" d="M22 12h40l-9 13 9 13H22z"/><circle class="y" cx="94" cy="22" r="10"/><path class="s" d="M90 22l3 4 6-7"/></svg></div>
       <div><div class="no">08</div><h3>ソブリン・テック</h3><div class="en">SovereignTech</div></div>
     </div>
     <ul>
@@ -360,7 +377,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t09">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><rect x="8" y="6" width="24" height="36" rx="4"/><path d="M15 14h10M15 21h10"/><circle cx="35" cy="34" r="9"/><path d="M35 29v5l3 3"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="w" x="12" y="10" width="62" height="70" rx="10"/><rect class="c" x="22" y="22" width="18" height="18" rx="5"/><rect class="y" x="46" y="22" width="18" height="18" rx="5"/><rect class="y" x="22" y="48" width="18" height="18" rx="5"/><rect class="c" x="46" y="48" width="18" height="18" rx="5"/><circle class="w" cx="90" cy="54" r="20"/><path class="s" d="M90 42v12l8 7M82 30h16"/></svg></div>
       <div><div class="no">09</div><h3>使い捨てアプリケーション</h3><div class="en">Disposable Applications</div></div>
     </div>
     <ul>
@@ -375,7 +392,7 @@ footer a{color:var(--macro); word-break:break-all;}
 
   <div class="trend" id="t10">
     <div class="top">
-      <div class="ico"><svg viewBox="0 0 48 48"><circle cx="18" cy="20" r="7"/><path d="M18 13V6M12 16l-6-4M12 25l-6 4M24 23l8 5"/><circle cx="35" cy="30" r="4"/><path d="M38 33l5 6M36 26l3-7"/></svg></div>
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><ellipse class="w" cx="50" cy="50" rx="40" ry="30"/><path class="s" d="M38 44L20 36M38 44l-12 18M38 44l22 10M60 54l16-12M60 54l8 16"/><circle class="c" cx="38" cy="44" r="9"/><circle class="c" cx="60" cy="54" r="7"/><circle class="y" cx="22" cy="37" r="4"/><circle class="y" cx="76" cy="42" r="4"/><rect class="y" x="88" y="12" width="22" height="22" rx="4"/><path class="s" d="M94 12V6M104 12V6M94 40v-6M104 40v-6M88 18h-6M88 28h-6M116 18h-6M116 28h-6"/></svg></div>
       <div><div class="no">10</div><h3>サービスとしてのウェットウェア（WaaS）</h3><div class="en">Wetware as a Service</div></div>
     </div>
     <ul>
