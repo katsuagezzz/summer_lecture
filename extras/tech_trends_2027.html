@@ -34,6 +34,8 @@ body{
   font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1040px; margin:0 auto; padding:22px 22px 80px;}
+.backlink{display:inline-block; font-size:13px; font-weight:700; color:var(--ink3); text-decoration:none; margin-bottom:10px;}
+@media print{.backlink{display:none;}}
 header.masthead{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px 28px; margin-bottom:22px; border-top:6px solid var(--accent);}
 .vol{font-size:13px; letter-spacing:.18em; color:var(--ink3); font-weight:700;}
 h1.title{font-size:30px; line-height:1.35; margin:6px 0 14px;}
@@ -137,6 +139,7 @@ footer a{color:var(--macro); word-break:break-all;}
 </head>
 <body>
 <div class="wrap">
+<a class="backlink" href="../seminar.html">&larr; ゼミ 資料ポータル</a>
 
 <header class="masthead">
   <div class="vol">テクノロジー動向の要約　大学1年生向け</div>
