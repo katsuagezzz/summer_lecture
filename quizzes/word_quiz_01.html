@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用語クイズ 第1回｜FRB、ハーネス、Gartner、ソブリン、バイブコーディング、SaaS、G20、ASEAN</title>
+<style>
+:root{
+  --bg:#fdf6ec; --dot:#efd9bf; --panel:#ffffff; --ink:#1d1a17; --ink2:#4a443d; --ink3:#7a7168; --edge:#1d1a17;
+  --line2:#f3ebdf;
+  --macro:#2f7be6; --macro-bg:#e3efff;
+  --corp:#f2557a; --corp-bg:#fde6ec;
+  --bridge:#1fa463; --bridge-bg:#ddf5e8;
+  --word:#8b4fe0; --word-bg:#efe6fd;
+  --sun:#f9c74f; --sun-bg:#fdf3d1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1b1815; --dot:#332c25; --panel:#25211d; --ink:#f5efe6; --ink2:#d4ccc1; --ink3:#a59b8f; --edge:#f0e8dc;
+    --line2:#2e2823;
+    --macro:#6aa6ff; --macro-bg:#1b2a40;
+    --corp:#ff7f9c; --corp-bg:#3d2229;
+    --bridge:#4fd08e; --bridge-bg:#183324;
+    --word:#b48cff; --word-bg:#2c2140;
+    --sun:#f2c53d; --sun-bg:#3a3014;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background-color:var(--bg); background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px); background-size:22px 22px; color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+header.masthead{background:linear-gradient(100deg,#8b4fe0 0%,#f2557a 60%,#f7882f 100%); color:#fff; border:4px solid var(--edge); border-radius:26px; box-shadow:6px 7px 0 var(--edge); padding:22px 24px; margin-bottom:22px;}
+.vol{display:inline-block; font-size:13px; letter-spacing:.08em; font-weight:900; color:#1d1a17; background:#fff; border:3px solid #1d1a17; border-radius:999px; padding:2px 16px;}
+h1.title{font-size:28px; line-height:1.35; margin:10px 0 12px; font-weight:900; text-shadow:0 2px 0 rgba(0,0,0,.2);}
+.meta{display:flex; flex-wrap:wrap; gap:8px; font-size:13.5px;}
+.meta span{background:rgba(255,255,255,.92); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:2px 14px; font-weight:800;}
+
+.banner{display:none; background:var(--sun-bg); border:3px solid var(--edge); border-radius:16px; box-shadow:4px 4px 0 var(--edge); padding:12px 16px; margin-bottom:22px; font-weight:800;}
+.banner.on{display:block;}
+
+fieldset.q{border:3px solid var(--edge); border-radius:20px; background:var(--panel); box-shadow:4px 4px 0 var(--edge); padding:16px 18px 18px; margin:0 0 20px; min-width:0;}
+fieldset.q legend{float:left; width:100%; padding:0; margin-bottom:10px;}
+.qn{display:inline-block; font-size:13px; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 12px; margin-right:8px; vertical-align:middle;}
+.term{font-size:24px; font-weight:900; vertical-align:middle;}
+.ask{display:block; font-size:13.5px; color:var(--ink3); font-weight:700; margin-top:2px;}
+.opts{clear:both; display:grid; gap:8px;}
+.opt{display:flex; gap:10px; align-items:flex-start; border:2px solid var(--edge); border-radius:14px; padding:9px 12px; cursor:pointer; background:var(--panel); font-weight:600; line-height:1.55;}
+.opt input{flex:none; width:20px; height:20px; margin:3px 0 0; accent-color:var(--word);}
+.opt .l{flex:none; font-weight:900; color:var(--ink3);}
+.opt:has(input:checked){background:var(--word-bg); border-color:var(--word);}
+.opt:has(input:focus-visible){outline:3px solid var(--macro); outline-offset:2px;}
+.done .opt{cursor:default;}
+.done .opt.ok{background:var(--bridge-bg); border-color:var(--bridge);}
+.done .opt.ng{background:var(--corp-bg); border-color:var(--corp);}
+.opt .mk{margin-left:auto; flex:none; font-weight:900; font-size:13px; white-space:nowrap;}
+.opt.ok .mk{color:var(--bridge);} .opt.ng .mk{color:var(--corp);}
+.exp{display:none; margin-top:10px; background:var(--sun-bg); border:2px solid var(--edge); border-radius:12px; padding:8px 12px; font-size:14.5px; line-height:1.65;}
+.done .exp{display:block;}
+.exp b{font-weight:900;}
+
+.actions{text-align:center; margin:26px 0 8px;}
+button{font:inherit; font-weight:900; font-size:17px; color:#1d1a17; background:var(--sun); border:3px solid #1d1a17; border-radius:999px; padding:10px 30px; box-shadow:4px 4px 0 var(--edge); cursor:pointer;}
+button:hover{transform:translate(1px,1px); box-shadow:3px 3px 0 var(--edge);}
+button.sm{font-size:14.5px; padding:6px 18px; box-shadow:3px 3px 0 var(--edge);}
+.warn{min-height:1.6em; color:var(--corp); font-weight:800; font-size:14.5px; margin-top:10px;}
+
+#result{display:none; border:4px solid var(--edge); border-radius:24px; background:var(--panel); box-shadow:6px 7px 0 var(--edge); padding:20px 22px; margin:8px 0 22px;}
+#result.on{display:block;}
+#result h2{font-size:16px; margin:0 0 4px; font-weight:900;}
+.score{font-size:44px; font-weight:900; line-height:1.2;}
+.score small{font-size:18px; color:var(--ink3);}
+.send{margin-top:14px; border-top:4px dashed var(--edge); padding-top:14px;}
+.send p{margin:0 0 8px; font-size:14.5px; font-weight:700;}
+textarea{width:100%; font:inherit; font-size:14px; line-height:1.6; color:var(--ink); background:var(--line2); border:2px solid var(--edge); border-radius:12px; padding:8px 10px; resize:vertical;}
+.btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; align-items:center;}
+.copied{font-size:13.5px; font-weight:800; color:var(--bridge);}
+
+footer{font-size:13px; color:var(--ink2); line-height:1.8; background:var(--panel); border:3px solid var(--edge); border-radius:18px; padding:16px 20px; margin-top:26px;}
+footer ul{margin:0; padding-left:1.3em;}
+noscript p{background:var(--corp-bg); border:3px solid var(--edge); border-radius:14px; padding:10px 14px; font-weight:800;}
+
+@media (max-width:560px){h1.title{font-size:22px;} .term{font-size:21px;} .score{font-size:36px;}}
+@media print{
+  body{background:#fff;} .wrap{max-width:none; padding:0;}
+  header.masthead{background:#fff; color:#000; box-shadow:none;} h1.title{text-shadow:none;}
+  fieldset.q,#result,.banner{box-shadow:none; break-inside:avoid;}
+  .actions,.btns{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="vol">用語クイズ　第1回</div>
+  <h1 class="title">FRB、ハーネス、Gartner、ソブリン、バイブコーディング、SaaS、G20、ASEAN</h1>
+  <div class="meta"><span>全8問</span><span>4択</span><span>言葉の意味</span></div>
+</header>
+
+<noscript><p>このページは採点に JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript>
+
+<div class="banner" id="banner">送られてきた回答結果の表示</div>
+
+<div id="result" aria-live="polite">
+  <h2>結果</h2>
+  <div class="score"><span id="pts">0</span><small> / 8問 正解</small></div>
+  <div class="send" id="send">
+    <p>下の文章を先生に送る。</p>
+    <textarea id="msg" rows="4" readonly></textarea>
+    <div class="btns">
+      <button type="button" class="sm" id="copy">コピーする</button>
+      <button type="button" class="sm" id="share" hidden>共有する</button>
+      <span class="copied" id="copied" role="status"></span>
+    </div>
+  </div>
+</div>
+
+<form id="quiz" novalidate>
+
+<fieldset class="q" data-a="2">
+  <legend><span class="qn">1</span><span class="term">FRB</span><span class="ask">意味として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q1" value="1"><span class="l">A</span><span>米国の財務省。国の予算と国債の発行を担当する</span></label>
+    <label class="opt"><input type="radio" name="q1" value="2"><span class="l">B</span><span>米国の中央銀行にあたる組織。金融政策を担う</span></label>
+    <label class="opt"><input type="radio" name="q1" value="3"><span class="l">C</span><span>米国の証券取引を監督する機関</span></label>
+    <label class="opt"><input type="radio" name="q1" value="4"><span class="l">D</span><span>各国に資金を貸して通貨の安定を支える国際機関</span></label>
+  </div>
+  <div class="exp"><b>FRB</b>：連邦準備制度理事会。米国の中央銀行制度の中心。政策金利は FOMC（連邦公開市場委員会）で決定。Aは財務省、Cは SEC、Dは IMF</div>
+</fieldset>
+
+<fieldset class="q" data-a="4">
+  <legend><span class="qn">2</span><span class="term">ハーネス</span><span class="ask">ITでの意味として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q2" value="1"><span class="l">A</span><span>AIに出す指示の文章</span></label>
+    <label class="opt"><input type="radio" name="q2" value="2"><span class="l">B</span><span>ソフトウェアの欠陥のうち、攻撃に使えるもの</span></label>
+    <label class="opt"><input type="radio" name="q2" value="3"><span class="l">C</span><span>失敗した変更を取り消して元の状態に戻すこと</span></label>
+    <label class="opt"><input type="radio" name="q2" value="4"><span class="l">D</span><span>対象を囲んで動かし、検査する枠組み</span></label>
+  </div>
+  <div class="exp"><b>ハーネス</b>：馬具・安全帯が原義。AIが書いたプログラムに自動検査をかけ、開発の全工程で管理する仕組みを指す。Aはプロンプト、Bは脆弱性、Cはロールバック</div>
+</fieldset>
+
+<fieldset class="q" data-a="1">
+  <legend><span class="qn">3</span><span class="term">Gartner</span><span class="ask">説明として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q3" value="1"><span class="l">A</span><span>米国のIT調査・助言会社</span></label>
+    <label class="opt"><input type="radio" name="q3" value="2"><span class="l">B</span><span>米国の半導体メーカー</span></label>
+    <label class="opt"><input type="radio" name="q3" value="3"><span class="l">C</span><span>欧州連合のIT規制を担う機関</span></label>
+    <label class="opt"><input type="radio" name="q3" value="4"><span class="l">D</span><span>生成AIを開発する米国の未上場企業</span></label>
+  </div>
+  <div class="exp"><b>Gartner（ガートナー）</b>：米国のIT調査・助言会社。毎年秋に「戦略的テクノロジのトップ・トレンド」を発表。顧客は企業のCIOなど</div>
+</fieldset>
+
+<fieldset class="q" data-a="3">
+  <legend><span class="qn">4</span><span class="term">ソブリン</span><span class="ask">意味として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q4" value="1"><span class="l">A</span><span>状況の変化に合わせてすばやく動きを変える能力</span></label>
+    <label class="opt"><input type="radio" name="q4" value="2"><span class="l">B</span><span>特定の企業の製品から離れられなくなる状態</span></label>
+    <label class="opt"><input type="radio" name="q4" value="3"><span class="l">C</span><span>主権。自分のことを自分で決める権限</span></label>
+    <label class="opt"><input type="radio" name="q4" value="4"><span class="l">D</span><span>生体の細胞を使う計算機</span></label>
+  </div>
+  <div class="exp"><b>ソブリン（sovereign）</b>：主権。ソブリン・テックは、クラウドやAIを自社・自国の管理下で選べる状態にする考え方。Aはアジリティ、Bはロックイン、Dはウェットウェア</div>
+</fieldset>
+
+<fieldset class="q" data-a="2">
+  <legend><span class="qn">5</span><span class="term">バイブコーディング</span><span class="ask">意味として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q5" value="1"><span class="l">A</span><span>他人が書いたプログラムを点検する工程</span></label>
+    <label class="opt"><input type="radio" name="q5" value="2"><span class="l">B</span><span>作りたいものを言葉でAIに伝え、プログラムを書かせる開発方法</span></label>
+    <label class="opt"><input type="radio" name="q5" value="3"><span class="l">C</span><span>プログラムの変更を1回分として記録すること</span></label>
+    <label class="opt"><input type="radio" name="q5" value="4"><span class="l">D</span><span>音声を文字に書き起こす技術</span></label>
+  </div>
+  <div class="exp"><b>バイブコーディング</b>：言葉でAIに指示してプログラムを書かせる開発方法。開発者でない人もアプリを作成。Aはレビュー、Cはコミット、Dは音声認識</div>
+</fieldset>
+
+<fieldset class="q" data-a="3">
+  <legend><span class="qn">6</span><span class="term">SaaS</span><span class="ask">意味として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q6" value="1"><span class="l">A</span><span>ソフトを買い切りで購入し、自分のパソコンに入れて使う方式</span></label>
+    <label class="opt"><input type="radio" name="q6" value="2"><span class="l">B</span><span>目的を果たしたら廃止する前提で作るソフト</span></label>
+    <label class="opt"><input type="radio" name="q6" value="3"><span class="l">C</span><span>ソフトをネット経由で月額・年額で借りる方式</span></label>
+    <label class="opt"><input type="radio" name="q6" value="4"><span class="l">D</span><span>生きた神経細胞をネット経由で計算に使う方式</span></label>
+  </div>
+  <div class="exp"><b>SaaS（サース）</b>：Software as a Service。ソフトをネット経由で月額・年額で借りる方式。Bは使い捨てアプリケーション、Dはサービスとしてのウェットウェア</div>
+</fieldset>
+
+<fieldset class="q" data-a="4">
+  <legend><span class="qn">7</span><span class="term">G20</span><span class="ask">説明として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q7" value="1"><span class="l">A</span><span>日本・米国・欧州などの主要7か国の枠組み</span></label>
+    <label class="opt"><input type="radio" name="q7" value="2"><span class="l">B</span><span>国連の安全保障理事会の理事国の集まり</span></label>
+    <label class="opt"><input type="radio" name="q7" value="3"><span class="l">C</span><span>石油を輸出する国々の組織</span></label>
+    <label class="opt"><input type="radio" name="q7" value="4"><span class="l">D</span><span>先進国と新興国を合わせた、20か国・地域の枠組み</span></label>
+  </div>
+  <div class="exp"><b>G20</b>：Group of Twenty。主要7か国に中国・インド・ブラジルなどの新興国を加え、世界経済を話し合う枠組み。Aは G7、Cは OPEC</div>
+</fieldset>
+
+<fieldset class="q" data-a="1">
+  <legend><span class="qn">8</span><span class="term">ASEAN</span><span class="ask">説明として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q8" value="1"><span class="l">A</span><span>東南アジアの国々による地域協力の枠組み</span></label>
+    <label class="opt"><input type="radio" name="q8" value="2"><span class="l">B</span><span>日本・米国・中国を含む、アジア太平洋の経済協力の枠組み</span></label>
+    <label class="opt"><input type="radio" name="q8" value="3"><span class="l">C</span><span>欧州の国々による政治・経済の統合体</span></label>
+    <label class="opt"><input type="radio" name="q8" value="4"><span class="l">D</span><span>日本・米国・オーストラリア・インドの4か国の枠組み</span></label>
+  </div>
+  <div class="exp"><b>ASEAN（アセアン）</b>：東南アジア諸国連合。タイ、インドネシア、ベトナムなどが加盟。日本・米国・中国は加盟国ではない。Bは APEC、Cは EU、Dは Quad（クアッド）</div>
+</fieldset>
+
+<div class="actions" id="actions">
+  <button type="submit">採点する</button>
+  <div class="warn" id="warn" role="alert"></div>
+</div>
+</form>
+
+<footer>
+  <ul>
+    <li>採点後は選び直し不可。やり直すときはページを再読み込み</li>
+    <li>回答はこのページから自動では送信されない。結果の文章を送った相手だけに伝わる</li>
+    <li>結果の文章に含まれるリンクを開くと、選んだ答えと正誤が表示される。氏名は含まれない</li>
+  </ul>
+</footer>
+
+</div>
+<script>
+(function(){
+  var form=document.getElementById('quiz'), qs=[].slice.call(form.querySelectorAll('fieldset.q'));
+  var L=['A','B','C','D'];
+  function show(code, fromLink){
+    var pts=0, parts=[];
+    qs.forEach(function(q,i){
+      var pick=+code[i], ans=+q.dataset.a, ok=pick===ans;
+      if(ok) pts++;
+      q.classList.add('done');
+      [].forEach.call(q.querySelectorAll('.opt'),function(o,j){
+        var inp=o.querySelector('input'); inp.checked=(j+1===pick); inp.disabled=true;
+        var mk=document.createElement('span'); mk.className='mk';
+        if(j+1===ans){o.classList.add('ok'); mk.textContent=ok?'○ 正解':'正解';}
+        else if(j+1===pick){o.classList.add('ng'); mk.textContent='× 選んだ答え';}
+        if(mk.textContent) o.appendChild(mk);
+      });
+      parts.push((i+1)+L[pick-1]+(ok?'○':'×'));
+    });
+    document.getElementById('pts').textContent=pts;
+    document.getElementById('result').classList.add('on');
+    document.getElementById('actions').style.display='none';
+    if(fromLink){
+      document.getElementById('banner').classList.add('on');
+      document.getElementById('send').style.display='none';
+    }else{
+      var url=location.href.split('#')[0]+'#r='+code;
+      var msg='用語クイズ 第1回　'+pts+'/8問 正解\n回答：'+parts.join(' ')+'\n'+url;
+      var ta=document.getElementById('msg'); ta.value=msg;
+      var note=document.getElementById('copied');
+      document.getElementById('copy').onclick=function(){
+        function fb(){ta.focus(); ta.select(); try{document.execCommand('copy'); note.textContent='コピー済み';}catch(e){note.textContent='文章を選択して手動でコピー';}}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){note.textContent='コピー済み';},fb);}else fb();
+      };
+      if(navigator.share){var sh=document.getElementById('share'); sh.hidden=false; sh.onclick=function(){navigator.share({text:msg}).catch(function(){});};}
+    }
+    document.getElementById('result').scrollIntoView({block:'start'});
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var code='', miss=[];
+    qs.forEach(function(q,i){var c=q.querySelector('input:checked'); if(c) code+=c.value; else miss.push(i+1);});
+    if(miss.length){document.getElementById('warn').textContent='未回答：問'+miss.join('、問'); return;}
+    show(code,false);
+  });
+  var m=/^#r=([1-4]{8})$/.exec(location.hash);
+  if(m) show(m[1],true);
+})();
+</script>
+</body>
+</html>
