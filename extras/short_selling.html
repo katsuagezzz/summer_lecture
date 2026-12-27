@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カラ売りの仕組み、地政学イベントと株価の急落、現物買いとカラ売りの組み合わせ</title>
+<style>
+:root{
+  --bg:#fdf6ec; --dot:#efd9bf; --panel:#ffffff; --ink:#1d1a17; --ink2:#4a443d; --ink3:#7a7168; --edge:#1d1a17;
+  --line:#e6dccd; --line2:#f3ebdf;
+  --macro:#2f7be6; --macro-bg:#e3efff;
+  --corp:#f2557a; --corp-bg:#fde6ec;
+  --bridge:#1fa463; --bridge-bg:#ddf5e8;
+  --word:#8b4fe0; --word-bg:#efe6fd;
+  --sun:#f9c74f; --sun-bg:#fdf3d1;
+  --accent:#1d1a17; --note-bg:#fdf3d1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1b1815; --dot:#332c25; --panel:#25211d; --ink:#f5efe6; --ink2:#d4ccc1; --ink3:#a59b8f; --edge:#f0e8dc;
+    --line:#3a332c; --line2:#2e2823;
+    --macro:#6aa6ff; --macro-bg:#1b2a40;
+    --corp:#ff7f9c; --corp-bg:#3d2229;
+    --bridge:#4fd08e; --bridge-bg:#183324;
+    --word:#b48cff; --word-bg:#2c2140;
+    --sun:#f2c53d; --sun-bg:#3a3014;
+    --accent:#f5efe6; --note-bg:#3a3014;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background-color:var(--bg); background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px); background-size:22px 22px; color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px; margin:0 auto; padding:22px 22px 80px;}
+.backlink{display:inline-block; font-size:13px; font-weight:800; color:var(--ink2); text-decoration:none; margin-bottom:14px; background:var(--panel); border:2px solid var(--edge); border-radius:999px; padding:3px 14px;}
+header.masthead{position:relative; overflow:hidden; background:linear-gradient(100deg,#2f7be6 0%,#8b4fe0 45%,#f2557a 100%); color:#fff; border:4px solid var(--edge); border-radius:26px; box-shadow:6px 7px 0 var(--edge); padding:24px 28px 22px; margin-bottom:26px;}
+.vol{display:inline-block; font-size:13px; letter-spacing:.08em; font-weight:900; color:#1d1a17; background:#fff; border:3px solid #1d1a17; border-radius:999px; padding:2px 16px;}
+h1.title{font-size:31px; line-height:1.35; margin:12px 0 14px; font-weight:900; text-shadow:0 2px 0 rgba(0,0,0,.2); max-width:720px;}
+.hero{position:absolute; right:14px; top:10px; width:210px; height:150px; opacity:.95;}
+.meta{display:flex; flex-wrap:wrap; gap:8px 10px; font-size:13.5px;}
+.meta span{background:rgba(255,255,255,.92); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:2px 14px; font-weight:600;}
+.meta b{font-weight:900;}
+.lede{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; font-size:15.5px; font-weight:800; line-height:1.5;}
+.lede li{background:#fff; color:#1d1a17; border:3px solid #1d1a17; border-radius:16px; padding:10px 14px; box-shadow:3px 3px 0 #1d1a17;}
+.lede li::before{display:block; font-size:22px; line-height:1.2;}
+.lede li:nth-child(1)::before{content:"🎮";} .lede li:nth-child(2)::before{content:"📉";} .lede li:nth-child(3)::before{content:"⚖️";}
+
+nav.toc{background:var(--panel); border:3px solid var(--edge); border-radius:18px; box-shadow:4px 4px 0 var(--edge); padding:16px 22px; margin-bottom:26px;}
+nav.toc h2{display:inline-block; font-size:14px; margin:0 0 10px; font-weight:900; background:var(--ink); color:var(--bg); border-radius:999px; padding:2px 16px;}
+nav.toc ol{margin:0; padding-left:1.4em; font-size:15px; font-weight:700;}
+nav.toc li{margin-bottom:4px;}
+nav.toc a{color:var(--ink); text-decoration:none; border-bottom:3px dotted var(--sun);}
+
+section.topic{background:var(--panel); border:4px solid var(--edge); border-radius:24px; box-shadow:6px 7px 0 var(--edge); padding:26px 28px 28px; margin-bottom:30px;}
+section.topic.t1{border-top:14px solid var(--macro);} section.topic.t2{border-top:14px solid var(--corp);} section.topic.t3{border-top:14px solid var(--bridge);}
+.badge{display:inline-block; font-size:13px; font-weight:900; letter-spacing:.06em; padding:3px 16px; border-radius:999px; margin-bottom:10px; border:3px solid var(--edge); color:#fff;}
+.badge.macro{background:var(--macro);} .badge.corp{background:var(--corp);} .badge.bridge{background:var(--bridge);} .badge.word{background:var(--word);}
+@media (prefers-color-scheme: dark){.badge{color:#1b1815;}}
+h2.h{font-size:25px; line-height:1.4; margin:0 0 6px; font-weight:900;}
+.sub{font-size:14.5px; color:var(--ink2); margin:0 0 18px; font-weight:600;}
+h3{font-size:16px; margin:22px 0 8px; font-weight:900;}
+section.topic > h3{display:inline-block; background:var(--panel); border:3px solid var(--edge); border-radius:999px; padding:1px 16px; margin-bottom:12px;}
+
+.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 6px;}
+.fact{border:3px solid var(--edge); border-radius:16px; padding:12px 14px; background:var(--sun-bg); box-shadow:3px 3px 0 var(--edge);}
+.fact .lb{font-size:12px; font-weight:900; letter-spacing:.08em; color:var(--ink2);}
+.fact .v{font-size:16px; font-weight:900; line-height:1.5; margin-top:2px;}
+.fact .n{font-size:13px; color:var(--ink2); line-height:1.6; margin-top:4px;}
+
+dl.words{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0;}
+dl.words div{background:var(--word-bg); border:2px solid var(--word); border-radius:14px; padding:10px 14px;}
+dl.words dt{font-weight:900; color:var(--word); font-size:15px;}
+dl.words dd{margin:2px 0 0; font-size:14px; line-height:1.65; color:var(--ink);}
+
+figure{margin:22px 0 4px;}
+figcaption{font-size:13px; color:var(--ink3); margin-top:10px; line-height:1.6;}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.map .col{border-radius:18px; padding:14px; border:3px solid var(--edge); box-shadow:4px 4px 0 var(--edge);}
+.map .col.t1{background:var(--macro-bg);} .map .col.t2{background:var(--corp-bg);} .map .col.t3{background:var(--bridge-bg);}
+.map .th{display:inline-block; font-size:12px; font-weight:900; letter-spacing:.08em; color:#fff; border-radius:999px; padding:0 12px; border:2px solid var(--edge);}
+.map .t1 .th{background:var(--macro);} .map .t2 .th{background:var(--corp);} .map .t3 .th{background:var(--bridge);}
+@media (prefers-color-scheme: dark){.map .th{color:#1b1815;}}
+.map .tn{font-size:15.5px; font-weight:900; line-height:1.45; margin:6px 0 10px;}
+.map a{display:flex; align-items:center; gap:8px; background:var(--panel); border:2px solid var(--edge); border-radius:12px; padding:7px 10px; margin-top:7px; font-size:14px; font-weight:800; color:var(--ink); text-decoration:none; line-height:1.4;}
+.map a .no{font-size:12px; font-weight:900; min-width:1.9em; text-align:center; border-radius:999px; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17;}
+
+.trend{border:3px solid var(--edge); border-radius:20px; padding:18px 20px; margin-top:18px; break-inside:avoid; background:var(--panel); box-shadow:4px 4px 0 var(--edge);}
+.trend .top{display:flex; gap:16px; align-items:center; margin-bottom:12px;}
+.trend .ico{flex:none; width:132px; height:99px; border-radius:16px; border:3px solid var(--edge); overflow:hidden;}
+.t1 .ico{background:var(--macro-bg); color:var(--macro);} .t2 .ico{background:var(--corp-bg); color:var(--corp);} .t3 .ico{background:var(--bridge-bg); color:var(--bridge);}
+.ico svg{width:100%; height:100%; display:block;}
+.ico .s{fill:none; stroke:var(--edge); stroke-width:3; stroke-linecap:round; stroke-linejoin:round;}
+.ico .c{fill:currentColor; stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .y{fill:var(--sun); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .w{fill:var(--panel); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .k{fill:var(--edge);}
+.trend .no{display:inline-block; font-size:13px; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 12px;}
+.trend h3{font-size:21px; margin:4px 0 0; line-height:1.4; font-weight:900;}
+.trend .en{font-size:13px; color:var(--ink3); font-weight:700;}
+.trend ul{margin:0; padding-left:1.3em; font-size:15px;}
+.trend li{margin:3px 0;}
+.trend li::marker{color:var(--ink3);}
+.row{display:grid; grid-template-columns:7.4em 1fr; gap:4px 12px; margin-top:10px; font-size:14.5px; align-items:start;}
+.row .k{font-size:12px; font-weight:900; letter-spacing:.04em; color:var(--ink2); padding-top:6px;}
+.pred{background:var(--sun-bg); border:2px solid var(--edge); border-radius:12px; padding:8px 12px; line-height:1.65; font-weight:700;}
+.tag{display:inline-block; font-size:11px; font-weight:900; border:2px solid var(--edge); border-radius:999px; padding:0 9px; margin-right:6px; color:#1d1a17; background:var(--sun); white-space:nowrap;}
+.w{background:var(--word-bg); border-radius:12px; padding:8px 12px; line-height:1.65;}
+.w b{color:var(--word); font-weight:900;}
+.co{display:flex; flex-wrap:wrap; gap:6px;}
+.co span{border:2px solid var(--edge); border-radius:999px; padding:3px 12px; font-size:13.5px; line-height:1.5; background:var(--panel);}
+.co span b{font-weight:900;} .co span i{font-style:normal; color:var(--ink3); font-size:12.5px;}
+
+.chart text{font-family:inherit; fill:var(--ink);}
+.chart .lab{font-size:13px; font-weight:900;}
+.chart .den{font-size:11.5px; fill:var(--ink3);}
+.chart .val{font-size:14px; font-weight:900;}
+.chart .ax{font-size:11px; fill:var(--ink3);}
+.chart .grid{stroke:var(--line); stroke-width:1.5; stroke-dasharray:3 4;}
+.chart .bg{fill:var(--line2);}
+.chart .b1{fill:var(--macro); stroke:var(--edge); stroke-width:2;} .chart .b2{fill:var(--corp); stroke:var(--edge); stroke-width:2;} .chart .b3{fill:var(--bridge); stroke:var(--edge); stroke-width:2;}
+.chart .now{stroke:var(--sun); stroke-width:5; stroke-linecap:round;}
+
+footer{font-size:13px; color:var(--ink2); line-height:1.8; background:var(--panel); border:3px solid var(--edge); border-radius:18px; padding:20px 24px;}
+footer h2{font-size:14px; margin:0 0 6px; color:var(--ink); font-weight:900;}
+footer h2:not(:first-child){margin-top:16px;}
+footer ul{margin:0; padding-left:1.3em;}
+footer a{color:var(--macro); word-break:break-all;}
+
+@media (max-width:760px){
+  .facts,.map,dl.words,.lede{grid-template-columns:1fr;}
+  .row{grid-template-columns:1fr;}
+  h1.title{font-size:23px;}
+  .hero{display:none;}
+  section.topic,header.masthead{padding:20px 16px;}
+  .trend{padding:14px 14px;}
+  .trend .ico{width:96px; height:72px;}
+  .trend h3{font-size:18px;}
+}
+@media print{
+  body{background:#fff; font-size:12.5px;}
+  .wrap{max-width:none; padding:0;}
+  section.topic,header.masthead,footer,nav.toc,.trend,.fact,.map .col,.lede li{box-shadow:none;}
+  header.masthead{background:#fff; color:#000;} h1.title{text-shadow:none;}
+  nav.toc,.backlink,.hero{display:none;}
+}
+.flow{display:grid; grid-template-columns:repeat(3,1fr); gap:14px 34px;}
+.flow .col{display:flex; flex-direction:column; gap:10px; position:relative;}
+.flow:not(.calc) .col:not(:last-child)::after{content:"▶"; position:absolute; right:-26px; top:52px; font-size:20px; color:var(--edge);}
+.flow.calc .col:nth-child(1)::after{content:"＋"; position:absolute; right:-27px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:900;}
+.flow.calc .col:nth-child(2)::after{content:"＝"; position:absolute; right:-27px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:900;}
+.step{border:3px solid var(--edge); border-radius:16px; padding:10px 10px 12px; text-align:center; background:var(--panel); box-shadow:3px 3px 0 var(--edge); flex:1;}
+.step .sn{font-weight:900; font-size:17px;}
+.step .pic{display:flex; align-items:center; justify-content:center; gap:4px; margin:6px 0 4px;}
+.step .em{font-size:26px; line-height:1;} .step .ar{font-weight:900; color:var(--ink3);}
+.gc{width:74px; height:40px; flex:none;}
+.step .st{font-size:13.5px; color:var(--ink2); line-height:1.5;}
+.step .pr{font-weight:900; font-size:15.5px; margin-top:2px;}
+.cash{border:3px solid var(--edge); border-radius:16px; padding:8px 10px 10px; text-align:center;}
+.cash .cl{font-size:13px; font-weight:900;}
+.cash .cv{font-size:26px; font-weight:900; line-height:1.3;}
+.cash .cs{font-size:12.5px; color:var(--ink2); font-weight:700;}
+.cash.in{background:var(--bridge-bg);} .cash.in .cv{color:var(--bridge);}
+.cash.out{background:var(--corp-bg);} .cash.out .cv{color:var(--corp);}
+.cash.keep{background:var(--sun-bg); border-width:4px; box-shadow:3px 3px 0 var(--edge);}
+.owe{border:2px dashed var(--ink3); border-radius:12px; padding:5px 8px; text-align:center; font-size:13px; font-weight:800; color:var(--ink3);}
+.owe.on{border-color:var(--corp); color:var(--corp);}
+.wallet{margin-top:18px; max-width:640px;}
+.two{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:16px 0 6px;}
+.pt{border:3px solid var(--edge); border-radius:16px; padding:10px 14px;}
+.pt.good{background:var(--bridge-bg);} .pt.bad{background:var(--corp-bg);}
+.pt .ph{font-size:13px; font-weight:900;}
+.pt .pf{font-size:16px; font-weight:700;} .pt .pf b{font-size:20px; font-weight:900;}
+.pt.good .pf b{color:var(--bridge);} .pt.bad .pf b{color:var(--corp);}
+ul.pts{margin:12px 0 0; padding-left:1.3em; font-size:15px;} ul.pts li{margin:3px 0;}
+ol.chain{list-style:none; margin:6px 0 0; padding:0; border-left:5px solid var(--sun); margin-left:8px;}
+ol.chain li{position:relative; padding:5px 0 5px 18px; font-size:15px; line-height:1.65;}
+ol.chain li::before{content:""; position:absolute; left:-12px; top:12px; width:13px; height:13px; border-radius:50%; background:var(--panel); border:3px solid var(--edge);}
+ol.chain .d{display:inline-block; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 10px; margin-right:8px; font-size:13px;}
+ol.chain .tag{margin:0 0 0 8px;}
+.trend ol.chain{margin-bottom:6px;}
+@media (max-width:760px){
+  .flow{grid-template-columns:1fr; gap:26px;}
+  .flow:not(.calc) .col:not(:last-child)::after{content:"▼"; right:auto; left:50%; top:auto; bottom:-25px; transform:translateX(-50%);}
+  .flow.calc .col:nth-child(1)::after,.flow.calc .col:nth-child(2)::after{right:auto; left:50%; top:auto; bottom:-28px; transform:translateX(-50%);}
+  .two{grid-template-columns:1fr;}
+}
+@media print{.step,.cash.keep{box-shadow:none;}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gc" viewBox="0 0 120 64">
+    <rect x="22" y="6" width="76" height="52" rx="6" fill="var(--panel)" stroke="var(--edge)" stroke-width="3"/>
+    <rect x="30" y="13" width="60" height="38" rx="3" fill="var(--macro-bg)" stroke="var(--edge)" stroke-width="2"/>
+    <path d="M22 6H14a10 10 0 0 0-10 10v32a10 10 0 0 0 10 10h8z" fill="var(--word)" stroke="var(--edge)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M98 6h8a10 10 0 0 1 10 10v32a10 10 0 0 1-10 10h-8z" fill="var(--sun)" stroke="var(--edge)" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="13" cy="22" r="4" fill="var(--panel)" stroke="var(--edge)" stroke-width="2"/>
+    <path d="M10 40h6M13 37v6" stroke="var(--edge)" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="107" cy="42" r="4" fill="var(--panel)" stroke="var(--edge)" stroke-width="2"/>
+    <circle cx="104" cy="22" r="2" fill="var(--edge)"/><circle cx="110" cy="22" r="2" fill="var(--edge)"/><circle cx="107" cy="17" r="2" fill="var(--edge)"/><circle cx="107" cy="27" r="2" fill="var(--edge)"/>
+    <path d="M44 38l10-12 8 8 6-6 12 10" fill="none" stroke="var(--macro)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<div class="wrap">
+<a class="backlink" href="../seminar.html">&larr; ゼミ 資料ポータル</a>
+
+<header class="masthead">
+  <svg class="hero" viewBox="0 0 210 150" aria-hidden="true" fill="none" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="20" y="20" width="170" height="110" rx="14" fill="#fff"/>
+    <path d="M36 50l34 14 26-8 30 30 26 8 22 22" stroke="#f2557a" stroke-width="6"/>
+    <path d="M174 100v16h-16" stroke="#f2557a" stroke-width="6"/>
+    <circle cx="150" cy="46" r="18" fill="#f9c74f"/><path d="M143 46h14M150 38v16"/>
+  </svg>
+  <div class="vol">1年生向け　第2回</div>
+  <h1 class="title">カラ売りの仕組み、地政学イベントと株価の急落、現物買いとカラ売りの組み合わせ</h1>
+  <div class="meta">
+    <span><b>実物</b>　ゲーム機、JT、NVIDIA、Jトラスト</span>
+    <span><b>図</b>　5点</span>
+  </div>
+  <ul class="lede">
+    <li>カラ売り：借りて先に売り、あとで買い戻して返す取引</li>
+    <li>値下がりで利益、値上がりで損失</li>
+    <li>現物買いと組み合わせると、値動きの影響を消せる</li>
+  </ul>
+</header>
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#s1">ゲーム機で見るカラ売り</a></li>
+    <li><a href="#s2">株のカラ売り</a></li>
+    <li><a href="#s3">地政学イベントと株価の急落（2例）</a></li>
+    <li><a href="#s4">現物買いとカラ売りの組み合わせ</a></li>
+  </ol>
+</nav>
+
+<!-- ============ §1 ============ -->
+<section class="topic t1" id="s1">
+  <span class="badge macro">1　仕組み</span>
+  <h2 class="h">ゲーム機で見るカラ売り</h2>
+  <p class="sub">友達から Switch を1台借りる。借りたまま中古ショップに売る。あとで同じ機種を買い直して返す</p>
+
+  <figure>
+    <div class="flow">
+      <div class="col">
+        <div class="step"><div class="sn">① 借りて、売る</div>
+          <div class="pic"><span class="em">🧑</span><span class="ar">→</span><svg class="gc"><use href="#gc"/></svg><span class="ar">→</span><span class="em">🏪</span></div>
+          <div class="st">友達の1台を中古ショップへ</div><div class="pr">40,000円で売れた</div></div>
+        <div class="cash in"><div class="cl">💴 入ってくる</div><div class="cv">＋40,000円</div></div>
+        <div class="owe on">返すもの：Switch 1台（未返却）</div>
+      </div>
+      <div class="col">
+        <div class="step"><div class="sn">② 買い直す</div>
+          <div class="pic"><span class="em">🏪</span><span class="ar">→</span><svg class="gc"><use href="#gc"/></svg><span class="ar">→</span><span class="em">🙋</span></div>
+          <div class="st">値下がりした同じ機種を買う</div><div class="pr">20,000円で買えた</div></div>
+        <div class="cash out"><div class="cl">💸 出ていく</div><div class="cv">－20,000円</div></div>
+        <div class="owe on">返すもの：Switch 1台（未返却）</div>
+      </div>
+      <div class="col">
+        <div class="step"><div class="sn">③ 返す</div>
+          <div class="pic"><span class="em">🙋</span><span class="ar">→</span><svg class="gc"><use href="#gc"/></svg><span class="ar">→</span><span class="em">🧑</span></div>
+          <div class="st">買った1台を友達に渡す</div><div class="pr">返すのは同じ「1台」</div></div>
+        <div class="cash keep"><div class="cl">👛 手元に残る</div><div class="cv">20,000円</div></div>
+        <div class="owe">返すもの：なし</div>
+      </div>
+    </div>
+    <svg class="chart wallet" viewBox="0 0 640 170" role="img" aria-label="手元の現金。借りる前0円、売った後40,000円、買い直した後20,000円、返した後20,000円">
+      <text class="lab" x="0" y="16">手元の現金</text>
+      <line class="grid" x1="20" y1="130" x2="620" y2="130" style="stroke-dasharray:none"/>
+      <g text-anchor="middle">
+        <text class="val" x="95" y="122">0円</text><text class="den" x="95" y="150">借りる前</text>
+        <rect class="b3" x="205" y="30" width="80" height="100" rx="6"/><text class="val" x="245" y="24">40,000円</text><text class="den" x="245" y="150">① 売った後</text>
+        <rect class="b3" x="355" y="80" width="80" height="50" rx="6"/><text class="val" x="395" y="74">20,000円</text><text class="den" x="395" y="150">② 買い直した後</text>
+        <rect class="b3" x="505" y="80" width="80" height="50" rx="6"/><text class="val" x="545" y="74">20,000円</text><text class="den" x="545" y="150">③ 返した後</text>
+      </g>
+    </svg>
+    <figcaption>図1　ゲーム機のカラ売りと現金の動き。設例。4万円・2万円は計算のために置いた数字で、実際の中古価格ではない</figcaption>
+  </figure>
+
+  <div class="two">
+    <div class="pt good"><div class="ph">値下がりした場合</div><div class="pf">40,000 － 20,000 ＝ <b>＋20,000円</b></div></div>
+    <div class="pt bad"><div class="ph">値上がりした場合（買い直しが5万円）</div><div class="pf">40,000 － 50,000 ＝ <b>－10,000円</b></div></div>
+  </div>
+  <ul class="pts">
+    <li>現金の順番：先に入り、あとで出る。ふつうの買い物と逆</li>
+    <li>利益の式：売った値段 － 買い直した値段</li>
+    <li>返す義務：値段がいくらになっても「1台」を返す</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>カラ売り（空売り）</b>：持っていないものを借りて先に売り、あとで買い戻して返す取引　<b>買い戻し</b>：返すために同じものを買うこと</div></div>
+</section>
+
+<!-- ============ §2 ============ -->
+<section class="topic t2" id="s2">
+  <span class="badge corp">2　株</span>
+  <h2 class="h">株のカラ売り</h2>
+  <p class="sub">友達が証券会社に、ゲーム機が株に替わる。3ステップは同じ</p>
+
+  <figure>
+    <div class="flow">
+      <div class="col">
+        <div class="step"><div class="sn">① 売る</div><div class="st">証券会社から借りた株を売る</div><div class="pr">A ＝ 1,000円</div></div>
+        <div class="cash in"><div class="cl">💴 入ってくる</div><div class="cv">＋1,000円</div></div>
+      </div>
+      <div class="col">
+        <div class="step"><div class="sn">② 買い戻す</div><div class="st">返す日の株価で買う</div><div class="pr">B ＝ 600円</div></div>
+        <div class="cash out"><div class="cl">💸 出ていく</div><div class="cv">－600円</div></div>
+      </div>
+      <div class="col">
+        <div class="step"><div class="sn">③ 返す</div><div class="st">買った株を証券会社に渡す</div><div class="pr">返すのは同じ「1株」</div></div>
+        <div class="cash keep"><div class="cl">👛 手元に残る</div><div class="cv">400円</div></div>
+      </div>
+    </div>
+    <figcaption>図2　株のカラ売りと現金の動き。設例。1,000円・600円は計算のために置いた数字で、特定の銘柄の株価ではない。手数料と貸株料は含まない</figcaption>
+  </figure>
+
+  <figure>
+    <svg class="chart" viewBox="0 0 640 310" role="img" aria-label="1,000円で買った場合と1,000円でカラ売りした場合の損益。買いは株価が上がるほど利益、カラ売りは株価が下がるほど利益">
+      <line class="grid" x1="60" y1="30" x2="60" y2="270"/><line class="grid" x1="330" y1="30" x2="330" y2="270"/><line class="grid" x1="600" y1="30" x2="600" y2="270"/>
+      <line x1="60" y1="150" x2="610" y2="150" stroke="var(--edge)" stroke-width="2"/>
+      <text class="ax" x="54" y="154" text-anchor="end">0円</text><text class="ax" x="54" y="34" text-anchor="end">＋1,000円</text><text class="ax" x="54" y="274" text-anchor="end">－1,000円</text>
+      <text class="ax" x="60" y="290" text-anchor="middle">0円</text><text class="ax" x="330" y="290" text-anchor="middle">1,000円</text><text class="ax" x="600" y="290" text-anchor="middle">2,000円</text>
+      <text class="ax" x="330" y="306" text-anchor="middle">その後の株価</text>
+      <line x1="60" y1="270" x2="600" y2="30" stroke="var(--macro)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="60" y1="30" x2="600" y2="270" stroke="var(--corp)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M600 270l14 6" stroke="var(--corp)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/>
+      <text class="lab" x="470" y="62" style="fill:var(--macro)">買い</text>
+      <text class="lab" x="200" y="70" style="fill:var(--corp)">カラ売り</text>
+      <text class="den" x="545" y="264" text-anchor="end">株価に上限なし ＝ 損失にも上限なし</text>
+      <text class="den" x="120" y="264">買いの損失は最大1,000円</text>
+    </svg>
+    <figcaption>図3　1株を1,000円で買った場合と、1,000円でカラ売りした場合の損益。設例。手数料と貸株料は含まない</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li>借りている間の料金：貸株料。日数に比例</li>
+    <li>必要な口座：信用取引の口座。現金や株を担保として預ける</li>
+    <li>返す期限：制度信用取引は6か月</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>現物</b>：自分のお金で買って実際に持っている株　<b>信用取引</b>：証券会社からお金や株を借りて行う売買。カラ売りはこの一種　<b>貸株料（かしかぶりょう）</b>：株を借りている間ずっとかかる料金　<b>担保</b>：返せなくなった場合に備えて預けておく現金や株</div></div>
+</section>
+
+<!-- ============ §3 ============ -->
+<section class="topic t3" id="s3">
+  <span class="badge bridge">3　実例</span>
+  <h2 class="h">地政学イベントと株価の急落（2例）</h2>
+  <p class="sub">国と国の対立が、1社の株価を数日で動かした2026年11月の2例</p>
+
+  <div class="trend" id="jt">
+    <div class="top">
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="w" x="14" y="38" width="60" height="40"/><path class="c" d="M14 38l15-12v12l15-12v12l15-12v12h15"/><rect class="w" x="80" y="16" width="14" height="62"/><path class="s" d="M87 10c6-6-6-6 0-12"/><rect class="y" x="24" y="52" width="12" height="12"/><rect class="y" x="46" y="52" width="12" height="12"/><path class="s" d="M100 40l12 12M112 40l-12 12"/></svg></div>
+      <div><div class="no">実例1</div><h3>JT（日本たばこ産業）のロシア事業</h3><div class="en">東証プライム 2914</div></div>
+    </div>
+    <ol class="chain">
+      <li><span class="d">11/5</span>ロシア大統領が、JTのロシア製造子会社を一時的にロシア企業の管理下に置く大統領令に署名<span class="tag">報道</span></li>
+      <li><span class="d">11/6</span>対象が拡大し、ロシアの現地法人7社すべてが一時管理に<span class="tag">報道</span></li>
+      <li><span class="d">11/6・11/9</span>JT株は2営業日連続のストップ安<span class="tag">報道</span></li>
+      <li><span class="d">11/19</span>ロシア事業を連結から除外。2026年12月期の最終損益は7,240億円の赤字見通し。年間配当の予想を272円から204円へ<span class="tag">報道</span></li>
+    </ol>
+    <figure>
+      <svg class="chart" viewBox="0 0 640 300" role="img" aria-label="JTの株価。11月5日終値7,769円、11月6日6,269円、11月9日5,269円">
+        <line class="grid" x1="70" y1="50" x2="610" y2="50"/><line class="grid" x1="70" y1="120" x2="610" y2="120"/><line class="grid" x1="70" y1="190" x2="610" y2="190"/><line class="grid" x1="70" y1="260" x2="610" y2="260"/>
+        <text class="ax" x="64" y="54" text-anchor="end">8,000円</text><text class="ax" x="64" y="124" text-anchor="end">7,000円</text><text class="ax" x="64" y="194" text-anchor="end">6,000円</text><text class="ax" x="64" y="264" text-anchor="end">5,000円</text>
+        <polyline points="150,66 340,171 530,241" fill="none" stroke="var(--corp)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="var(--panel)" stroke="var(--edge)" stroke-width="3"><circle cx="150" cy="66" r="8"/><circle cx="340" cy="171" r="8"/><circle cx="530" cy="241" r="8"/></g>
+        <g text-anchor="middle"><text class="val" x="150" y="44">7,769円</text><text class="val" x="340" y="149">6,269円</text><text class="val" x="530" y="219">5,269円</text>
+        <text class="den" x="150" y="286">11/5（木）終値</text><text class="den" x="340" y="286">11/6（金）</text><text class="den" x="530" y="286">11/9（月）</text></g>
+      </svg>
+      <figcaption>図4　JTの株価（2026年11月）。報道ベース。11/6 と 11/9 はストップ安の値段</figcaption>
+    </figure>
+    <div class="two">
+      <div class="pt bad"><div class="ph">現物100株を持っていた場合</div><div class="pf">（5,269 － 7,769）× 100 ＝ <b>－250,000円</b></div></div>
+      <div class="pt good"><div class="ph">100株をカラ売りしていた場合</div><div class="pf">（7,769 － 5,269）× 100 ＝ <b>＋250,000円</b></div></div>
+    </div>
+    <ul class="pts">
+      <li>上の2つは終値を使った試算。実際の取引の記録ではない。手数料と貸株料は含まない</li>
+      <li>ロシア事業の重み：JTグループの売上収益の約10%、調整後営業利益の約25%（報道）</li>
+      <li>地政学とのつながり：ウクライナ侵攻後の制裁に対し、ロシアは「非友好国」の企業の資産を一時管理に置く措置を重ねてきた。日本政府は撤回を要求</li>
+    </ul>
+    <div class="row"><div class="k">用語</div><div class="w"><b>地政学</b>：国の位置・資源・国どうしの力関係が、政治や経済に与える影響を考える見方　<b>制裁</b>：ある国の行動を変えさせるために、貿易や資金の取引を制限すること　<b>一時管理</b>：持ち分は残したまま、経営の権限を国が指定した相手に移す措置　<b>連結から除外</b>：子会社の売上や利益を、グループの決算に合算しなくなること　<b>ストップ安</b>：1日に下がってよい値幅の下限まで下がること</div></div>
+  </div>
+
+  <div class="trend" id="nvda">
+    <div class="top">
+      <div class="ico"><svg viewBox="0 0 120 90" aria-hidden="true"><rect class="c" x="34" y="20" width="52" height="52" rx="6"/><rect class="w" x="46" y="32" width="28" height="28" rx="3"/><path class="s" d="M44 20v-10M60 20v-10M76 20v-10M44 82v-10M60 82v-10M76 82v-10M34 30H24M34 46H24M34 62H24M96 30H86M96 46H86M96 62H86"/><circle class="y" cx="98" cy="18" r="12"/><path class="s" d="M98 12v7M98 24v.5"/></svg></div>
+      <div><div class="no">実例2</div><h3>NVIDIAのCEOをめぐる疑惑と辞任</h3><div class="en">NASDAQ NVDA</div></div>
+    </div>
+    <ol class="chain">
+      <li><span class="d">11/8</span>取締役会が独立調査の開始を発表。CEOのジェンスン・フアン氏が外国の情報活動の標的になった疑いの報道を受けた措置。日本の報道の呼び名は「ハニートラップ疑惑」<span class="tag">報道</span></li>
+      <li><span class="d">11/12</span>フアン氏のCEO辞任を米証券取引委員会への書類（8-K）で開示。財務責任者が暫定CEO。同日の株価は一時14%安、終値は4.3%安<span class="tag">一次・ゼミ資料で確認済み</span></li>
+      <li><span class="d">11/16</span>日経平均が1,480円安。半導体関連2銘柄で約1,071円の押し下げ<span class="tag">報道</span></li>
+      <li><span class="d">11/23</span>取締役会がフアン氏のCEO復帰を発表。調査は継続<span class="tag">報道</span></li>
+    </ol>
+    <ul class="pts">
+      <li>疑惑の中身は調査中。工作があったと認定した公表資料はない（2026年12月27日時点で確認できた範囲）</li>
+      <li>取締役会の説明：国家安全保障や会社の秘密情報が損なわれたと考える理由はない（報道）</li>
+      <li>株価の幅：52週高値 約243ドル（10/6）、52週安値 約118ドル（12/16）。下落の原因を疑惑だけに特定できない</li>
+      <li>地政学とのつながり：米国は中国向けのAI半導体の輸出を規制。NVIDIAはその中心の企業で、CEOの問題が安全保障の問題として扱われた</li>
+      <li>日本への波及：NVIDIA向けの製品が多い日本の半導体関連株が同時に下落</li>
+    </ul>
+    <div class="row"><div class="k">用語</div><div class="w"><b>ハニートラップ</b>：恋愛関係や性的な関係を利用して、相手から情報を引き出す工作　<b>輸出規制</b>：特定の製品を特定の国へ売ることを、政府が制限すること　<b>独立調査</b>：会社の経営陣から離れた立場の弁護士などが行う調査　<b>8-K</b>：米国の上場企業が、重要な出来事を投資家に知らせるために提出する書類</div></div>
+  </div>
+
+  <ul class="pts" style="margin-top:18px">
+    <li>2例の共通点：国の決定や安全保障の問題が発端。発表の前に内容を知る手段はない</li>
+    <li>カラ売りとの関係：急落の場面で、現物を持つ人は損失、カラ売りをしていた人は利益</li>
+    <li>逆の場面：悪材料が否定されて株価が急に戻ると、カラ売りの側が損失</li>
+  </ul>
+</section>
+
+<!-- ============ §4 ============ -->
+<section class="topic t1" id="s4">
+  <span class="badge macro">4　手法</span>
+  <h2 class="h">現物買いとカラ売りの組み合わせ</h2>
+  <p class="sub">同じ株を、同じ株数・同じ値段で、買いとカラ売りを同時に出す。クロス取引と呼ぶ</p>
+
+  <div class="facts">
+    <div class="fact"><div class="lb">8/31 終値・約定値</div><div class="v">711円</div><div class="n">100株で71,100円。現物買い100株とカラ売り100株を同時に約定</div></div>
+    <div class="fact"><div class="lb">株主優待（今回限り）</div><div class="v">最大1万円相当</div><div class="n">100株以上・デジタルギフト。基準日 9/2</div></div>
+    <div class="fact"><div class="lb">9/1 終値</div><div class="v">771円</div><div class="n">前日比 ＋60円（約8%）</div></div>
+  </div>
+  <p class="sub" style="margin-top:8px">銘柄：Jトラスト（東証スタンダード 8508）。2026年8〜9月の実際の取引</p>
+
+  <figure>
+    <div class="flow calc">
+      <div class="col"><div class="cash in"><div class="cl">現物買い 100株</div><div class="cv">＋6,000円</div><div class="cs">（771 － 711）× 100</div></div></div>
+      <div class="col"><div class="cash out"><div class="cl">カラ売り 100株</div><div class="cv">－6,000円</div><div class="cs">（711 － 771）× 100</div></div></div>
+      <div class="col"><div class="cash keep"><div class="cl">値動きの合計</div><div class="cv">0円</div><div class="cs">残るのは株主優待</div></div></div>
+    </div>
+    <figcaption>図5　クロス取引の値動きの損益（Jトラスト、8/31 → 9/1）。手数料・貸株料・逆日歩は含まない</figcaption>
+  </figure>
+
+  <ol class="chain">
+    <li><span class="d">8/31（月）</span>権利付最終日。大引けに現物買いとカラ売りを同時に出し、両方持ったまま夜をまたぐ</li>
+    <li><span class="d">9/1（火）</span>権利落ち日。買った現物をそのまま渡して、カラ売りを返す</li>
+    <li><span class="d">9/2（水）</span>基準日。株主名簿に名前が載り、優待が確定</li>
+  </ol>
+
+  <ul class="pts">
+    <li>優待から引かれるもの：売買手数料、貸株料、逆日歩</li>
+    <li>逆日歩：今回の上限は1,280円。実際についた金額は未確認</li>
+    <li>同じ考え方の使い道：現物を持つ人が、急落に備えてカラ売りを足す。値下がりの損失をカラ売りの利益で埋める。ヘッジと呼ぶ</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>クロス取引</b>：同じ株の買いと売りを、同じ株数・同じ値段で同時に行うこと　<b>株主優待</b>：会社が株主に送る品物やサービス　<b>基準日</b>：この日の株主名簿に載っている人が、優待や配当を受け取る　<b>権利付最終日</b>：この日の取引終了時に現物を持っていれば権利がもらえる最後の日。基準日の2営業日前　<b>逆日歩（ぎゃくひぶ）</b>：カラ売りが集中して貸せる株が足りなくなったときの追加料金　<b>ヘッジ</b>：損失に備えて、反対の動きをする取引を足すこと</div></div>
+</section>
+
+<footer>
+  <h2>数字と記載の性格</h2>
+  <ul>
+    <li>設例：1章のゲーム機（4万円・2万円・5万円）、2章の株価（1,000円・600円）と図3。計算のために置いた数字</li>
+    <li>報道ベース：3章のJTの日付・株価・業績見通し・事業の比率、NVIDIAの11/8・11/16・11/23 の出来事と52週の株価。JTの適時開示とNVIDIAの8-K本文は、本ページ作成時に直接確認していない</li>
+    <li>NVIDIAの11/12 の辞任開示と当日の株価は、ゼミ資料（2026年11月17日の回）で一次情報として確認済みの記載による</li>
+    <li>試算：3章の「現物100株」「カラ売り100株」の損益。終値どうしの差で、実際の取引ではない。ストップ安の日は売買が成立しにくい</li>
+    <li>NVIDIAの疑惑は調査中の事項。本ページは疑惑の内容を事実として扱わない</li>
+    <li>4章のJトラスト：優待の内容と日程は会社IR（一次情報）。711円の約定はゼミで扱った取引の記録。逆日歩1,280円は「最高料率×株数×日数」の上限値</li>
+    <li>特定の銘柄の売買をすすめるものではない</li>
+  </ul>
+  <h2>一次情報の在り処</h2>
+  <ul>
+    <li>JT：適時開示・決算短信（JT IR、東証の適時開示情報閲覧サービス）</li>
+    <li>NVIDIA：8-K（SEC EDGAR） <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm">https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm</a></li>
+    <li>Jトラスト：株主優待の開示（Jトラスト IR）</li>
+  </ul>
+  <h2>参照した報道</h2>
+  <ul>
+    <li>NHK「ロシア国内のJT関連工場 一時的にロシア企業管理下に 大統領令」 <a href="https://news.web.nhk/newsweb/na/nd-20261105de71261">https://news.web.nhk/newsweb/na/nd-20261105de71261</a></li>
+    <li>日本経済新聞「JT株急落、終値10%安 ロシア事業損失で最終赤字転落・減配を嫌気」 <a href="https://www.nikkei.com/article/DGXZQOUB200OY0Q6A121C2000000/">https://www.nikkei.com/article/DGXZQOUB200OY0Q6A121C2000000/</a></li>
+    <li>財経新聞「JT株が2日連続ストップ安」 <a href="https://www.zaikei.co.jp/article/20261110/876736.html">https://www.zaikei.co.jp/article/20261110/876736.html</a></li>
+    <li>財経新聞「NVIDIA、フアンCEOへの情報工作疑惑で独立調査」 <a href="https://www.zaikei.co.jp/article/20261110/876809.html">https://www.zaikei.co.jp/article/20261110/876809.html</a></li>
+    <li>TECH+（マイナビニュース）「ジェンスン・フアン氏がNVIDIAのCEOに復帰」 <a href="https://news.mynavi.jp/techplus/article/20261124-5395940/">https://news.mynavi.jp/techplus/article/20261124-5395940/</a></li>
+    <li>Yahoo!ファイナンス NVDA 株価時系列 <a href="https://finance.yahoo.co.jp/quote/NVDA/history">https://finance.yahoo.co.jp/quote/NVDA/history</a></li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>
