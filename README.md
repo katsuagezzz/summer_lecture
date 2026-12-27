@@ -89,7 +89,7 @@
 
 | 配信日 | 対象 | テーマ | ファイル |
 |---|---|---|---|
-| 2026-12-27 | 1年生向け 第2回 | カラ売りの仕組み、地政学イベントと株価の急落、現物買いとカラ売りの組み合わせ | [HTML](extras/short_selling.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/short_selling.html) |
+| 2026-12-27 | 1年生向け 第2回 | カラ売り | [HTML](extras/short_selling.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/short_selling.html) |
 | 2026-12-26 | 用語クイズ 第1回 | FRB、ハーネス、Gartner、ソブリン、バイブコーディング、SaaS、G20、ASEAN | [HTML](quizzes/word_quiz_01.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/word_quiz_01.html) |
 | 2026-12-25 | 1年生向け 第1回 | Gartner 戦略的テクノロジのトップ・トレンド 2027年版 | [HTML](extras/tech_trends_2027.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/tech_trends_2027.html) |
 
