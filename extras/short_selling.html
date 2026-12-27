@@ -171,7 +171,7 @@ footer a{color:var(--macro); word-break:break-all;}
 .pt{border:3px solid var(--edge); border-radius:16px; padding:10px 14px;}
 .pt.good{background:var(--bridge-bg);} .pt.bad{background:var(--corp-bg);}
 .pt .ph{font-size:13px; font-weight:900;}
-.pt .pf{font-size:16px; font-weight:700;} .pt .pf b{font-size:20px; font-weight:900;}
+.pt .pf{font-size:16px; font-weight:700;} .pt .ps{font-size:13px; font-weight:700; color:var(--ink2); line-height:1.55;} .two.jt .chart{display:block; width:100%; margin:4px 0;} .pt .pf b{font-size:20px; font-weight:900;}
 .pt.good .pf b{color:var(--bridge);} .pt.bad .pf b{color:var(--corp);}
 ul.pts{margin:12px 0 0; padding-left:1.3em; font-size:15px;} ul.pts li{margin:3px 0;}
 ol.chain{list-style:none; margin:6px 0 0; padding:0; border-left:5px solid var(--sun); margin-left:8px;}
@@ -217,7 +217,7 @@ ol.chain .tag{margin:0 0 0 8px;}
   <h1 class="title">カラ売りの仕組み、地政学イベントと株価の急落、現物買いとカラ売りの組み合わせ</h1>
   <div class="meta">
     <span><b>実物</b>　ゲーム機、JT、NVIDIA、Jトラスト</span>
-    <span><b>図</b>　5点</span>
+    <span><b>図</b>　4点</span>
   </div>
   <ul class="lede">
     <li>カラ売り：借りて先に売り、あとで買い戻して返す取引</li>
@@ -315,25 +315,11 @@ ol.chain .tag{margin:0 0 0 8px;}
     <figcaption>図2　株のカラ売りと現金の動き。設例。1,000円・600円は計算のために置いた数字で、特定の銘柄の株価ではない。手数料と貸株料は含まない</figcaption>
   </figure>
 
-  <figure>
-    <svg class="chart" viewBox="0 0 640 310" role="img" aria-label="1,000円で買った場合と1,000円でカラ売りした場合の損益。買いは株価が上がるほど利益、カラ売りは株価が下がるほど利益">
-      <line class="grid" x1="60" y1="30" x2="60" y2="270"/><line class="grid" x1="330" y1="30" x2="330" y2="270"/><line class="grid" x1="600" y1="30" x2="600" y2="270"/>
-      <line x1="60" y1="150" x2="610" y2="150" stroke="var(--edge)" stroke-width="2"/>
-      <text class="ax" x="54" y="154" text-anchor="end">0円</text><text class="ax" x="54" y="34" text-anchor="end">＋1,000円</text><text class="ax" x="54" y="274" text-anchor="end">－1,000円</text>
-      <text class="ax" x="60" y="290" text-anchor="middle">0円</text><text class="ax" x="330" y="290" text-anchor="middle">1,000円</text><text class="ax" x="600" y="290" text-anchor="middle">2,000円</text>
-      <text class="ax" x="330" y="306" text-anchor="middle">その後の株価</text>
-      <line x1="60" y1="270" x2="600" y2="30" stroke="var(--macro)" stroke-width="5" stroke-linecap="round"/>
-      <line x1="60" y1="30" x2="600" y2="270" stroke="var(--corp)" stroke-width="5" stroke-linecap="round"/>
-      <path d="M600 270l14 6" stroke="var(--corp)" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 8"/>
-      <text class="lab" x="470" y="62" style="fill:var(--macro)">買い</text>
-      <text class="lab" x="200" y="70" style="fill:var(--corp)">カラ売り</text>
-      <text class="den" x="545" y="264" text-anchor="end">株価に上限なし ＝ 損失にも上限なし</text>
-      <text class="den" x="120" y="264">買いの損失は最大1,000円</text>
-    </svg>
-    <figcaption>図3　1株を1,000円で買った場合と、1,000円でカラ売りした場合の損益。設例。手数料と貸株料は含まない</figcaption>
-  </figure>
 
   <ul class="pts">
+    <li>値下がりした場合：利益。図2の形</li>
+    <li>値上がりした場合：損失。株価に上限がないので、損失にも上限がない</li>
+    <li>ふつうの買いとの違い：買いの損失は、最大でも買った金額まで</li>
     <li>借りている間の料金：貸株料。日数に比例</li>
     <li>必要な口座：信用取引の口座。現金や株を担保として預ける</li>
     <li>返す期限：制度信用取引は6か月</li>
@@ -359,22 +345,41 @@ ol.chain .tag{margin:0 0 0 8px;}
       <li><span class="d">11/19</span>ロシア事業を連結から除外。2026年12月期の最終損益は7,240億円の赤字見通し。年間配当の予想を272円から204円へ<span class="tag">報道</span></li>
     </ol>
     <figure>
-      <svg class="chart" viewBox="0 0 640 300" role="img" aria-label="JTの株価。11月5日終値7,769円、11月6日6,269円、11月9日5,269円">
-        <line class="grid" x1="70" y1="50" x2="610" y2="50"/><line class="grid" x1="70" y1="120" x2="610" y2="120"/><line class="grid" x1="70" y1="190" x2="610" y2="190"/><line class="grid" x1="70" y1="260" x2="610" y2="260"/>
-        <text class="ax" x="64" y="54" text-anchor="end">8,000円</text><text class="ax" x="64" y="124" text-anchor="end">7,000円</text><text class="ax" x="64" y="194" text-anchor="end">6,000円</text><text class="ax" x="64" y="264" text-anchor="end">5,000円</text>
-        <polyline points="150,66 340,171 530,241" fill="none" stroke="var(--corp)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-        <g fill="var(--panel)" stroke="var(--edge)" stroke-width="3"><circle cx="150" cy="66" r="8"/><circle cx="340" cy="171" r="8"/><circle cx="530" cy="241" r="8"/></g>
-        <g text-anchor="middle"><text class="val" x="150" y="44">7,769円</text><text class="val" x="340" y="149">6,269円</text><text class="val" x="530" y="219">5,269円</text>
-        <text class="den" x="150" y="286">11/5（木）終値</text><text class="den" x="340" y="286">11/6（金）</text><text class="den" x="530" y="286">11/9（月）</text></g>
-      </svg>
-      <figcaption>図4　JTの株価（2026年11月）。報道ベース。11/6 と 11/9 はストップ安の値段</figcaption>
+      <div class="two jt">
+        <div class="pt bad"><div class="ph">買っていた人</div>
+        <svg class="chart" viewBox="0 0 370 290" role="img" aria-label="JT株を11月5日に7,769円で買い、11月9日に5,269円になった場合。1株あたり2,500円の損失">
+          <line class="grid" x1="20" y1="54" x2="282" y2="54"/><line class="grid" x1="20" y1="204" x2="282" y2="204"/>
+          <rect x="262" y="54" width="20" height="150" fill="var(--corp)" opacity=".18"/>
+          <polyline points="60,54 160,144 260,204" fill="none" stroke="var(--ink3)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <g fill="var(--sun)" stroke="var(--edge)" stroke-width="3"><circle cx="60" cy="54" r="9"/><circle cx="260" cy="204" r="9"/></g>
+          <circle cx="160" cy="144" r="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="2"/>
+          <path d="M290 54v150M284 54h12M284 204h12" stroke="var(--corp)" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <text class="val" x="20" y="34">① 7,769円で買う</text>
+          <text class="val" x="262" y="238" text-anchor="end">② 5,269円に値下がり</text>
+          <text class="den" x="170" y="140">6,269円</text>
+          <text class="val" x="302" y="124" style="fill:var(--corp)">差</text><text class="val" x="302" y="142" style="fill:var(--corp)">2,500円</text>
+          <g text-anchor="middle"><text class="den" x="60" y="278">11/5（木）</text><text class="den" x="160" y="278">11/6（金）</text><text class="den" x="260" y="278">11/9（月）</text></g>
+        </svg>
+        <div class="pf">1株あたり <b>－2,500円</b></div><div class="ps">お金は先に出て、株の値段が下がった。100株なら －250,000円</div></div>
+        <div class="pt good"><div class="ph">カラ売りしていた人</div>
+        <svg class="chart" viewBox="0 0 370 290" role="img" aria-label="JT株を11月5日に7,769円でカラ売りし、11月9日に5,269円で買い戻した場合。1株あたり2,500円の利益">
+          <line class="grid" x1="20" y1="54" x2="282" y2="54"/><line class="grid" x1="20" y1="204" x2="282" y2="204"/>
+          <rect x="262" y="54" width="20" height="150" fill="var(--bridge)" opacity=".18"/>
+          <polyline points="60,54 160,144 260,204" fill="none" stroke="var(--ink3)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <g fill="var(--sun)" stroke="var(--edge)" stroke-width="3"><circle cx="60" cy="54" r="9"/><circle cx="260" cy="204" r="9"/></g>
+          <circle cx="160" cy="144" r="5" fill="var(--panel)" stroke="var(--edge)" stroke-width="2"/>
+          <path d="M290 54v150M284 54h12M284 204h12" stroke="var(--bridge)" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <text class="val" x="20" y="34">① 7,769円で売る</text>
+          <text class="val" x="262" y="238" text-anchor="end">② 5,269円で買い戻す</text>
+          <text class="den" x="170" y="140">6,269円</text>
+          <text class="val" x="302" y="124" style="fill:var(--bridge)">差</text><text class="val" x="302" y="142" style="fill:var(--bridge)">2,500円</text>
+          <g text-anchor="middle"><text class="den" x="60" y="278">11/5（木）</text><text class="den" x="160" y="278">11/6（金）</text><text class="den" x="260" y="278">11/9（月）</text></g>
+        </svg>
+        <div class="pf">1株あたり <b>＋2,500円</b></div><div class="ps">お金は先に入り、安く買い戻して返した。100株なら ＋250,000円</div></div>
+      </div>
+      <figcaption>図3　JTの株価と、買っていた場合・カラ売りしていた場合の損益（2026年11月）。株価は報道ベースで、11/6 と 11/9 はストップ安の値段。損益は終値の差による試算で、実際の取引ではない。手数料と貸株料は含まない</figcaption>
     </figure>
-    <div class="two">
-      <div class="pt bad"><div class="ph">現物100株を持っていた場合</div><div class="pf">（5,269 － 7,769）× 100 ＝ <b>－250,000円</b></div></div>
-      <div class="pt good"><div class="ph">100株をカラ売りしていた場合</div><div class="pf">（7,769 － 5,269）× 100 ＝ <b>＋250,000円</b></div></div>
-    </div>
     <ul class="pts">
-      <li>上の2つは終値を使った試算。実際の取引の記録ではない。手数料と貸株料は含まない</li>
       <li>ロシア事業の重み：JTグループの売上収益の約10%、調整後営業利益の約25%（報道）</li>
       <li>地政学とのつながり：ウクライナ侵攻後の制裁に対し、ロシアは「非友好国」の企業の資産を一時管理に置く措置を重ねてきた。日本政府は撤回を要求</li>
     </ul>
@@ -428,7 +433,7 @@ ol.chain .tag{margin:0 0 0 8px;}
       <div class="col"><div class="cash out"><div class="cl">カラ売り 100株</div><div class="cv">－6,000円</div><div class="cs">（711 － 771）× 100</div></div></div>
       <div class="col"><div class="cash keep"><div class="cl">値動きの合計</div><div class="cv">0円</div><div class="cs">残るのは株主優待</div></div></div>
     </div>
-    <figcaption>図5　クロス取引の値動きの損益（Jトラスト、8/31 → 9/1）。手数料・貸株料・逆日歩は含まない</figcaption>
+    <figcaption>図4　クロス取引の値動きの損益（Jトラスト、8/31 → 9/1）。手数料・貸株料・逆日歩は含まない</figcaption>
   </figure>
 
   <ol class="chain">
@@ -448,10 +453,10 @@ ol.chain .tag{margin:0 0 0 8px;}
 <footer>
   <h2>数字と記載の性格</h2>
   <ul>
-    <li>設例：1章のゲーム機（4万円・2万円・5万円）、2章の株価（1,000円・600円）と図3。計算のために置いた数字</li>
+    <li>設例：1章のゲーム機（4万円・2万円・5万円）、2章の株価（1,000円・600円）。計算のために置いた数字</li>
     <li>報道ベース：3章のJTの日付・株価・業績見通し・事業の比率、NVIDIAの11/8・11/16・11/23 の出来事と52週の株価。JTの適時開示とNVIDIAの8-K本文は、本ページ作成時に直接確認していない</li>
     <li>NVIDIAの11/12 の辞任開示と当日の株価は、ゼミ資料（2026年11月17日の回）で一次情報として確認済みの記載による</li>
-    <li>試算：3章の「現物100株」「カラ売り100株」の損益。終値どうしの差で、実際の取引ではない。ストップ安の日は売買が成立しにくい</li>
+    <li>試算：図3の「買っていた人」「カラ売りしていた人」の損益。終値どうしの差で、実際の取引ではない。ストップ安の日は売買が成立しにくい</li>
     <li>NVIDIAの疑惑は調査中の事項。本ページは疑惑の内容を事実として扱わない</li>
     <li>4章のJトラスト：優待の内容と日程は会社IR（一次情報）。711円の約定はゼミで扱った取引の記録。逆日歩1,280円は「最高料率×株数×日数」の上限値</li>
     <li>特定の銘柄の売買をすすめるものではない</li>
