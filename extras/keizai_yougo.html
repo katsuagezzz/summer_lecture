@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経済用語辞典</title>
+<style>
+:root{
+  --bg:#fdf6ec; --dot:#efd9bf; --panel:#ffffff; --ink:#1d1a17; --ink2:#4a443d; --ink3:#7a7168; --edge:#1d1a17;
+  --line:#e6dccd; --line2:#f3ebdf;
+  --macro:#2f7be6; --macro-bg:#e3efff;
+  --corp:#f2557a; --corp-bg:#fde6ec;
+  --bridge:#1fa463; --bridge-bg:#ddf5e8;
+  --word:#8b4fe0; --word-bg:#efe6fd;
+  --sun:#f9c74f; --sun-bg:#fdf3d1;
+  --accent:#1d1a17; --note-bg:#fdf3d1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1b1815; --dot:#332c25; --panel:#25211d; --ink:#f5efe6; --ink2:#d4ccc1; --ink3:#a59b8f; --edge:#f0e8dc;
+    --line:#3a332c; --line2:#2e2823;
+    --macro:#6aa6ff; --macro-bg:#1b2a40;
+    --corp:#ff7f9c; --corp-bg:#3d2229;
+    --bridge:#4fd08e; --bridge-bg:#183324;
+    --word:#b48cff; --word-bg:#2c2140;
+    --sun:#f2c53d; --sun-bg:#3a3014;
+    --accent:#f5efe6; --note-bg:#3a3014;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background-color:var(--bg); background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px); background-size:22px 22px; color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px; margin:0 auto; padding:22px 22px 80px;}
+.backlink{display:inline-block; font-size:13px; font-weight:800; color:var(--ink2); text-decoration:none; margin-bottom:14px; background:var(--panel); border:2px solid var(--edge); border-radius:999px; padding:3px 14px;}
+header.masthead{position:relative; overflow:hidden; background:linear-gradient(100deg,#2f7be6 0%,#8b4fe0 45%,#f2557a 100%); color:#fff; border:4px solid var(--edge); border-radius:26px; box-shadow:6px 7px 0 var(--edge); padding:24px 28px 22px; margin-bottom:26px;}
+.vol{display:inline-block; font-size:13px; letter-spacing:.08em; font-weight:900; color:#1d1a17; background:#fff; border:3px solid #1d1a17; border-radius:999px; padding:2px 16px;}
+h1.title{font-size:31px; line-height:1.35; margin:12px 0 14px; font-weight:900; text-shadow:0 2px 0 rgba(0,0,0,.2); max-width:720px;}
+.hero{position:absolute; right:14px; top:10px; width:210px; height:150px; opacity:.95;}
+.meta{display:flex; flex-wrap:wrap; gap:8px 10px; font-size:13.5px;}
+.meta span{background:rgba(255,255,255,.92); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:2px 14px; font-weight:600;}
+.meta b{font-weight:900;}
+.lede{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; font-size:15.5px; font-weight:800; line-height:1.5;}
+.lede li{background:#fff; color:#1d1a17; border:3px solid #1d1a17; border-radius:16px; padding:10px 14px; box-shadow:3px 3px 0 #1d1a17;}
+.lede li::before{display:block; font-size:22px; line-height:1.2;}
+.lede li:nth-child(1)::before{content:"📚";} .lede li:nth-child(2)::before{content:"🧮";} .lede li:nth-child(3)::before{content:"🎲";}
+
+nav.toc{background:var(--panel); border:3px solid var(--edge); border-radius:18px; box-shadow:4px 4px 0 var(--edge); padding:16px 22px; margin-bottom:26px;}
+nav.toc h2{display:inline-block; font-size:14px; margin:0 0 10px; font-weight:900; background:var(--ink); color:var(--bg); border-radius:999px; padding:2px 16px;}
+nav.toc ol{margin:0; padding-left:1.4em; font-size:15px; font-weight:700;}
+nav.toc li{margin-bottom:4px;}
+nav.toc a{color:var(--ink); text-decoration:none; border-bottom:3px dotted var(--sun);}
+
+section.topic{background:var(--panel); border:4px solid var(--edge); border-radius:24px; box-shadow:6px 7px 0 var(--edge); padding:26px 28px 28px; margin-bottom:30px;}
+section.topic.t1{border-top:14px solid var(--macro);} section.topic.t2{border-top:14px solid var(--corp);} section.topic.t3{border-top:14px solid var(--bridge);}
+.badge{display:inline-block; font-size:13px; font-weight:900; letter-spacing:.06em; padding:3px 16px; border-radius:999px; margin-bottom:10px; border:3px solid var(--edge); color:#fff;}
+.badge.macro{background:var(--macro);} .badge.corp{background:var(--corp);} .badge.bridge{background:var(--bridge);} .badge.word{background:var(--word);}
+@media (prefers-color-scheme: dark){.badge{color:#1b1815;}}
+h2.h{font-size:25px; line-height:1.4; margin:0 0 6px; font-weight:900;}
+.sub{font-size:14.5px; color:var(--ink2); margin:0 0 18px; font-weight:600;}
+h3{font-size:16px; margin:22px 0 8px; font-weight:900;}
+section.topic > h3{display:inline-block; background:var(--panel); border:3px solid var(--edge); border-radius:999px; padding:1px 16px; margin-bottom:12px;}
+
+.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 6px;}
+.fact{border:3px solid var(--edge); border-radius:16px; padding:12px 14px; background:var(--sun-bg); box-shadow:3px 3px 0 var(--edge);}
+.fact .lb{font-size:12px; font-weight:900; letter-spacing:.08em; color:var(--ink2);}
+.fact .v{font-size:16px; font-weight:900; line-height:1.5; margin-top:2px;}
+.fact .n{font-size:13px; color:var(--ink2); line-height:1.6; margin-top:4px;}
+
+dl.words{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0;}
+dl.words div{background:var(--word-bg); border:2px solid var(--word); border-radius:14px; padding:10px 14px;}
+dl.words dt{font-weight:900; color:var(--word); font-size:15px;}
+dl.words dd{margin:2px 0 0; font-size:14px; line-height:1.65; color:var(--ink);}
+
+figure{margin:22px 0 4px;}
+figcaption{font-size:13px; color:var(--ink3); margin-top:10px; line-height:1.6;}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.map .col{border-radius:18px; padding:14px; border:3px solid var(--edge); box-shadow:4px 4px 0 var(--edge);}
+.map .col.t1{background:var(--macro-bg);} .map .col.t2{background:var(--corp-bg);} .map .col.t3{background:var(--bridge-bg);}
+.map .th{display:inline-block; font-size:12px; font-weight:900; letter-spacing:.08em; color:#fff; border-radius:999px; padding:0 12px; border:2px solid var(--edge);}
+.map .t1 .th{background:var(--macro);} .map .t2 .th{background:var(--corp);} .map .t3 .th{background:var(--bridge);}
+@media (prefers-color-scheme: dark){.map .th{color:#1b1815;}}
+.map .tn{font-size:15.5px; font-weight:900; line-height:1.45; margin:6px 0 10px;}
+.map a{display:flex; align-items:center; gap:8px; background:var(--panel); border:2px solid var(--edge); border-radius:12px; padding:7px 10px; margin-top:7px; font-size:14px; font-weight:800; color:var(--ink); text-decoration:none; line-height:1.4;}
+.map a .no{font-size:12px; font-weight:900; min-width:1.9em; text-align:center; border-radius:999px; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17;}
+
+.trend{border:3px solid var(--edge); border-radius:20px; padding:18px 20px; margin-top:18px; break-inside:avoid; background:var(--panel); box-shadow:4px 4px 0 var(--edge);}
+.trend .top{display:flex; gap:16px; align-items:center; margin-bottom:12px;}
+.trend .ico{flex:none; width:132px; height:99px; border-radius:16px; border:3px solid var(--edge); overflow:hidden;}
+.t1 .ico{background:var(--macro-bg); color:var(--macro);} .t2 .ico{background:var(--corp-bg); color:var(--corp);} .t3 .ico{background:var(--bridge-bg); color:var(--bridge);}
+.ico svg{width:100%; height:100%; display:block;}
+.ico .s{fill:none; stroke:var(--edge); stroke-width:3; stroke-linecap:round; stroke-linejoin:round;}
+.ico .c{fill:currentColor; stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .y{fill:var(--sun); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .w{fill:var(--panel); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .k{fill:var(--edge);}
+.trend .no{display:inline-block; font-size:13px; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 12px;}
+.trend h3{font-size:21px; margin:4px 0 0; line-height:1.4; font-weight:900;}
+.trend .en{font-size:13px; color:var(--ink3); font-weight:700;}
+.trend ul{margin:0; padding-left:1.3em; font-size:15px;}
+.trend li{margin:3px 0;}
+.trend li::marker{color:var(--ink3);}
+.row{display:grid; grid-template-columns:7.4em 1fr; gap:4px 12px; margin-top:10px; font-size:14.5px; align-items:start;}
+.row .k{font-size:12px; font-weight:900; letter-spacing:.04em; color:var(--ink2); padding-top:6px;}
+.pred{background:var(--sun-bg); border:2px solid var(--edge); border-radius:12px; padding:8px 12px; line-height:1.65; font-weight:700;}
+.tag{display:inline-block; font-size:11px; font-weight:900; border:2px solid var(--edge); border-radius:999px; padding:0 9px; margin-right:6px; color:#1d1a17; background:var(--sun); white-space:nowrap;}
+.w{background:var(--word-bg); border-radius:12px; padding:8px 12px; line-height:1.65;}
+.w b{color:var(--word); font-weight:900;}
+.co{display:flex; flex-wrap:wrap; gap:6px;}
+.co span{border:2px solid var(--edge); border-radius:999px; padding:3px 12px; font-size:13.5px; line-height:1.5; background:var(--panel);}
+.co span b{font-weight:900;} .co span i{font-style:normal; color:var(--ink3); font-size:12.5px;}
+
+.chart text{font-family:inherit; fill:var(--ink);}
+.chart .lab{font-size:13px; font-weight:900;}
+.chart .den{font-size:11.5px; fill:var(--ink3);}
+.chart .val{font-size:14px; font-weight:900;}
+.chart .ax{font-size:11px; fill:var(--ink3);}
+.chart .grid{stroke:var(--line); stroke-width:1.5; stroke-dasharray:3 4;}
+.chart .bg{fill:var(--line2);}
+.chart .b1{fill:var(--macro); stroke:var(--edge); stroke-width:2;} .chart .b2{fill:var(--corp); stroke:var(--edge); stroke-width:2;} .chart .b3{fill:var(--bridge); stroke:var(--edge); stroke-width:2;}
+.chart .now{stroke:var(--sun); stroke-width:5; stroke-linecap:round;}
+
+footer{font-size:13px; color:var(--ink2); line-height:1.8; background:var(--panel); border:3px solid var(--edge); border-radius:18px; padding:20px 24px;}
+footer h2{font-size:14px; margin:0 0 6px; color:var(--ink); font-weight:900;}
+footer h2:not(:first-child){margin-top:16px;}
+footer ul{margin:0; padding-left:1.3em;}
+footer a{color:var(--macro); word-break:break-all;}
+
+@media (max-width:760px){
+  .facts,.map,dl.words,.lede{grid-template-columns:1fr;}
+  .row{grid-template-columns:1fr;}
+  h1.title{font-size:23px;}
+  .hero{display:none;}
+  section.topic,header.masthead{padding:20px 16px;}
+  .trend{padding:14px 14px;}
+  .trend .ico{width:96px; height:72px;}
+  .trend h3{font-size:18px;}
+}
+@media print{
+  body{background:#fff; font-size:12.5px;}
+  .wrap{max-width:none; padding:0;}
+  section.topic,header.masthead,footer,nav.toc,.trend,.fact,.map .col,.lede li{box-shadow:none;}
+  header.masthead{background:#fff; color:#000;} h1.title{text-shadow:none;}
+  nav.toc,.backlink,.hero{display:none;}
+}
+.flow{display:grid; grid-template-columns:repeat(3,1fr); gap:14px 34px;}
+.flow .col{display:flex; flex-direction:column; gap:10px; position:relative;}
+.flow:not(.calc) .col:not(:last-child)::after{content:"▶"; position:absolute; right:-26px; top:52px; font-size:20px; color:var(--edge);}
+.flow.calc .col:nth-child(1)::after{content:"＋"; position:absolute; right:-27px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:900;}
+.flow.calc .col:nth-child(2)::after{content:"＝"; position:absolute; right:-27px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:900;}
+.step{border:3px solid var(--edge); border-radius:16px; padding:10px 10px 12px; text-align:center; background:var(--panel); box-shadow:3px 3px 0 var(--edge); flex:1;}
+.step .sn{font-weight:900; font-size:17px;}
+.step .pic{display:flex; align-items:center; justify-content:center; gap:4px; margin:6px 0 4px;}
+.step .em{font-size:26px; line-height:1;} .step .ar{font-weight:900; color:var(--ink3);}
+.gc{width:74px; height:40px; flex:none;}
+.step .st{font-size:13.5px; color:var(--ink2); line-height:1.5;}
+.step .pr{font-weight:900; font-size:15.5px; margin-top:2px;}
+.cash{border:3px solid var(--edge); border-radius:16px; padding:8px 10px 10px; text-align:center;}
+.cash .cl{font-size:13px; font-weight:900;}
+.cash .cv{font-size:26px; font-weight:900; line-height:1.3;}
+.cash .cs{font-size:12.5px; color:var(--ink2); font-weight:700;}
+.cash.in{background:var(--bridge-bg);} .cash.in .cv{color:var(--bridge);}
+.cash.out{background:var(--corp-bg);} .cash.out .cv{color:var(--corp);}
+.cash.keep{background:var(--sun-bg); border-width:4px; box-shadow:3px 3px 0 var(--edge);}
+.owe{border:2px dashed var(--ink3); border-radius:12px; padding:5px 8px; text-align:center; font-size:13px; font-weight:800; color:var(--ink3);}
+.owe.on{border-color:var(--corp); color:var(--corp);}
+.wallet{margin-top:18px; max-width:640px;}
+.two{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:16px 0 6px;}
+.pt{border:3px solid var(--edge); border-radius:16px; padding:10px 14px;}
+.pt.good{background:var(--bridge-bg);} .pt.bad{background:var(--corp-bg);}
+.pt .ph{font-size:13px; font-weight:900;}
+.pt .pf{font-size:16px; font-weight:700;} .pt .ps{font-size:13px; font-weight:700; color:var(--ink2); line-height:1.55;} .two.jt .chart{display:block; width:100%; margin:4px 0;} .pt .pf b{font-size:20px; font-weight:900;}
+.pt.good .pf b{color:var(--bridge);} .pt.bad .pf b{color:var(--corp);}
+ul.pts{margin:12px 0 0; padding-left:1.3em; font-size:15px;} ul.pts li{margin:3px 0;}
+ol.chain{list-style:none; margin:6px 0 0; padding:0; border-left:5px solid var(--sun); margin-left:8px;}
+ol.chain li{position:relative; padding:5px 0 5px 18px; font-size:15px; line-height:1.65;}
+ol.chain li::before{content:""; position:absolute; left:-12px; top:12px; width:13px; height:13px; border-radius:50%; background:var(--panel); border:3px solid var(--edge);}
+ol.chain .d{display:inline-block; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 10px; margin-right:8px; font-size:13px;}
+ol.chain .tag{margin:0 0 0 8px;}
+.trend ol.chain{margin-bottom:6px;}
+@media (max-width:760px){
+  .flow{grid-template-columns:1fr; gap:26px;}
+  .flow:not(.calc) .col:not(:last-child)::after{content:"▼"; right:auto; left:50%; top:auto; bottom:-25px; transform:translateX(-50%);}
+  .flow.calc .col:nth-child(1)::after,.flow.calc .col:nth-child(2)::after{right:auto; left:50%; top:auto; bottom:-28px; transform:translateX(-50%);}
+  .two{grid-template-columns:1fr;}
+}
+@media print{.step,.cash.keep{box-shadow:none;}}
+.flow.f4{grid-template-columns:repeat(4,1fr); gap:14px 30px;}
+.flow.f4 .col:not(:last-child)::after{top:50%; transform:translateY(-50%); right:-24px;}
+.step.need{border-width:5px; border-color:var(--corp); background:var(--sun-bg); position:relative;}
+.step .nb{position:absolute; top:-15px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:12.5px; font-weight:900; color:#fff; background:var(--corp); border:2px solid var(--edge); border-radius:999px; padding:0 12px;}
+@media (prefers-color-scheme: dark){.step .nb{color:#1b1815;}}
+@media (max-width:760px){
+  .flow.f4{grid-template-columns:1fr; gap:26px;}
+  .flow.f4 .col:not(:last-child)::after{top:auto; bottom:-25px; right:auto; left:50%; transform:translateX(-50%);}
+}
+
+.sbar{display:flex; height:64px; border:3px solid var(--edge); border-radius:14px; overflow:hidden; box-shadow:4px 4px 0 var(--edge); -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+.sbar .sg{display:flex; flex-direction:column; justify-content:center; align-items:center; min-width:0; overflow:hidden; white-space:nowrap; color:#fff; line-height:1.25; border-right:2px solid var(--edge);}
+.sbar .sg:last-child{border-right:0;}
+.sbar .sg b{font-size:13.5px; font-weight:900;} .sbar .sg i{font-style:normal; font-size:17px; font-weight:900;}
+.c1{background:var(--macro);} .c2{background:var(--word);} .c3{background:var(--corp);} .c4{background:var(--ink3);} .c5{background:var(--bridge);} .c6{background:var(--line);}
+.sleg{list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:8px 18px;}
+.sleg li{display:flex; align-items:center; gap:9px; font-size:14px;}
+.sleg .chip{flex:none; width:18px; height:18px; border:2px solid var(--edge); border-radius:5px; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+.sleg .ln{flex:1; min-width:0; line-height:1.35;} .sleg .ln b{display:block; font-weight:900;} .sleg .ln small{display:block; font-size:11.5px; color:var(--ink3);}
+.sleg .lv{flex:none; text-align:right; font-weight:900; line-height:1.3;} .sleg .lv i{display:block; font-style:normal; font-size:12px; color:var(--ink3);}
+@media (prefers-color-scheme: dark){.sbar .sg{color:#1b1815;}}
+@media (max-width:560px){.sbar .sg b{display:none;} .sbar .sg i{font-size:15px;}}
+
+.flow.f5{grid-template-columns:repeat(5,1fr); gap:14px 26px;}
+.flow.f5 .col:not(:last-child)::after{top:50%; transform:translateY(-50%); right:-21px;}
+.flow.f5 .step .st{font-size:12px;}
+.lgd{display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0 0; padding:0; list-style:none; font-size:13px; font-weight:700;}
+.lgd li{display:flex; align-items:center; gap:6px;}
+.lgd svg{width:34px; height:10px; flex:none;}
+.prompt{border:3px dashed var(--edge); border-radius:14px; background:var(--sun-bg); padding:12px 16px; font-size:14px; line-height:1.8; margin:10px 0 0; white-space:pre-wrap;}
+@media (max-width:860px){
+  .flow.f5{grid-template-columns:1fr; gap:26px;}
+  .flow.f5 .col:not(:last-child)::after{top:auto; bottom:-25px; right:auto; left:50%; transform:translateY(-50%) translateX(-50%); transform:translateX(-50%);}
+}
+.co{margin-top:10px;}
+.extlink{margin:0 0 18px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;} .extlink a{display:inline-block; font-weight:900; font-size:15px; color:var(--ink); text-decoration:none; background:var(--sun-bg); border:3px solid var(--edge); border-radius:999px; padding:6px 18px; box-shadow:3px 3px 0 var(--edge);} .extlink span{font-size:13px; color:var(--ink2); font-weight:700;}
+@media print{.extlink{display:none;}}
+
+.idx{margin:0 0 22px; background:var(--panel); border:3px solid var(--edge); border-radius:20px; padding:16px 20px; box-shadow:5px 5px 0 var(--edge);}
+.idx h2{display:inline-block; font-size:14px; font-weight:900; color:#fff; background:var(--edge); border-radius:999px; padding:2px 14px; margin:0 0 10px;}
+.idx .ig{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0;}
+.idx .ig a.gl{font-size:13px; font-weight:900; color:var(--ink); text-decoration:none; border-radius:999px; padding:2px 12px; border:2px solid var(--edge); margin-right:4px;}
+.idx .ig a.wd{font-size:13px; font-weight:700; color:var(--ink); text-decoration:none; background:var(--bg); border:2px solid var(--line); border-radius:999px; padding:1px 10px;}
+.g1{background:var(--macro-bg);} .g2{background:var(--corp-bg);} .g3{background:var(--bridge-bg);} .g4{background:var(--sun-bg);} .g5{background:var(--word-bg);}
+.terms{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:16px;}
+.tm{border:3px solid var(--edge); border-radius:18px; padding:12px 16px 14px; background:var(--panel); box-shadow:4px 4px 0 var(--edge); scroll-margin-top:12px; break-inside:avoid;}
+.tm .tw{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; margin-bottom:6px;}
+.tm .tw b{font-size:21px; font-weight:900; line-height:1.3; border-radius:10px; padding:0 10px; border:2px solid var(--edge);}
+.tm .tw span{font-size:12.5px; font-weight:700; color:var(--ink3); line-height:1.4;}
+.tm .one{font-size:15px; font-weight:800; margin:0 0 8px; line-height:1.6;}
+.tm .fm{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; line-height:1.7; white-space:pre-wrap; background:var(--bg); border:2px dashed var(--edge); border-radius:10px; padding:7px 11px; margin:0 0 8px; overflow-wrap:anywhere;}
+.tm .ex{font-size:14px; margin:0 0 6px; line-height:1.65;}
+.tm .ex i{font-style:normal; font-size:11.5px; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 8px; margin-right:7px;}
+.tm .nt{font-size:12.5px; color:var(--ink2); margin:0; line-height:1.6;}
+@media (max-width:760px){.terms{grid-template-columns:1fr;}}
+@media print{.idx{box-shadow:none;} .tm{box-shadow:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="../seminar.html">&larr; ゼミ 資料ポータル</a>
+<a class="backlink" href="../seminar.html#extras" style="margin-left:6px">&larr; 1年生向け資料</a>
+
+<header class="masthead">
+  <svg class="hero" viewBox="0 0 210 150" aria-hidden="true" fill="none" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M105 34C84 20 50 18 22 26v96c28-8 62-6 83 8 21-14 55-16 83-8V26c-28-8-62-6-83 8z" fill="#fff"/>
+    <path d="M105 34v96"/>
+    <path d="M38 50h46M38 68h46M38 86h30" stroke="#2f7de1"/><path d="M126 50h46M126 68h46M126 86h30" stroke="#f0567c"/>
+    <circle cx="168" cy="104" r="15" fill="#f9c74f"/><path d="M162 104h12M168 98v12"/>
+  </svg>
+  <div class="vol">1年生向け　第5回</div>
+  <h1 class="title">経済用語辞典</h1>
+  <ul class="lede">
+    <li>収録：35語・7分野</li>
+    <li>形式：一言解説 → 式 → 例示 → 補足</li>
+    <li>例示の数値：計算用の架空値</li>
+  </ul>
+</header>
+
+<nav class="idx" aria-label="用語の索引">
+  <h2>索引（35語）</h2>
+  <div class="ig"><a class="gl g1" href="#s1">1　収益性</a><a class="wd" href="#roa">ROA</a><a class="wd" href="#roe">ROE</a><a class="wd" href="#roi">ROI</a><a class="wd" href="#roic">ROIC</a><a class="wd" href="#eps">EPS</a><a class="wd" href="#ebitda">EBITDA</a><a class="wd" href="#cagr">CAGR</a></div>
+  <div class="ig"><a class="gl g2" href="#s2">2　企業価値</a><a class="wd" href="#mcap">時価総額</a><a class="wd" href="#valuation">バリュエーション</a><a class="wd" href="#per">PER</a><a class="wd" href="#pbr">PBR</a><a class="wd" href="#dcf">DCF</a><a class="wd" href="#wacc">WACC</a></div>
+  <div class="ig"><a class="gl g3" href="#s3">3　会計</a><a class="wd" href="#is">Income Statement</a><a class="wd" href="#ifrs">IFRS</a><a class="wd" href="#dep">Depreciation</a><a class="wd" href="#impair">減損処理</a><a class="wd" href="#insolv">債務超過</a><a class="wd" href="#wc">Working Capital</a></div>
+  <div class="ig"><a class="gl g4" href="#s4">4　投資と費用</a><a class="wd" href="#capex">CAPEX</a><a class="wd" href="#opex">OPEX</a><a class="wd" href="#initial">イニシャルコスト</a><a class="wd" href="#sunk">サンクコスト</a><a class="wd" href="#down">Down Payment</a><a class="wd" href="#lev">レバレッジ</a></div>
+  <div class="ig"><a class="gl g5" href="#s5">5　スタートアップ指標</a><a class="wd" href="#arr">ARR</a><a class="wd" href="#runrate">Run Rate</a><a class="wd" href="#burn">バーンレート</a></div>
+  <div class="ig"><a class="gl g1" href="#s6">6　経営</a><a class="wd" href="#ops">Operation</a><a class="wd" href="#board">Board Member</a><a class="wd" href="#lead">リードタイム</a><a class="wd" href="#supply">サプライチェーン</a><a class="wd" href="#dilemma">イノベーションのジレンマ</a></div>
+  <div class="ig"><a class="gl g2" href="#s7">7　マクロ経済と市場</a><a class="wd" href="#stag">スタグフレーション</a><a class="wd" href="#commodity">コモディティ</a></div>
+</nav>
+
+<section class="topic t1" id="s1">
+  <span class="badge macro">1　7語</span>
+  <h2 class="h">収益性</h2>
+  <p class="sub">利益率・成長率。分母の違いで5種。7語</p>
+  <div class="terms">
+    <div class="tm" id="roa">
+      <div class="tw"><b class="g1">ROA</b><span>Return on Assets　総資産利益率</span></div>
+      <p class="one">会社の全資産が1年で生んだ利益の比率</p>
+      <div class="fm">ROA ＝ 当期純利益 ÷ 総資産 × 100</div>
+      <p class="ex"><i>例示</i>純利益 50億円 ÷ 総資産 1,000億円 ＝ 5.0%</p>
+      <p class="nt">分子に営業利益・経常利益を使う流儀もあり。比較時は分子をそろえる</p>
+    </div>
+    <div class="tm" id="roe">
+      <div class="tw"><b class="g1">ROE</b><span>Return on Equity　自己資本利益率</span></div>
+      <p class="one">株主の出資が1年で生んだ利益の比率</p>
+      <div class="fm">ROE ＝ 当期純利益 ÷ 自己資本 × 100
+    ＝ 売上高純利益率 × 総資産回転率 × 財務レバレッジ</div>
+      <p class="ex"><i>例示</i>純利益 50億円 ÷ 自己資本 500億円 ＝ 10.0%</p>
+      <p class="nt">伊藤レポート（経済産業省 2014年）の目安　8%以上</p>
+    </div>
+    <div class="tm" id="roi">
+      <div class="tw"><b class="g1">ROI</b><span>Return on Investment　投資利益率</span></div>
+      <p class="one">個別の投資額に対して得た利益の比率</p>
+      <div class="fm">ROI ＝ 投資から得た利益 ÷ 投資額 × 100</div>
+      <p class="ex"><i>例示</i>広告費 200万円 → 粗利の増加 300万円 → ROI 150%</p>
+      <p class="nt">会社全体ではなく案件単位。広告・設備・システム導入の評価</p>
+    </div>
+    <div class="tm" id="roic">
+      <div class="tw"><b class="g1">ROIC</b><span>Return on Invested Capital　投下資本利益率</span></div>
+      <p class="one">本業に投じた資金（借入＋株主資本）が生んだ利益の比率</p>
+      <div class="fm">ROIC ＝ 税引後営業利益（NOPAT） ÷（有利子負債 ＋ 自己資本）× 100</div>
+      <p class="ex"><i>例示</i>NOPAT 70億円 ÷ 投下資本 1,000億円 ＝ 7.0%</p>
+      <p class="nt">ROIC ＞ WACC で企業価値が増加。逆は価値の毀損</p>
+    </div>
+    <div class="tm" id="eps">
+      <div class="tw"><b class="g1">EPS</b><span>Earnings Per Share　1株当たり利益</span></div>
+      <p class="one">当期純利益を株式1株あたりに割り当てた額</p>
+      <div class="fm">EPS ＝ 当期純利益 ÷ 発行済株式数（自己株式を除く）</div>
+      <p class="ex"><i>例示</i>純利益 100億円 ÷ 1億株 ＝ 100円</p>
+      <p class="nt">PERの分母。自社株買いで株数が減るとEPSは上昇</p>
+    </div>
+    <div class="tm" id="ebitda">
+      <div class="tw"><b class="g1">EBITDA</b><span>Earnings Before Interest, Taxes, Depreciation and Amortization</span></div>
+      <p class="one">利払い・税金・減価償却の前の利益。本業が生む現金の目安</p>
+      <div class="fm">EBITDA ≒ 営業利益 ＋ 減価償却費</div>
+      <p class="ex"><i>例示</i>営業利益 80億円 ＋ 減価償却費 40億円 ＝ 120億円</p>
+      <p class="nt">読み　イービットディーエー。金利・税制・設備の違いを除いた国際比較に使用</p>
+    </div>
+    <div class="tm" id="cagr">
+      <div class="tw"><b class="g1">CAGR</b><span>Compound Annual Growth Rate　年平均成長率</span></div>
+      <p class="one">複数年の成長を1年あたりの複利の率に換算した値</p>
+      <div class="fm">CAGR ＝（最終年の値 ÷ 初年の値）^（1 ÷ 年数）− 1</div>
+      <p class="ex"><i>例示</i>売上 100億円 → 5年後 161億円 → CAGR 10.0%</p>
+      <p class="nt">単純平均（61% ÷ 5 ＝ 12.2%）とは不一致</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic t2" id="s2">
+  <span class="badge corp">2　6語</span>
+  <h2 class="h">企業価値</h2>
+  <p class="sub">株価・評価額。市場の値段と理論の値段。6語</p>
+  <div class="terms">
+    <div class="tm" id="mcap">
+      <div class="tw"><b class="g2">時価総額</b><span>Market Capitalization</span></div>
+      <p class="one">市場が付けた会社（株主の持ち分）全体の値段</p>
+      <div class="fm">時価総額 ＝ 株価 × 発行済株式数</div>
+      <p class="ex"><i>例示</i>株価 2,000円 × 5億株 ＝ 1兆円</p>
+      <p class="nt">負債を含めた買収価格の目安は EV（企業価値）＝ 時価総額 ＋ 純有利子負債</p>
+    </div>
+    <div class="tm" id="valuation">
+      <div class="tw"><b class="g2">バリュエーション</b><span>Valuation</span></div>
+      <p class="one">企業・株式・資産の価値の評価。またはその評価額</p>
+      <p class="ex"><i>例示</i>「バリュエーションが高い」＝ 利益や純資産に比べて株価が割高</p>
+      <p class="nt">主な手法　類似会社比較（PER・EV/EBITDA）、DCF、純資産法</p>
+    </div>
+    <div class="tm" id="per">
+      <div class="tw"><b class="g2">PER</b><span>Price Earnings Ratio　株価収益率</span></div>
+      <p class="one">株価が1株当たり利益の何年分か</p>
+      <div class="fm">PER ＝ 株価 ÷ EPS ＝ 時価総額 ÷ 当期純利益</div>
+      <p class="ex"><i>例示</i>株価 2,000円 ÷ EPS 100円 ＝ 20倍</p>
+      <p class="nt">高い＝成長期待が大きい、または割高。同業内で比較</p>
+    </div>
+    <div class="tm" id="pbr">
+      <div class="tw"><b class="g2">PBR</b><span>Price Book-value Ratio　株価純資産倍率</span></div>
+      <p class="one">株価が1株当たり純資産の何倍か</p>
+      <div class="fm">PBR ＝ 株価 ÷ BPS（1株当たり純資産）＝ PER × ROE</div>
+      <p class="ex"><i>例示</i>株価 2,000円 ÷ BPS 2,500円 ＝ 0.8倍</p>
+      <p class="nt">1倍割れ＝ 解散価値を下回る評価。東証が2023年3月に改善策の開示を要請</p>
+    </div>
+    <div class="tm" id="dcf">
+      <div class="tw"><b class="g2">DCF</b><span>Discounted Cash Flow　割引キャッシュフロー法</span></div>
+      <p class="one">将来のキャッシュフローを現在価値に割り引いて合計する評価法</p>
+      <div class="fm">企業価値 ＝ Σ FCFₜ ÷（1 ＋ WACC）ᵗ ＋ 継続価値の現在価値</div>
+      <p class="ex"><i>例示</i>1年後の 110万円 を 10% で割引 → 現在価値 100万円</p>
+      <p class="nt">割引率に WACC を使用</p>
+    </div>
+    <div class="tm" id="wacc">
+      <div class="tw"><b class="g2">WACC</b><span>Weighted Average Cost of Capital　加重平均資本コスト</span></div>
+      <p class="one">株主と債権者が求めるリターンを資金の比率で平均した率</p>
+      <div class="fm">WACC ＝ E/(D＋E) × 株主資本コスト ＋ D/(D＋E) × 負債コスト ×（1 − 税率）</div>
+      <p class="ex"><i>例示</i>株主資本 60%・8%、負債 40%・2%、税率 30% → 4.8% ＋ 0.56% ＝ 5.4%</p>
+      <p class="nt">読み　ワック。会社が超えるべき最低利回り。DCFの割引率</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic t3" id="s3">
+  <span class="badge bridge">3　6語</span>
+  <h2 class="h">会計</h2>
+  <p class="sub">財務諸表と会計処理。6語</p>
+  <div class="terms">
+    <div class="tm" id="is">
+      <div class="tw"><b class="g3">Income Statement</b><span>損益計算書　P/L</span></div>
+      <p class="one">一定期間の収益・費用・利益をまとめた財務諸表</p>
+      <div class="fm">売上高 − 売上原価 ＝ 売上総利益
+売上総利益 − 販管費 ＝ 営業利益
+→ 経常利益 → 税引前当期純利益 → 当期純利益</div>
+      <p class="nt">米国では Profit and Loss Statement とも</p>
+    </div>
+    <div class="tm" id="ifrs">
+      <div class="tw"><b class="g3">IFRS</b><span>International Financial Reporting Standards　国際財務報告基準</span></div>
+      <p class="one">国際会計基準審議会（IASB）が定める会計基準</p>
+      <p class="ex"><i>例示</i>日本基準との差　のれんを償却しない、経常利益の区分がない</p>
+      <p class="nt">読み　イファース。日本では任意適用。日本基準・米国基準と並ぶ選択肢</p>
+    </div>
+    <div class="tm" id="dep">
+      <div class="tw"><b class="g3">Depreciation</b><span>減価償却</span></div>
+      <p class="one">設備などの購入額を、使う年数にわたって費用に配分する処理</p>
+      <div class="fm">定額法　年間の減価償却費 ＝（取得原価 − 残存価額）÷ 耐用年数</div>
+      <p class="ex"><i>例示</i>機械 500万円・耐用年数 5年・残存価額 0 → 毎年 100万円</p>
+      <p class="nt">現金の支出を伴わない費用。営業CFでは足し戻し</p>
+    </div>
+    <div class="tm" id="impair">
+      <div class="tw"><b class="g3">減損処理</b><span>Impairment</span></div>
+      <p class="one">回収の見込みが下がった資産の帳簿価額を引き下げ、損失を計上する処理</p>
+      <div class="fm">減損損失 ＝ 帳簿価額 − 回収可能価額</div>
+      <p class="ex"><i>例示</i>帳簿価額 100億円・回収可能価額 60億円 → 減損損失 40億円</p>
+      <p class="nt">日本基準では特別損失。買収時ののれんで多発</p>
+    </div>
+    <div class="tm" id="insolv">
+      <div class="tw"><b class="g3">債務超過</b><span>Negative Equity / Insolvency</span></div>
+      <p class="one">負債が資産を上回り、純資産がマイナスの状態</p>
+      <div class="fm">純資産 ＝ 資産 − 負債 ＜ 0</div>
+      <p class="ex"><i>例示</i>資産 80億円・負債 100億円 → 純資産 −20億円</p>
+      <p class="nt">東証の上場廃止基準　債務超過が1年以内に解消しない場合</p>
+    </div>
+    <div class="tm" id="wc">
+      <div class="tw"><b class="g3">Working Capital</b><span>運転資本</span></div>
+      <p class="one">仕入から代金回収までの間、事業に寝かせておく資金</p>
+      <div class="fm">運転資本 ＝ 売上債権 ＋ 棚卸資産 − 仕入債務</div>
+      <p class="ex"><i>例示</i>売掛金 30億円 ＋ 在庫 20億円 − 買掛金 25億円 ＝ 25億円</p>
+      <p class="nt">増加 → 営業CFが減少。広義には 流動資産 − 流動負債</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic t1" id="s4">
+  <span class="badge macro">4　6語</span>
+  <h2 class="h">投資と費用</h2>
+  <p class="sub">お金の出し方の区分。6語</p>
+  <div class="terms">
+    <div class="tm" id="capex">
+      <div class="tw"><b class="g4">CAPEX</b><span>Capital Expenditure　設備投資</span></div>
+      <p class="one">将来の利益のために、建物・機械・ソフトウェアなどを取得する支出</p>
+      <p class="ex"><i>例示</i>工場の新設、サーバーの購入</p>
+      <p class="nt">支出時は資産に計上し、減価償却で費用化。CF計算書では投資CF</p>
+    </div>
+    <div class="tm" id="opex">
+      <div class="tw"><b class="g4">OPEX</b><span>Operating Expenditure　運営費</span></div>
+      <p class="one">事業を日々回すための支出</p>
+      <p class="ex"><i>例示</i>人件費、家賃、光熱費、クラウドの月額利用料</p>
+      <p class="nt">発生した期にP/Lの費用。サーバー購入＝CAPEX、クラウド利用＝OPEX</p>
+    </div>
+    <div class="tm" id="initial">
+      <div class="tw"><b class="g4">イニシャルコスト</b><span>Initial Cost　初期費用</span></div>
+      <p class="one">導入時に一度だけかかる費用</p>
+      <div class="fm">総費用 ＝ イニシャルコスト ＋ ランニングコスト × 期間</div>
+      <p class="ex"><i>例示</i>導入 300万円 ＋ 月額 10万円 × 36か月 ＝ 3年総額 660万円</p>
+      <p class="nt">対になる語　ランニングコスト（継続費用）</p>
+    </div>
+    <div class="tm" id="sunk">
+      <div class="tw"><b class="g4">サンクコスト</b><span>Sunk Cost　埋没費用</span></div>
+      <p class="one">すでに支払い、取り戻せない費用。今後の判断には含めない</p>
+      <p class="ex"><i>例示</i>開発費 5億円を投じた事業。追加 2億円で回収 1億円なら撤退が合理的</p>
+      <p class="nt">サンクコストに引きずられる誤り　コンコルド効果</p>
+    </div>
+    <div class="tm" id="down">
+      <div class="tw"><b class="g4">Down Payment</b><span>頭金</span></div>
+      <p class="one">購入時に先に払う代金の一部。残りはローン</p>
+      <div class="fm">借入額 ＝ 購入価格 − 頭金</div>
+      <p class="ex"><i>例示</i>住宅 5,000万円・頭金 20% → 頭金 1,000万円・借入 4,000万円</p>
+      <p class="nt">契約時の手付金の意味でも使用</p>
+    </div>
+    <div class="tm" id="lev">
+      <div class="tw"><b class="g4">レバレッジ</b><span>Leverage　てこ</span></div>
+      <p class="one">借入を使い、自己資金を超える規模で投資する仕組み。損益の振れ幅が拡大</p>
+      <div class="fm">財務レバレッジ ＝ 総資産 ÷ 自己資本</div>
+      <p class="ex"><i>例示</i>自己資金 100 ＋ 借入 400（金利 2%）で 500 に投資。利回り +10% → +42%、−10% → −58%</p>
+      <p class="nt">ROE分解の第3項</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic t2" id="s5">
+  <span class="badge corp">5　3語</span>
+  <h2 class="h">スタートアップ指標</h2>
+  <p class="sub">サブスク・赤字成長企業の物差し。3語</p>
+  <div class="terms">
+    <div class="tm" id="arr">
+      <div class="tw"><b class="g5">ARR</b><span>Annual Recurring Revenue　年間経常収益</span></div>
+      <p class="one">サブスク契約から毎年繰り返し入る売上の年額</p>
+      <div class="fm">ARR ＝ MRR（月間経常収益）× 12</div>
+      <p class="ex"><i>例示</i>月額 1万円 × 500社 ＝ MRR 500万円 → ARR 6,000万円</p>
+      <p class="nt">初期費用・単発売上は含めない</p>
+    </div>
+    <div class="tm" id="runrate">
+      <div class="tw"><b class="g5">Run Rate</b><span>ランレート　年換算値</span></div>
+      <p class="one">直近の実績がそのまま1年続いたと仮定した年換算値</p>
+      <div class="fm">ランレート ＝ 直近四半期の売上 × 4（月次なら × 12）</div>
+      <p class="ex"><i>例示</i>直近四半期 売上 30億円 → ランレート 120億円</p>
+      <p class="nt">季節変動・一時的な売上も年換算される点に注意</p>
+    </div>
+    <div class="tm" id="burn">
+      <div class="tw"><b class="g5">バーンレート</b><span>Burn Rate　資金燃焼率</span></div>
+      <p class="one">1か月あたりに減る手元資金の額</p>
+      <div class="fm">ランウェイ（資金が尽きるまでの月数）＝ 手元資金 ÷ バーンレート</div>
+      <p class="ex"><i>例示</i>現金 3億円 ÷ 月 2,500万円 ＝ 12か月</p>
+      <p class="nt">資金調達の時期を決める指標</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic t3" id="s6">
+  <span class="badge bridge">6　5語</span>
+  <h2 class="h">経営</h2>
+  <p class="sub">組織・業務・戦略の用語。5語</p>
+  <div class="terms">
+    <div class="tm" id="ops">
+      <div class="tw"><b class="g1">Operation</b><span>オペレーション</span></div>
+      <p class="one">事業を日々回す業務とその仕組み（生産・物流・販売・顧客対応）</p>
+      <p class="ex"><i>例示</i>「オペレーションが回らない」＝ 現場の運営が追い付かない状態</p>
+      <p class="nt">Operating Income ＝ 営業利益。COO ＝ 最高執行責任者</p>
+    </div>
+    <div class="tm" id="board">
+      <div class="tw"><b class="g1">Board Member</b><span>取締役　取締役会の構成員</span></div>
+      <p class="one">取締役会で経営の重要事項を決め、経営陣の業務執行を監督する役員</p>
+      <p class="ex"><i>例示</i>社外取締役＝ 会社の外部から選ばれ、監督を担う取締役</p>
+      <p class="nt">コーポレートガバナンス・コード　プライム市場は独立社外取締役 3分の1以上</p>
+    </div>
+    <div class="tm" id="lead">
+      <div class="tw"><b class="g1">リードタイム</b><span>Lead Time</span></div>
+      <p class="one">発注から納品まで、または着手から完了までの所要時間</p>
+      <p class="ex"><i>例示</i>受注 → 生産 → 出荷 → 納品　計 14日</p>
+      <p class="nt">短縮 → 在庫と運転資本が減少</p>
+    </div>
+    <div class="tm" id="supply">
+      <div class="tw"><b class="g1">サプライチェーン</b><span>Supply Chain　供給網</span></div>
+      <p class="one">原材料の調達から製造・物流・販売を経て消費者に届くまでの一連の流れ</p>
+      <div class="fm">調達 → 製造 → 物流 → 販売 → 消費者</div>
+      <p class="ex"><i>例示</i>2021年の半導体不足 → 自動車各社が減産</p>
+      <p class="nt">1社の停止が全体に波及。地政学リスクの対象</p>
+    </div>
+    <div class="tm" id="dilemma">
+      <div class="tw"><b class="g1">イノベーションのジレンマ</b><span>The Innovator's Dilemma</span></div>
+      <p class="one">優良企業が既存顧客向けの改良に集中した結果、新興の破壊的技術に市場を奪われる現象</p>
+      <p class="ex"><i>例示</i>フィルム写真 → デジタルカメラ → スマートフォン</p>
+      <p class="nt">クレイトン・クリステンセン（ハーバード・ビジネス・スクール）、1997年</p>
+    </div>
+  </div>
+</section>
+
+<section class="topic t1" id="s7">
+  <span class="badge macro">7　2語</span>
+  <h2 class="h">マクロ経済と市場</h2>
+  <p class="sub">景気・物価・商品市場。2語</p>
+  <div class="terms">
+    <div class="tm" id="stag">
+      <div class="tw"><b class="g2">スタグフレーション</b><span>Stagflation</span></div>
+      <p class="one">景気の停滞と物価の上昇が同時に進む状態</p>
+      <div class="fm">Stagnation（停滞）＋ Inflation（物価上昇）</div>
+      <p class="ex"><i>例示</i>1970年代の石油危機</p>
+      <p class="nt">利上げ → 景気悪化、利下げ → 物価上昇。金融政策の打ち手が限定</p>
+    </div>
+    <div class="tm" id="commodity">
+      <div class="tw"><b class="g2">コモディティ</b><span>Commodity</span></div>
+      <p class="one">① 原油・金・小麦・銅など規格化され市場で取引される商品　② 差別化が失われ価格だけで選ばれる状態（コモディティ化）</p>
+      <p class="ex"><i>例示</i>② 家電・パソコン → 機能差が縮小し価格競争</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>数字と記載の性格</h2>
+  <ul>
+    <li>定義・式は一般的な教科書の定義に準拠。会社や媒体により分子・分母の取り方に差。比較時は定義をそろえる</li>
+    <li>例示の数値はすべて計算用の架空値</li>
+    <li>内容は「イノベーションプロジェクト 資料03 経済用語辞典」と同じ。他の回への参照と、索引の絞り込み機能は外した</li>
+  </ul>
+  <h2>一次情報の在り処</h2>
+  <ul>
+    <li>経済産業省 「持続的成長への競争力とインセンティブ」プロジェクト最終報告書（伊藤レポート）2014年8月 <a href="https://www.meti.go.jp/policy/economy/keiei_innovation/kigyoukaikei/itoreport.pdf">https://www.meti.go.jp/policy/economy/keiei_innovation/kigyoukaikei/itoreport.pdf</a>。ROE 8%の目安</li>
+    <li>日本取引所グループ 資本コストや株価を意識した経営の実現に向けた対応について 2023年3月31日 <a href="https://www.jpx.co.jp/equities/follow-up/02.html">https://www.jpx.co.jp/equities/follow-up/02.html</a>。PBR 1倍割れへの要請</li>
+    <li>日本取引所グループ 上場廃止基準 <a href="https://www.jpx.co.jp/equities/listing/delisting/">https://www.jpx.co.jp/equities/listing/delisting/</a>。債務超過の基準</li>
+    <li>日本取引所グループ コーポレートガバナンス・コード（2021年6月改訂）原則4-8 <a href="https://www.jpx.co.jp/equities/listing/cg/">https://www.jpx.co.jp/equities/listing/cg/</a>。独立社外取締役 3分の1以上</li>
+    <li>IFRS財団 IFRS Accounting Standards <a href="https://www.ifrs.org/">https://www.ifrs.org/</a> ／ 金融庁 IFRS（国際会計基準）に関する情報 <a href="https://www.fsa.go.jp/policy/ifrs/">https://www.fsa.go.jp/policy/ifrs/</a></li>
+    <li>Clayton M. Christensen The Innovator's Dilemma Harvard Business School Press、1997年（邦訳『イノベーションのジレンマ』翔泳社）</li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>
