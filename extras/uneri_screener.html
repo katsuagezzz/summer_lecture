@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>うねり投資の銘柄スクリーナー</title>
+<style>
+:root{
+  --bg:#fdf6ec; --dot:#efd9bf; --panel:#ffffff; --ink:#1d1a17; --ink2:#4a443d; --ink3:#7a7168; --edge:#1d1a17;
+  --line:#e6dccd; --line2:#f3ebdf;
+  --macro:#2f7be6; --macro-bg:#e3efff;
+  --corp:#f2557a; --corp-bg:#fde6ec;
+  --bridge:#1fa463; --bridge-bg:#ddf5e8;
+  --word:#8b4fe0; --word-bg:#efe6fd;
+  --sun:#f9c74f; --sun-bg:#fdf3d1;
+  --accent:#1d1a17; --note-bg:#fdf3d1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1b1815; --dot:#332c25; --panel:#25211d; --ink:#f5efe6; --ink2:#d4ccc1; --ink3:#a59b8f; --edge:#f0e8dc;
+    --line:#3a332c; --line2:#2e2823;
+    --macro:#6aa6ff; --macro-bg:#1b2a40;
+    --corp:#ff7f9c; --corp-bg:#3d2229;
+    --bridge:#4fd08e; --bridge-bg:#183324;
+    --word:#b48cff; --word-bg:#2c2140;
+    --sun:#f2c53d; --sun-bg:#3a3014;
+    --accent:#f5efe6; --note-bg:#3a3014;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background-color:var(--bg); background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px); background-size:22px 22px; color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px; margin:0 auto; padding:22px 22px 80px;}
+.backlink{display:inline-block; font-size:13px; font-weight:800; color:var(--ink2); text-decoration:none; margin-bottom:14px; background:var(--panel); border:2px solid var(--edge); border-radius:999px; padding:3px 14px;}
+header.masthead{position:relative; overflow:hidden; background:linear-gradient(100deg,#2f7be6 0%,#8b4fe0 45%,#f2557a 100%); color:#fff; border:4px solid var(--edge); border-radius:26px; box-shadow:6px 7px 0 var(--edge); padding:24px 28px 22px; margin-bottom:26px;}
+.vol{display:inline-block; font-size:13px; letter-spacing:.08em; font-weight:900; color:#1d1a17; background:#fff; border:3px solid #1d1a17; border-radius:999px; padding:2px 16px;}
+h1.title{font-size:31px; line-height:1.35; margin:12px 0 14px; font-weight:900; text-shadow:0 2px 0 rgba(0,0,0,.2); max-width:720px;}
+.hero{position:absolute; right:14px; top:10px; width:210px; height:150px; opacity:.95;}
+.meta{display:flex; flex-wrap:wrap; gap:8px 10px; font-size:13.5px;}
+.meta span{background:rgba(255,255,255,.92); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:2px 14px; font-weight:600;}
+.meta b{font-weight:900;}
+.lede{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; font-size:15.5px; font-weight:800; line-height:1.5;}
+.lede li{background:#fff; color:#1d1a17; border:3px solid #1d1a17; border-radius:16px; padding:10px 14px; box-shadow:3px 3px 0 #1d1a17;}
+.lede li::before{display:block; font-size:22px; line-height:1.2;}
+.lede li:nth-child(1)::before{content:"🌊";} .lede li:nth-child(2)::before{content:"📈";} .lede li:nth-child(3)::before{content:"🔎";}
+
+nav.toc{background:var(--panel); border:3px solid var(--edge); border-radius:18px; box-shadow:4px 4px 0 var(--edge); padding:16px 22px; margin-bottom:26px;}
+nav.toc h2{display:inline-block; font-size:14px; margin:0 0 10px; font-weight:900; background:var(--ink); color:var(--bg); border-radius:999px; padding:2px 16px;}
+nav.toc ol{margin:0; padding-left:1.4em; font-size:15px; font-weight:700;}
+nav.toc li{margin-bottom:4px;}
+nav.toc a{color:var(--ink); text-decoration:none; border-bottom:3px dotted var(--sun);}
+
+section.topic{background:var(--panel); border:4px solid var(--edge); border-radius:24px; box-shadow:6px 7px 0 var(--edge); padding:26px 28px 28px; margin-bottom:30px;}
+section.topic.t1{border-top:14px solid var(--macro);} section.topic.t2{border-top:14px solid var(--corp);} section.topic.t3{border-top:14px solid var(--bridge);}
+.badge{display:inline-block; font-size:13px; font-weight:900; letter-spacing:.06em; padding:3px 16px; border-radius:999px; margin-bottom:10px; border:3px solid var(--edge); color:#fff;}
+.badge.macro{background:var(--macro);} .badge.corp{background:var(--corp);} .badge.bridge{background:var(--bridge);} .badge.word{background:var(--word);}
+@media (prefers-color-scheme: dark){.badge{color:#1b1815;}}
+h2.h{font-size:25px; line-height:1.4; margin:0 0 6px; font-weight:900;}
+.sub{font-size:14.5px; color:var(--ink2); margin:0 0 18px; font-weight:600;}
+h3{font-size:16px; margin:22px 0 8px; font-weight:900;}
+section.topic > h3{display:inline-block; background:var(--panel); border:3px solid var(--edge); border-radius:999px; padding:1px 16px; margin-bottom:12px;}
+
+.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 6px;}
+.fact{border:3px solid var(--edge); border-radius:16px; padding:12px 14px; background:var(--sun-bg); box-shadow:3px 3px 0 var(--edge);}
+.fact .lb{font-size:12px; font-weight:900; letter-spacing:.08em; color:var(--ink2);}
+.fact .v{font-size:16px; font-weight:900; line-height:1.5; margin-top:2px;}
+.fact .n{font-size:13px; color:var(--ink2); line-height:1.6; margin-top:4px;}
+
+dl.words{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0;}
+dl.words div{background:var(--word-bg); border:2px solid var(--word); border-radius:14px; padding:10px 14px;}
+dl.words dt{font-weight:900; color:var(--word); font-size:15px;}
+dl.words dd{margin:2px 0 0; font-size:14px; line-height:1.65; color:var(--ink);}
+
+figure{margin:22px 0 4px;}
+figcaption{font-size:13px; color:var(--ink3); margin-top:10px; line-height:1.6;}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.map .col{border-radius:18px; padding:14px; border:3px solid var(--edge); box-shadow:4px 4px 0 var(--edge);}
+.map .col.t1{background:var(--macro-bg);} .map .col.t2{background:var(--corp-bg);} .map .col.t3{background:var(--bridge-bg);}
+.map .th{display:inline-block; font-size:12px; font-weight:900; letter-spacing:.08em; color:#fff; border-radius:999px; padding:0 12px; border:2px solid var(--edge);}
+.map .t1 .th{background:var(--macro);} .map .t2 .th{background:var(--corp);} .map .t3 .th{background:var(--bridge);}
+@media (prefers-color-scheme: dark){.map .th{color:#1b1815;}}
+.map .tn{font-size:15.5px; font-weight:900; line-height:1.45; margin:6px 0 10px;}
+.map a{display:flex; align-items:center; gap:8px; background:var(--panel); border:2px solid var(--edge); border-radius:12px; padding:7px 10px; margin-top:7px; font-size:14px; font-weight:800; color:var(--ink); text-decoration:none; line-height:1.4;}
+.map a .no{font-size:12px; font-weight:900; min-width:1.9em; text-align:center; border-radius:999px; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17;}
+
+.trend{border:3px solid var(--edge); border-radius:20px; padding:18px 20px; margin-top:18px; break-inside:avoid; background:var(--panel); box-shadow:4px 4px 0 var(--edge);}
+.trend .top{display:flex; gap:16px; align-items:center; margin-bottom:12px;}
+.trend .ico{flex:none; width:132px; height:99px; border-radius:16px; border:3px solid var(--edge); overflow:hidden;}
+.t1 .ico{background:var(--macro-bg); color:var(--macro);} .t2 .ico{background:var(--corp-bg); color:var(--corp);} .t3 .ico{background:var(--bridge-bg); color:var(--bridge);}
+.ico svg{width:100%; height:100%; display:block;}
+.ico .s{fill:none; stroke:var(--edge); stroke-width:3; stroke-linecap:round; stroke-linejoin:round;}
+.ico .c{fill:currentColor; stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .y{fill:var(--sun); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .w{fill:var(--panel); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .k{fill:var(--edge);}
+.trend .no{display:inline-block; font-size:13px; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 12px;}
+.trend h3{font-size:21px; margin:4px 0 0; line-height:1.4; font-weight:900;}
+.trend .en{font-size:13px; color:var(--ink3); font-weight:700;}
+.trend ul{margin:0; padding-left:1.3em; font-size:15px;}
+.trend li{margin:3px 0;}
+.trend li::marker{color:var(--ink3);}
+.row{display:grid; grid-template-columns:7.4em 1fr; gap:4px 12px; margin-top:10px; font-size:14.5px; align-items:start;}
+.row .k{font-size:12px; font-weight:900; letter-spacing:.04em; color:var(--ink2); padding-top:6px;}
+.pred{background:var(--sun-bg); border:2px solid var(--edge); border-radius:12px; padding:8px 12px; line-height:1.65; font-weight:700;}
+.tag{display:inline-block; font-size:11px; font-weight:900; border:2px solid var(--edge); border-radius:999px; padding:0 9px; margin-right:6px; color:#1d1a17; background:var(--sun); white-space:nowrap;}
+.w{background:var(--word-bg); border-radius:12px; padding:8px 12px; line-height:1.65;}
+.w b{color:var(--word); font-weight:900;}
+.co{display:flex; flex-wrap:wrap; gap:6px;}
+.co span{border:2px solid var(--edge); border-radius:999px; padding:3px 12px; font-size:13.5px; line-height:1.5; background:var(--panel);}
+.co span b{font-weight:900;} .co span i{font-style:normal; color:var(--ink3); font-size:12.5px;}
+
+.chart text{font-family:inherit; fill:var(--ink);}
+.chart .lab{font-size:13px; font-weight:900;}
+.chart .den{font-size:11.5px; fill:var(--ink3);}
+.chart .val{font-size:14px; font-weight:900;}
+.chart .ax{font-size:11px; fill:var(--ink3);}
+.chart .grid{stroke:var(--line); stroke-width:1.5; stroke-dasharray:3 4;}
+.chart .bg{fill:var(--line2);}
+.chart .b1{fill:var(--macro); stroke:var(--edge); stroke-width:2;} .chart .b2{fill:var(--corp); stroke:var(--edge); stroke-width:2;} .chart .b3{fill:var(--bridge); stroke:var(--edge); stroke-width:2;}
+.chart .now{stroke:var(--sun); stroke-width:5; stroke-linecap:round;}
+
+footer{font-size:13px; color:var(--ink2); line-height:1.8; background:var(--panel); border:3px solid var(--edge); border-radius:18px; padding:20px 24px;}
+footer h2{font-size:14px; margin:0 0 6px; color:var(--ink); font-weight:900;}
+footer h2:not(:first-child){margin-top:16px;}
+footer ul{margin:0; padding-left:1.3em;}
+footer a{color:var(--macro); word-break:break-all;}
+
+@media (max-width:760px){
+  .facts,.map,dl.words,.lede{grid-template-columns:1fr;}
+  .row{grid-template-columns:1fr;}
+  h1.title{font-size:23px;}
+  .hero{display:none;}
+  section.topic,header.masthead{padding:20px 16px;}
+  .trend{padding:14px 14px;}
+  .trend .ico{width:96px; height:72px;}
+  .trend h3{font-size:18px;}
+}
+@media print{
+  body{background:#fff; font-size:12.5px;}
+  .wrap{max-width:none; padding:0;}
+  section.topic,header.masthead,footer,nav.toc,.trend,.fact,.map .col,.lede li{box-shadow:none;}
+  header.masthead{background:#fff; color:#000;} h1.title{text-shadow:none;}
+  nav.toc,.backlink,.hero{display:none;}
+}
+.flow{display:grid; grid-template-columns:repeat(3,1fr); gap:14px 34px;}
+.flow .col{display:flex; flex-direction:column; gap:10px; position:relative;}
+.flow:not(.calc) .col:not(:last-child)::after{content:"▶"; position:absolute; right:-26px; top:52px; font-size:20px; color:var(--edge);}
+.flow.calc .col:nth-child(1)::after{content:"＋"; position:absolute; right:-27px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:900;}
+.flow.calc .col:nth-child(2)::after{content:"＝"; position:absolute; right:-27px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:900;}
+.step{border:3px solid var(--edge); border-radius:16px; padding:10px 10px 12px; text-align:center; background:var(--panel); box-shadow:3px 3px 0 var(--edge); flex:1;}
+.step .sn{font-weight:900; font-size:17px;}
+.step .pic{display:flex; align-items:center; justify-content:center; gap:4px; margin:6px 0 4px;}
+.step .em{font-size:26px; line-height:1;} .step .ar{font-weight:900; color:var(--ink3);}
+.gc{width:74px; height:40px; flex:none;}
+.step .st{font-size:13.5px; color:var(--ink2); line-height:1.5;}
+.step .pr{font-weight:900; font-size:15.5px; margin-top:2px;}
+.cash{border:3px solid var(--edge); border-radius:16px; padding:8px 10px 10px; text-align:center;}
+.cash .cl{font-size:13px; font-weight:900;}
+.cash .cv{font-size:26px; font-weight:900; line-height:1.3;}
+.cash .cs{font-size:12.5px; color:var(--ink2); font-weight:700;}
+.cash.in{background:var(--bridge-bg);} .cash.in .cv{color:var(--bridge);}
+.cash.out{background:var(--corp-bg);} .cash.out .cv{color:var(--corp);}
+.cash.keep{background:var(--sun-bg); border-width:4px; box-shadow:3px 3px 0 var(--edge);}
+.owe{border:2px dashed var(--ink3); border-radius:12px; padding:5px 8px; text-align:center; font-size:13px; font-weight:800; color:var(--ink3);}
+.owe.on{border-color:var(--corp); color:var(--corp);}
+.wallet{margin-top:18px; max-width:640px;}
+.two{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:16px 0 6px;}
+.pt{border:3px solid var(--edge); border-radius:16px; padding:10px 14px;}
+.pt.good{background:var(--bridge-bg);} .pt.bad{background:var(--corp-bg);}
+.pt .ph{font-size:13px; font-weight:900;}
+.pt .pf{font-size:16px; font-weight:700;} .pt .ps{font-size:13px; font-weight:700; color:var(--ink2); line-height:1.55;} .two.jt .chart{display:block; width:100%; margin:4px 0;} .pt .pf b{font-size:20px; font-weight:900;}
+.pt.good .pf b{color:var(--bridge);} .pt.bad .pf b{color:var(--corp);}
+ul.pts{margin:12px 0 0; padding-left:1.3em; font-size:15px;} ul.pts li{margin:3px 0;}
+ol.chain{list-style:none; margin:6px 0 0; padding:0; border-left:5px solid var(--sun); margin-left:8px;}
+ol.chain li{position:relative; padding:5px 0 5px 18px; font-size:15px; line-height:1.65;}
+ol.chain li::before{content:""; position:absolute; left:-12px; top:12px; width:13px; height:13px; border-radius:50%; background:var(--panel); border:3px solid var(--edge);}
+ol.chain .d{display:inline-block; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 10px; margin-right:8px; font-size:13px;}
+ol.chain .tag{margin:0 0 0 8px;}
+.trend ol.chain{margin-bottom:6px;}
+@media (max-width:760px){
+  .flow{grid-template-columns:1fr; gap:26px;}
+  .flow:not(.calc) .col:not(:last-child)::after{content:"▼"; right:auto; left:50%; top:auto; bottom:-25px; transform:translateX(-50%);}
+  .flow.calc .col:nth-child(1)::after,.flow.calc .col:nth-child(2)::after{right:auto; left:50%; top:auto; bottom:-28px; transform:translateX(-50%);}
+  .two{grid-template-columns:1fr;}
+}
+@media print{.step,.cash.keep{box-shadow:none;}}
+.flow.f4{grid-template-columns:repeat(4,1fr); gap:14px 30px;}
+.flow.f4 .col:not(:last-child)::after{top:50%; transform:translateY(-50%); right:-24px;}
+.step.need{border-width:5px; border-color:var(--corp); background:var(--sun-bg); position:relative;}
+.step .nb{position:absolute; top:-15px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:12.5px; font-weight:900; color:#fff; background:var(--corp); border:2px solid var(--edge); border-radius:999px; padding:0 12px;}
+@media (prefers-color-scheme: dark){.step .nb{color:#1b1815;}}
+@media (max-width:760px){
+  .flow.f4{grid-template-columns:1fr; gap:26px;}
+  .flow.f4 .col:not(:last-child)::after{top:auto; bottom:-25px; right:auto; left:50%; transform:translateX(-50%);}
+}
+
+.sbar{display:flex; height:64px; border:3px solid var(--edge); border-radius:14px; overflow:hidden; box-shadow:4px 4px 0 var(--edge); -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+.sbar .sg{display:flex; flex-direction:column; justify-content:center; align-items:center; min-width:0; overflow:hidden; white-space:nowrap; color:#fff; line-height:1.25; border-right:2px solid var(--edge);}
+.sbar .sg:last-child{border-right:0;}
+.sbar .sg b{font-size:13.5px; font-weight:900;} .sbar .sg i{font-style:normal; font-size:17px; font-weight:900;}
+.c1{background:var(--macro);} .c2{background:var(--word);} .c3{background:var(--corp);} .c4{background:var(--ink3);} .c5{background:var(--bridge);} .c6{background:var(--line);}
+.sleg{list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:8px 18px;}
+.sleg li{display:flex; align-items:center; gap:9px; font-size:14px;}
+.sleg .chip{flex:none; width:18px; height:18px; border:2px solid var(--edge); border-radius:5px; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+.sleg .ln{flex:1; min-width:0; line-height:1.35;} .sleg .ln b{display:block; font-weight:900;} .sleg .ln small{display:block; font-size:11.5px; color:var(--ink3);}
+.sleg .lv{flex:none; text-align:right; font-weight:900; line-height:1.3;} .sleg .lv i{display:block; font-style:normal; font-size:12px; color:var(--ink3);}
+@media (prefers-color-scheme: dark){.sbar .sg{color:#1b1815;}}
+@media (max-width:560px){.sbar .sg b{display:none;} .sbar .sg i{font-size:15px;}}
+
+.flow.f5{grid-template-columns:repeat(5,1fr); gap:14px 26px;}
+.flow.f5 .col:not(:last-child)::after{top:50%; transform:translateY(-50%); right:-21px;}
+.flow.f5 .step .st{font-size:12px;}
+.lgd{display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 0 0; padding:0; list-style:none; font-size:13px; font-weight:700;}
+.lgd li{display:flex; align-items:center; gap:6px;}
+.lgd svg{width:34px; height:10px; flex:none;}
+.prompt{border:3px dashed var(--edge); border-radius:14px; background:var(--sun-bg); padding:12px 16px; font-size:14px; line-height:1.8; margin:10px 0 0; white-space:pre-wrap;}
+@media (max-width:860px){
+  .flow.f5{grid-template-columns:1fr; gap:26px;}
+  .flow.f5 .col:not(:last-child)::after{top:auto; bottom:-25px; right:auto; left:50%; transform:translateY(-50%) translateX(-50%); transform:translateX(-50%);}
+}
+.co{margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="../seminar.html">&larr; ゼミ 資料ポータル</a>
+
+<header class="masthead">
+  <svg class="hero" viewBox="0 0 210 150" aria-hidden="true" fill="none" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="14" y="16" width="182" height="118" rx="12" fill="#fff"/>
+    <path d="M28 92c14-44 28-44 42 0s28 44 42 0 28-44 42 0 14 22 28 0" stroke="#2f7de1" stroke-width="5"/>
+    <g fill="#f9c74f"><circle cx="49" cy="59" r="7"/><circle cx="133" cy="59" r="7"/></g><g fill="#f0567c"><circle cx="91" cy="125" r="7"/><circle cx="175" cy="125" r="7"/></g>
+  </svg>
+  <div class="vol">1年生向け　第4回</div>
+  <h1 class="title">うねり投資の銘柄スクリーナー</h1>
+  <div class="meta">
+    <span><b>実物</b>　JR東日本の株価、大型株50銘柄</span>
+    <span><b>図</b>　4点</span>
+  </div>
+  <ul class="lede">
+    <li>うねり投資：1つの銘柄の上下の波を、数か月単位でくり返し取る手法</li>
+    <li>チャートの読みどころ：ローソク足、移動平均線、山と谷</li>
+    <li>スクリーナーの役割：波をくり返す銘柄を、株価データから探す</li>
+  </ul>
+</header>
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#s1">JR東日本の株価（2025年12月〜2026年12月）</a></li>
+    <li><a href="#s2">うねり投資の考え方</a></li>
+    <li><a href="#s3">テクニカルチャートの見方</a></li>
+    <li><a href="#s4">スクリーナーの作り方</a></li>
+  </ol>
+</nav>
+
+<!-- ============ §1 ============ -->
+<section class="topic t1" id="s1">
+  <span class="badge macro">1　実物</span>
+  <h2 class="h">JR東日本の株価（2025年12月〜2026年12月）</h2>
+  <p class="sub">東証プライム 9020。1年前と今の株価はほぼ同じで、その間に山と谷が3回ずつ</p>
+
+  <div class="facts">
+    <div class="fact"><div class="lb">1年前（2025/12/23）</div><div class="v">4,080円</div><div class="n">終値</div></div>
+    <div class="fact"><div class="lb">直近（2026/12/25）</div><div class="v">4,067円</div><div class="n">1年前との差 －13円</div></div>
+    <div class="fact"><div class="lb">1年の高値と安値</div><div class="v">4,194円／3,280円</div><div class="n">安値から高値まで 約28%</div></div>
+  </div>
+
+  <figure>
+    <svg class="chart" viewBox="0 0 720 330" role="img" aria-label="JR東日本の株価の1年間の推移。終値、25日移動平均線、75日移動平均線、山3つと谷3つ">
+<line class="grid" x1="56" y1="285.7" x2="704" y2="285.7"/><text class="ax" x="50" y="289.7" text-anchor="end">3,200</text>
+<line class="grid" x1="56" y1="239.0" x2="704" y2="239.0"/><text class="ax" x="50" y="243.0" text-anchor="end">3,400</text>
+<line class="grid" x1="56" y1="192.2" x2="704" y2="192.2"/><text class="ax" x="50" y="196.2" text-anchor="end">3,600</text>
+<line class="grid" x1="56" y1="145.5" x2="704" y2="145.5"/><text class="ax" x="50" y="149.5" text-anchor="end">3,800</text>
+<line class="grid" x1="56" y1="98.7" x2="704" y2="98.7"/><text class="ax" x="50" y="102.7" text-anchor="end">4,000</text>
+<line class="grid" x1="56" y1="52.0" x2="704" y2="52.0"/><text class="ax" x="50" y="56.0" text-anchor="end">4,200</text>
+<text class="ax" x="56.0" y="312" text-anchor="middle">25/12</text>
+<text class="ax" x="122.4" y="312" text-anchor="middle">26/2</text>
+<text class="ax" x="226.0" y="312" text-anchor="middle">26/4</text>
+<text class="ax" x="329.5" y="312" text-anchor="middle">26/6</text>
+<text class="ax" x="446.4" y="312" text-anchor="middle">26/8</text>
+<text class="ax" x="550.0" y="312" text-anchor="middle">26/10</text>
+<text class="ax" x="656.2" y="312" text-anchor="middle">26/12</text>
+<polyline points="56.0,148.5 58.7,147.2 61.3,146.0 64.0,144.7 66.6,143.6 69.3,142.4 71.9,141.0 74.6,139.5 77.2,138.1 79.9,136.8 82.6,135.3 85.2,133.7 87.9,132.1 90.5,130.7 93.2,130.0 95.8,129.2 98.5,128.4 101.1,127.2 103.8,126.2 106.5,125.0 109.1,123.7 111.8,122.6 114.4,122.1 117.1,121.3 119.7,120.4 122.4,119.7 125.0,119.2 127.7,118.7 130.4,117.9 133.0,116.7 135.7,115.7 138.3,114.9 141.0,114.5 143.6,114.1 146.3,113.8 149.0,113.5 151.6,113.1 154.3,112.5 156.9,112.0 159.6,111.2 162.2,111.0 164.9,110.5 167.5,110.2 170.2,109.9 172.9,110.2 175.5,110.7 178.2,110.9 180.8,111.1 183.5,111.1 186.1,111.3 188.8,111.1 191.4,111.3 194.1,111.6 196.8,111.9 199.4,112.5 202.1,113.4 204.7,114.8 207.4,116.4 210.0,117.8 212.7,119.0 215.3,120.2 218.0,121.0 220.7,122.0 223.3,122.8 226.0,123.6 228.6,124.4 231.3,125.5 233.9,126.5 236.6,127.9 239.2,129.7 241.9,131.5 244.6,133.0 247.2,134.5 249.9,136.4 252.5,137.8 255.2,139.5 257.8,141.5 260.5,143.5 263.1,145.4 265.8,147.4 268.5,149.4 271.1,151.5 273.8,153.9 276.4,156.0 279.1,158.3 281.7,159.7 284.4,161.5 287.0,163.0 289.7,164.4 292.4,165.2 295.0,165.7 297.7,166.7 300.3,167.4 303.0,168.3 305.6,168.9 308.3,169.5 311.0,170.2 313.6,170.8 316.3,171.7 318.9,172.7 321.6,173.6 324.2,174.5 326.9,175.6 329.5,177.2 332.2,179.1 334.9,181.0 337.5,182.9 340.2,184.2 342.8,185.5 345.5,186.8 348.1,187.7 350.8,188.9 353.4,190.3 356.1,191.6 358.8,193.0 361.4,194.4 364.1,195.8 366.7,197.2 369.4,199.0 372.0,200.3 374.7,201.3 377.3,202.5 380.0,203.5 382.7,204.6 385.3,205.7 388.0,207.3 390.6,208.4 393.3,209.2 395.9,209.9 398.6,210.5 401.2,211.0 403.9,211.3 406.6,211.6 409.2,211.7 411.9,212.0 414.5,212.2 417.2,212.4 419.8,212.4 422.5,212.3 425.1,212.5 427.8,212.8 430.5,212.9 433.1,212.3 435.8,211.5 438.4,210.5 441.1,209.7 443.7,209.4 446.4,209.9 449.0,210.3 451.7,210.9 454.4,211.2 457.0,211.3 459.7,211.5 462.3,211.8 465.0,211.9 467.6,211.9 470.3,211.9 473.0,211.8 475.6,212.0 478.3,211.6 480.9,212.1 483.6,212.3 486.2,212.4 488.9,212.6 491.5,212.9 494.2,213.4 496.9,213.7 499.5,214.2 502.2,214.7 504.8,215.4 507.5,216.2 510.1,216.9 512.8,217.1 515.4,217.2 518.1,217.3 520.8,217.4 523.4,217.0 526.1,216.6 528.7,216.1 531.4,215.5 534.0,215.0 536.7,214.4 539.3,214.1 542.0,214.0 544.7,214.1 547.3,214.5 550.0,214.9 552.6,215.2 555.3,215.5 557.9,215.8 560.6,215.8 563.2,216.0 565.9,216.1 568.6,215.8 571.2,215.7 573.9,215.5 576.5,215.1 579.2,214.7 581.8,214.4 584.5,213.8 587.1,212.7 589.8,212.0 592.5,211.1 595.1,210.8 597.8,210.9 600.4,211.0 603.1,210.6 605.7,210.0 608.4,209.3 611.0,207.9 613.7,207.1 616.4,205.8 619.0,204.8 621.7,204.1 624.3,202.9 627.0,201.2 629.6,199.6 632.3,198.4 635.0,197.7 637.6,197.2 640.3,196.5 642.9,195.6 645.6,193.3 648.2,191.1 650.9,189.1 653.5,187.5 656.2,185.9 658.9,184.4 661.5,182.7 664.2,181.1 666.8,179.8 669.5,178.5 672.1,177.0 674.8,175.1 677.4,173.5 680.1,171.9 682.8,170.1 685.4,169.1 688.1,167.9 690.7,166.6 693.4,165.3 696.0,163.8 698.7,162.4 701.3,160.8 704.0,159.2" fill="none" stroke="var(--word)" stroke-width="3" stroke-dasharray="7 5"/>
+<polyline points="56.0,100.3 58.7,97.2 61.3,94.0 64.0,90.9 66.6,89.1 69.3,87.9 71.9,86.8 74.6,85.8 77.2,85.1 79.9,83.8 82.6,82.8 85.2,80.4 87.9,78.7 90.5,76.7 93.2,76.5 95.8,76.7 98.5,76.4 101.1,75.8 103.8,76.1 106.5,78.4 109.1,80.0 111.8,81.1 114.4,83.8 117.1,86.4 119.7,87.6 122.4,90.3 125.0,93.9 127.7,97.5 130.4,100.3 133.0,101.9 135.7,103.8 138.3,106.4 141.0,110.2 143.6,113.1 146.3,116.3 149.0,119.9 151.6,123.3 154.3,126.1 156.9,128.5 159.6,129.7 162.2,130.8 164.9,132.3 167.5,133.5 170.2,134.4 172.9,136.2 175.5,138.6 178.2,140.4 180.8,141.3 183.5,141.8 186.1,143.1 188.8,142.9 191.4,142.7 194.1,143.1 196.8,144.4 199.4,146.5 202.1,148.6 204.7,151.2 207.4,153.2 210.0,155.2 212.7,156.7 215.3,157.7 218.0,159.3 220.7,161.3 223.3,163.1 226.0,164.4 228.6,165.7 231.3,167.7 233.9,170.3 236.6,173.2 239.2,174.7 241.9,175.8 244.6,177.4 247.2,178.4 249.9,181.0 252.5,182.6 255.2,185.3 257.8,188.0 260.5,189.9 263.1,191.6 265.8,193.8 268.5,195.6 271.1,197.0 273.8,198.3 276.4,199.5 279.1,201.8 281.7,201.4 284.4,201.9 287.0,201.7 289.7,201.6 292.4,201.5 295.0,200.6 297.7,200.3 300.3,198.5 303.0,197.5 305.6,195.8 308.3,194.0 311.0,192.7 313.6,192.7 316.3,192.2 318.9,192.5 321.6,192.4 324.2,192.7 326.9,193.7 329.5,195.5 332.2,197.2 334.9,198.9 337.5,200.6 340.2,201.2 342.8,201.8 345.5,201.9 348.1,204.1 350.8,205.5 353.4,207.8 356.1,210.2 358.8,213.0 361.4,216.9 364.1,219.6 366.7,222.9 369.4,226.2 372.0,230.3 374.7,234.2 377.3,237.4 380.0,239.5 382.7,240.6 385.3,241.9 388.0,244.1 390.6,244.4 393.3,244.0 395.9,242.6 398.6,240.6 401.2,238.5 403.9,236.3 406.6,235.2 409.2,233.8 411.9,232.1 414.5,231.0 417.2,229.7 419.8,227.6 422.5,225.1 425.1,223.0 427.8,221.0 430.5,218.7 433.1,215.6 435.8,210.8 438.4,205.4 441.1,201.1 443.7,198.0 446.4,197.7 449.0,198.1 451.7,198.4 454.4,197.2 457.0,196.7 459.7,196.8 462.3,197.2 465.0,198.0 467.6,198.3 470.3,198.8 473.0,199.0 475.6,200.3 478.3,200.8 480.9,201.2 483.6,201.8 486.2,201.8 488.9,202.4 491.5,202.6 494.2,202.4 496.9,202.9 499.5,204.3 502.2,207.0 504.8,210.5 507.5,213.3 510.1,215.2 512.8,214.3 515.4,213.1 518.1,211.5 520.8,210.9 523.4,209.7 526.1,209.0 528.7,208.6 531.4,207.8 534.0,208.2 536.7,208.2 539.3,208.1 542.0,207.9 544.7,209.4 547.3,211.2 550.0,213.2 552.6,216.2 555.3,218.9 557.9,221.8 560.6,224.1 563.2,226.3 565.9,228.4 568.6,229.7 571.2,231.2 573.9,232.1 576.5,232.1 579.2,232.1 581.8,231.9 584.5,231.5 587.1,229.9 589.8,229.5 592.5,227.6 595.1,226.5 597.8,227.1 600.4,226.5 603.1,224.9 605.7,222.7 608.4,219.7 611.0,213.3 613.7,208.8 616.4,202.5 619.0,196.4 621.7,191.0 624.3,184.3 627.0,177.1 629.6,169.6 632.3,162.5 635.0,156.5 637.6,149.9 640.3,144.2 642.9,139.4 645.6,133.5 648.2,128.4 650.9,124.3 653.5,121.8 656.2,118.4 658.9,116.5 661.5,113.1 664.2,108.6 666.8,104.7 669.5,102.3 672.1,100.2 674.8,97.9 677.4,97.8 680.1,95.5 682.8,94.8 685.4,94.5 688.1,93.8 690.7,93.8 693.4,94.8 696.0,95.6 698.7,96.4 701.3,96.3 704.0,96.7" fill="none" stroke="var(--bridge)" stroke-width="3"/>
+<polyline points="56.0,80.0 58.7,68.6 61.3,63.9 64.0,61.6 66.6,63.2 69.3,67.9 71.9,62.1 74.6,55.5 77.2,70.5 79.9,67.7 82.6,64.6 85.2,53.4 87.9,66.7 90.5,82.4 93.2,108.1 95.8,115.3 98.5,96.6 101.1,100.8 103.8,106.2 106.5,107.9 109.1,106.2 111.8,117.0 114.4,144.1 117.1,136.6 119.7,123.7 122.4,146.4 125.0,159.0 127.7,153.9 130.4,131.5 133.0,103.9 135.7,115.8 138.3,125.1 141.0,152.0 143.6,143.1 146.3,148.1 149.0,154.6 151.6,137.1 154.3,137.5 156.9,142.2 159.6,138.9 162.2,141.0 164.9,135.2 167.5,131.5 170.2,126.8 172.9,153.0 175.5,167.7 178.2,161.8 180.8,166.7 183.5,148.1 186.1,156.2 188.8,141.5 191.4,154.4 194.1,163.9 196.8,163.9 199.4,155.8 202.1,168.4 204.7,189.6 207.4,202.3 210.0,194.8 212.7,184.0 215.3,181.2 218.0,175.6 220.7,187.5 223.3,186.4 226.0,172.6 228.6,174.7 231.3,182.9 233.9,197.8 236.6,198.3 239.2,190.4 241.9,197.1 244.6,201.8 247.2,191.8 249.9,212.3 252.5,196.4 255.2,209.7 257.8,220.7 260.5,211.6 263.1,205.3 265.8,210.4 268.5,215.4 271.1,224.7 273.8,232.7 276.4,227.0 279.1,241.8 281.7,168.9 284.4,189.9 287.0,181.7 289.7,183.1 292.4,170.5 295.0,153.9 297.7,173.5 300.3,153.4 303.0,173.1 305.6,148.3 308.3,151.3 311.0,170.7 313.6,190.8 316.3,199.2 318.9,203.7 321.6,209.0 324.2,228.7 326.9,236.2 329.5,249.7 332.2,251.8 334.9,259.3 337.5,267.0 340.2,246.9 342.8,243.6 345.5,242.9 348.1,224.9 350.8,224.9 353.4,238.0 356.1,244.3 358.8,239.4 361.4,251.8 364.1,240.6 366.7,235.5 369.4,256.7 372.0,250.4 374.7,247.6 377.3,252.3 380.0,242.2 382.7,226.8 385.3,237.1 388.0,263.5 390.6,236.6 393.3,225.2 395.9,215.1 398.6,203.0 401.2,206.0 403.9,211.6 406.6,220.7 409.2,208.3 411.9,200.6 414.5,196.9 417.2,192.0 419.8,186.6 422.5,180.5 425.1,188.2 427.8,200.2 430.5,184.7 433.1,155.8 435.8,138.7 438.4,113.9 441.1,140.8 443.7,174.5 446.4,233.8 449.0,237.1 451.7,246.2 454.4,232.4 457.0,224.7 459.7,226.6 462.3,226.3 465.0,222.6 467.6,213.0 470.3,224.9 473.0,226.6 475.6,239.0 478.3,214.9 480.9,206.5 483.6,206.9 486.2,186.4 488.9,196.0 491.5,191.3 494.2,197.4 496.9,196.7 499.5,190.6 502.2,205.1 504.8,202.7 507.5,210.9 510.1,220.7 512.8,211.4 515.4,206.7 518.1,208.3 520.8,217.2 523.4,194.8 526.1,209.0 528.7,215.8 531.4,201.3 534.0,224.9 536.7,224.2 539.3,224.9 542.0,231.7 544.7,253.7 547.3,250.6 550.0,256.3 552.6,263.3 555.3,262.3 557.9,263.5 560.6,255.8 563.2,250.6 565.9,244.6 568.6,236.4 571.2,239.9 573.9,233.6 576.5,222.6 579.2,209.3 581.8,203.4 584.5,197.4 587.1,176.3 589.8,185.9 592.5,160.4 595.1,190.1 597.8,215.1 600.4,210.2 603.1,183.3 605.7,170.3 608.4,156.9 611.0,94.8 613.7,138.7 616.4,97.6 619.0,111.8 621.7,125.9 624.3,97.6 627.0,75.4 629.6,63.7 632.3,67.0 635.0,86.1 637.6,73.0 640.3,92.4 642.9,101.3 645.6,62.8 648.2,77.0 650.9,92.9 653.5,114.9 656.2,100.8 658.9,112.8 661.5,104.8 664.2,103.2 666.8,111.6 669.5,124.9 672.1,116.0 674.8,99.9 677.4,92.7 680.1,82.6 682.8,78.6 685.4,105.5 688.1,107.4 690.7,97.8 693.4,99.4 696.0,85.2 698.7,85.4 701.3,85.0 704.0,83.1" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="279.1" cy="241.8" r="7" fill="var(--macro)" stroke="var(--edge)" stroke-width="2.5"/><text class="val" x="279.1" y="263.8" text-anchor="middle" style="fill:var(--macro)">谷 3,388</text>
+<circle cx="305.6" cy="148.3" r="7" fill="var(--corp)" stroke="var(--edge)" stroke-width="2.5"/><text class="val" x="305.6" y="136.3" text-anchor="middle" style="fill:var(--corp)">山 3,788</text>
+<circle cx="337.5" cy="267.0" r="7" fill="var(--macro)" stroke="var(--edge)" stroke-width="2.5"/><text class="val" x="337.5" y="289.0" text-anchor="middle" style="fill:var(--macro)">谷 3,280</text>
+<circle cx="438.4" cy="113.9" r="7" fill="var(--corp)" stroke="var(--edge)" stroke-width="2.5"/><text class="val" x="438.4" y="101.9" text-anchor="middle" style="fill:var(--corp)">山 3,935</text>
+<circle cx="557.9" cy="263.5" r="7" fill="var(--macro)" stroke="var(--edge)" stroke-width="2.5"/><text class="val" x="557.9" y="285.5" text-anchor="middle" style="fill:var(--macro)">谷 3,295</text>
+<circle cx="85.2" cy="53.4" r="7" fill="var(--corp)" stroke="var(--edge)" stroke-width="2.5"/><text class="val" x="97.2" y="47.4" style="fill:var(--corp)">山 4,194</text>
+</svg>
+    <ul class="lgd">
+      <li><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--ink)" stroke-width="3"/></svg>株価（終値）</li>
+      <li><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--bridge)" stroke-width="3"/></svg>25日移動平均線</li>
+      <li><svg viewBox="0 0 34 10"><line x1="1" y1="5" x2="33" y2="5" stroke="var(--word)" stroke-width="3" stroke-dasharray="7 5"/></svg>75日移動平均線</li>
+    </ul>
+    <figcaption>図1　JR東日本の株価と移動平均線（2025年12月23日〜2026年12月25日）。株価は Yahoo!ファイナンスの終値。移動平均線は本ページで計算。山と谷は「直前の山・谷から10%以上動いた点」に本ページで印を付けたもの</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li>1年間持ち続けた場合：値動きの損益はほぼ0</li>
+    <li>谷 3,280円から山 3,935円まで：差 655円、約20%</li>
+    <li>山と谷の位置：後から見て初めて分かる。その日には分からない</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>終値（おわりね）</b>：その日の最後に付いた値段　<b>うねり</b>：株価が数か月かけて上下する波　<b>山・谷</b>：波の一番高いところ・一番低いところ。天井・底とも呼ぶ　<b>チャート</b>：株価の動きを線や棒で描いたグラフ</div></div>
+</section>
+
+<!-- ============ §2 ============ -->
+<section class="topic t2" id="s2">
+  <span class="badge corp">2　考え方</span>
+  <h2 class="h">うねり投資の考え方</h2>
+  <p class="sub">銘柄を当てに行くのではなく、同じ銘柄の波をくり返し取る。うねり取りとも呼ぶ</p>
+
+  <ol class="chain">
+    <li><span class="d">①</span>銘柄を1つか2つに絞る</li>
+    <li><span class="d">②</span>毎日の終値を見続け、その銘柄の波の幅と長さを覚える</li>
+    <li><span class="d">③</span>谷に近づいたら、数回に分けて買う</li>
+    <li><span class="d">④</span>山に近づいたら、数回に分けて売る</li>
+    <li><span class="d">⑤</span>同じ銘柄で③④をくり返す</li>
+  </ol>
+
+  <div class="two">
+    <div class="pt good"><div class="ph">向いている銘柄</div>
+      <ul class="pts">
+        <li>株価が一定の幅の中を上下している</li>
+        <li>毎日の売買が多く、いつでも売り買いできる</li>
+        <li>会社の規模が大きく、事業が安定している</li>
+      </ul></div>
+    <div class="pt bad"><div class="ph">向いていない銘柄</div>
+      <ul class="pts">
+        <li>一方向に上がり続け、または下がり続けている</li>
+        <li>売買が少なく、値段が飛びやすい</li>
+        <li>上場したばかりで、過去の波が分からない</li>
+      </ul></div>
+  </div>
+
+  <ul class="pts">
+    <li>数回に分ける理由：谷と山の正確な位置は、その日には分からない</li>
+    <li>買う値段の平均：下がるたびに買い足すと、平均が下がる</li>
+    <li>第2回とのつながり：山からの下げをカラ売りで取る方法もある</li>
+    <li>波がくずれる場合：決算、不祥事、地政学イベントで、幅の外へ動くことがある</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>分割売買</b>：一度に全部を買わず・売らず、数回に分けること　<b>レンジ</b>：株価が行き来している値段の幅　<b>トレンド</b>：株価が一方向に動き続けている状態　<b>銘柄</b>：売買の対象になる個々の会社の株</div></div>
+</section>
+
+<!-- ============ §3 ============ -->
+<section class="topic t3" id="s3">
+  <span class="badge bridge">3　チャート</span>
+  <h2 class="h">テクニカルチャートの見方</h2>
+  <p class="sub">テクニカル＝過去の株価と売買の量から、値動きの形を読む方法</p>
+
+  <figure>
+    <svg class="chart" viewBox="0 0 640 300" role="img" aria-label="ローソク足の見方。陽線は終値が始値より高い日、陰線は終値が始値より低い日。上下の線は高値と安値">
+      <g stroke="var(--edge)" stroke-width="3" stroke-linecap="round">
+        <line x1="170" y1="40" x2="170" y2="250"/><rect x="140" y="90" width="60" height="110" rx="4" fill="var(--corp)"/>
+        <line x1="470" y1="40" x2="470" y2="250"/><rect x="440" y="90" width="60" height="110" rx="4" fill="var(--macro)"/>
+      </g>
+      <g class="grid"><line x1="205" y1="40" x2="250" y2="40"/><line x1="205" y1="90" x2="250" y2="90"/><line x1="205" y1="200" x2="250" y2="200"/><line x1="205" y1="250" x2="250" y2="250"/>
+        <line x1="505" y1="40" x2="550" y2="40"/><line x1="505" y1="90" x2="550" y2="90"/><line x1="505" y1="200" x2="550" y2="200"/><line x1="505" y1="250" x2="550" y2="250"/></g>
+      <text class="val" x="170" y="24" text-anchor="middle" style="fill:var(--corp)">陽線（上がった日）</text>
+      <text class="val" x="470" y="24" text-anchor="middle" style="fill:var(--macro)">陰線（下がった日）</text>
+      <text class="lab" x="256" y="45">高値</text><text class="lab" x="256" y="95">終値</text><text class="lab" x="256" y="205">始値</text><text class="lab" x="256" y="255">安値</text>
+      <text class="lab" x="556" y="45">高値</text><text class="lab" x="556" y="95">始値</text><text class="lab" x="556" y="205">終値</text><text class="lab" x="556" y="255">安値</text>
+      <text class="den" x="130" y="150" text-anchor="end">実体</text><text class="den" x="130" y="68" text-anchor="end">上ヒゲ</text><text class="den" x="130" y="230" text-anchor="end">下ヒゲ</text>
+      <text class="den" x="430" y="150" text-anchor="end">実体</text><text class="den" x="430" y="68" text-anchor="end">上ヒゲ</text><text class="den" x="430" y="230" text-anchor="end">下ヒゲ</text>
+      <text class="den" x="170" y="284" text-anchor="middle">1本＝1日（日足）</text><text class="den" x="470" y="284" text-anchor="middle">1本＝1日（日足）</text>
+    </svg>
+    <figcaption>図2　ローソク足の見方。色の付け方は表示するアプリによって異なる</figcaption>
+  </figure>
+
+  <h3>チャートで見る4つのもの</h3>
+  <div class="two">
+    <div class="pt"><div class="ph">ローソク足</div><div class="ps">1日（または1週間）の始値・高値・安値・終値を、1本の棒で表したもの</div></div>
+    <div class="pt"><div class="ph">移動平均線</div><div class="ps">直近25日・75日などの終値の平均を、毎日つないだ線。細かい上下をならした流れ</div></div>
+    <div class="pt"><div class="ph">2本の線の交差</div><div class="ps">短い線が長い線を下から上へ抜く＝ゴールデンクロス。上から下へ抜く＝デッドクロス</div></div>
+    <div class="pt"><div class="ph">出来高</div><div class="ps">その日に売買された株数。チャートの下に棒で表示される</div></div>
+  </div>
+
+  <h3>図1のJR東日本で起きた交差（4回）</h3>
+  <ol class="chain">
+    <li><span class="d">2/16</span>デッドクロス。終値 3,789円</li>
+    <li><span class="d">7/28</span>ゴールデンクロス。終値 3,829円</li>
+    <li><span class="d">10/2</span>デッドクロス。終値 3,296円</li>
+    <li><span class="d">11/9</span>ゴールデンクロス。終値 4,005円</li>
+  </ol>
+
+  <ul class="pts">
+    <li>交差が出る日：山や谷を過ぎた後。平均の線は株価より遅れて動く</li>
+    <li>うねり投資での使い方：交差の回数＝波の回数の目安、線の向き＝今が上りか下りかの目安</li>
+    <li>交差は売買の合図として必ず当たるものではない</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>始値（はじめね）</b>：その日の最初に付いた値段　<b>高値・安値</b>：その日の一番高い値段・一番安い値段　<b>日足（ひあし）</b>：1本が1日分のローソク足。1週間分は週足　<b>ファンダメンタルズ</b>：会社の売上や利益など、業績から株を見る方法。テクニカルと対になる言葉</div></div>
+</section>
+
+<!-- ============ §4 ============ -->
+<section class="topic t1" id="s4">
+  <span class="badge macro">4　アプリ</span>
+  <h2 class="h">スクリーナーの作り方</h2>
+  <p class="sub">図1のような波をくり返す銘柄を、目で探す代わりに、株価データから計算で探す</p>
+
+  <figure>
+    <div class="flow f5">
+      <div class="col"><div class="step"><div class="pic"><span class="em">📋</span></div><div class="sn">銘柄リスト</div><div class="st">調べる会社の証券コードの一覧</div></div></div>
+      <div class="col"><div class="step"><div class="pic"><span class="em">🗄️</span></div><div class="sn">株価データ</div><div class="st">銘柄ごとの毎日の終値と出来高。1年分以上</div></div></div>
+      <div class="col"><div class="step"><div class="pic"><span class="em">🧮</span></div><div class="sn">指標の計算</div><div class="st">高値・安値・移動平均線・交差の回数</div></div></div>
+      <div class="col"><div class="step"><div class="pic"><span class="em">🔎</span></div><div class="sn">ふるい分け</div><div class="st">条件に合う銘柄だけを残す</div></div></div>
+      <div class="col"><div class="step"><div class="pic"><span class="em">👀</span></div><div class="sn">チャートで確認</div><div class="st">残った銘柄の波の形を自分の目で見る</div></div></div>
+    </div>
+    <figcaption>図3　うねり投資のスクリーナーの流れ</figcaption>
+  </figure>
+
+  <h3>ふるい分けの条件の例</h3>
+  <div class="two">
+    <div class="pt"><div class="ph">① 1年前との株価の差：±10%以内</div><div class="ps">一方向に動き続けている銘柄を外す</div></div>
+    <div class="pt"><div class="ph">② 1年の高値と安値の幅：20%以上</div><div class="ps">波が小さく、取れる幅がない銘柄を外す</div></div>
+    <div class="pt"><div class="ph">③ 25日線と75日線の交差：1年で4回以上</div><div class="ps">波の回数が少ない銘柄を外す</div></div>
+    <div class="pt"><div class="ph">④ 1日の売買代金：50億円以上</div><div class="ps">売買が少なく、売り買いしにくい銘柄を外す</div></div>
+  </div>
+
+  <h3>大型株50銘柄で試した結果</h3>
+  <figure>
+    <svg class="chart" viewBox="0 0 720 220" role="img" aria-label="大型株50銘柄を条件でふるい分けた結果。1年前との差がプラスマイナス10%以内で15銘柄、高値と安値の幅20%以上で15銘柄、移動平均線の交差4回以上で9銘柄">
+      <g><text class="lab" x="0" y="34">調べた銘柄</text><text class="den" x="0" y="50">大型株。売買代金は全銘柄が条件④を通過</text><rect x="300" y="18" width="340" height="30" rx="5" fill="var(--line)" stroke="var(--edge)" stroke-width="2"/><text class="val" x="648" y="39">50銘柄</text></g>
+      <g><text class="lab" x="0" y="86">① 1年前との差 ±10%以内</text><text class="den" x="0" y="102">上がり続け・下がり続けの銘柄を外す</text><rect class="b1" x="300" y="70" width="102" height="30" rx="5"/><text class="val" x="410" y="91">15銘柄</text></g>
+      <g><text class="lab" x="0" y="138">② 高値と安値の幅 20%以上</text><text class="den" x="0" y="154">波が小さい銘柄を外す</text><rect class="b1" x="300" y="122" width="102" height="30" rx="5"/><text class="val" x="410" y="143">15銘柄</text></g>
+      <g><text class="lab" x="0" y="190">③ 25日線と75日線の交差 4回以上</text><text class="den" x="0" y="206">波の回数が少ない銘柄を外す</text><rect class="b2" x="300" y="174" width="61" height="30" rx="5"/><text class="val" x="369" y="195">9銘柄</text></g>
+    </svg>
+    <figcaption>図4　条件ごとに残った銘柄数（2026年12月25日時点）。株価は Yahoo!ファイナンスの終値、指標は本ページで計算。50銘柄は本ページで選んだ大型株で、特定の株価指数の構成銘柄ではない</figcaption>
+  </figure>
+
+  <div class="co">
+    <span><b>三井物産</b> <i>交差7回</i></span>
+    <span><b>KDDI</b> <i>交差7回</i></span>
+    <span><b>大和ハウス工業</b> <i>交差5回</i></span>
+    <span><b>積水ハウス</b> <i>交差5回</i></span>
+    <span><b>デンソー</b> <i>交差5回</i></span>
+    <span><b>セブン&amp;アイHD</b> <i>交差4回</i></span>
+    <span><b>トヨタ自動車</b> <i>交差4回</i></span>
+    <span><b>JR東日本</b> <i>交差4回</i></span>
+    <span><b>JR東海</b> <i>交差4回</i></span>
+  </div>
+
+  <h3>AIに作らせるときの頼み方の例</h3>
+  <div class="prompt">証券コードのリストを渡します。各銘柄について、過去1年の日足の終値と出来高を取得し、
+次の4つを計算して表にしてください。
+・1年前の終値と直近の終値の差（%）
+・1年の高値と安値の幅（%）
+・25日移動平均線と75日移動平均線が交差した回数
+・直近60日の1日あたり売買代金
+4つの条件（±10%以内、20%以上、4回以上、50億円以上）をすべて満たす銘柄だけを、
+交差の回数が多い順に並べてください。データの出どころと取得日も書いてください。</div>
+
+  <ul class="pts">
+    <li>材料の在り処：銘柄リスト＝日本取引所グループの上場銘柄一覧。株価データ＝証券会社のアプリ、株価サイト</li>
+    <li>第3回との違い：コバンザメ投資は開示書類のデータ、うねり投資は株価のデータ</li>
+    <li>条件の数値：変えると残る銘柄が変わる。正解の数値はない</li>
+    <li>残った9銘柄は候補。過去1年に波があったという事実で、今後も続くとは限らない</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>スクリーナー</b>：ふるい分けの道具。条件に合う銘柄だけを残す　<b>指標</b>：株価などのデータから計算した、比べるための数値　<b>売買代金</b>：売買が成立した金額。株価×売買した株数　<b>大型株</b>：時価総額が大きい会社の株　<b>証券コード</b>：上場会社に付いている4桁の番号</div></div>
+</section>
+
+<footer>
+  <h2>数字と記載の性格</h2>
+  <ul>
+    <li>株価：Yahoo!ファイナンスの終値（2026年12月27日取得、12月25日まで）。株式分割などの調整後の値</li>
+    <li>1年＝直近245営業日。高値・安値は終値で数えた値で、取引時間中の高値・安値とは異なる</li>
+    <li>移動平均線、交差の回数、山と谷の印、売買代金（直近60日の終値×出来高の平均）は本ページで計算</li>
+    <li>1章の「差 655円、約20%」は終値の差による計算。実際の取引ではなく、手数料は含まない</li>
+    <li>4章の50銘柄は本ページで選んだ。条件の数値とAIへの頼み方は本ページで置いた例</li>
+    <li>2章のうねり投資の説明は、一般に言われている手法の要約。特定の書籍の要約ではない</li>
+    <li>特定の銘柄の売買をすすめるものではない</li>
+  </ul>
+  <h2>一次情報の在り処</h2>
+  <ul>
+    <li>Yahoo!ファイナンス JR東日本（9020）株価時系列 <a href="https://finance.yahoo.co.jp/quote/9020.T/history">https://finance.yahoo.co.jp/quote/9020.T/history</a></li>
+    <li>日本取引所グループ 東証上場銘柄一覧 <a href="https://www.jpx.co.jp/markets/statistics-equities/misc/01.html">https://www.jpx.co.jp/markets/statistics-equities/misc/01.html</a></li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>

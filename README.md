@@ -89,6 +89,7 @@
 
 | 配信日 | 対象 | テーマ | ファイル |
 |---|---|---|---|
+| 2026-12-27 | 1年生向け 第4回 | うねり投資の銘柄スクリーナー | [HTML](extras/uneri_screener.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/uneri_screener.html) |
 | 2026-12-27 | 1年生向け 第3回 | コバンザメ投資のスクリーナー | [HTML](extras/kobanzame_screener.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/kobanzame_screener.html) |
 | 2026-12-27 | 1年生向け 第2回 | カラ売り | [HTML](extras/short_selling.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/short_selling.html) |
 | 2026-12-26 | 1年生向け用語クイズ 第1回 | FRB、ハーネス、Gartner、ソブリン、バイブコーディング、SaaS、G20、ASEAN | [HTML](quizzes/word_quiz_01.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/word_quiz_01.html) |
