@@ -158,7 +158,7 @@ def update_indexes(d, date):
   <div class="ttl">{short}</div>
 </a>
 ''', href)
-    cnt = len(set(re.findall(r'href="(quizzes/quiz_result_\d+\.html)"', s)))
+    cnt = len(set(re.findall(r'href="(quizzes/(?:quiz_result|word_quiz)_\d+\.html)"', s)))
     s = re.sub(r'(<h2 class="term" id="quiz">[^<]*<span class="cnt">)\d+本', rf"\g<1>{cnt}本", s)
     (ROOT / "all.html").write_text(s, encoding="utf-8")
 

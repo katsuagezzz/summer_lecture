@@ -196,6 +196,19 @@ ol.chain .tag{margin:0 0 0 8px;}
   .flow.f4{grid-template-columns:1fr; gap:26px;}
   .flow.f4 .col:not(:last-child)::after{top:auto; bottom:-25px; right:auto; left:50%; transform:translateX(-50%);}
 }
+
+.sbar{display:flex; height:64px; border:3px solid var(--edge); border-radius:14px; overflow:hidden; box-shadow:4px 4px 0 var(--edge); -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+.sbar .sg{display:flex; flex-direction:column; justify-content:center; align-items:center; min-width:0; overflow:hidden; white-space:nowrap; color:#fff; line-height:1.25; border-right:2px solid var(--edge);}
+.sbar .sg:last-child{border-right:0;}
+.sbar .sg b{font-size:13.5px; font-weight:900;} .sbar .sg i{font-style:normal; font-size:17px; font-weight:900;}
+.c1{background:var(--macro);} .c2{background:var(--word);} .c3{background:var(--corp);} .c4{background:var(--ink3);} .c5{background:var(--bridge);} .c6{background:var(--line);}
+.sleg{list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:8px 18px;}
+.sleg li{display:flex; align-items:center; gap:9px; font-size:14px;}
+.sleg .chip{flex:none; width:18px; height:18px; border:2px solid var(--edge); border-radius:5px; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+.sleg .ln{flex:1; min-width:0; line-height:1.35;} .sleg .ln b{display:block; font-weight:900;} .sleg .ln small{display:block; font-size:11.5px; color:var(--ink3);}
+.sleg .lv{flex:none; text-align:right; font-weight:900; line-height:1.3;} .sleg .lv i{display:block; font-style:normal; font-size:12px; color:var(--ink3);}
+@media (prefers-color-scheme: dark){.sbar .sg{color:#1b1815;}}
+@media (max-width:560px){.sbar .sg b{display:none;} .sbar .sg i{font-size:15px;}}
 </style>
 </head>
 <body>
@@ -212,7 +225,7 @@ ol.chain .tag{margin:0 0 0 8px;}
   <h1 class="title">コバンザメ投資のスクリーナー</h1>
   <div class="meta">
     <span><b>実物</b>　株の持ち主の内訳、大量保有報告書、EDINET</span>
-    <span><b>図</b>　3点</span>
+    <span><b>図</b>　4点</span>
   </div>
   <ul class="lede">
     <li>日本株の持ち主：海外投資家と国内の機関投資家で約6割</li>
@@ -224,7 +237,7 @@ ol.chain .tag{margin:0 0 0 8px;}
 <nav class="toc">
   <h2>目次</h2>
   <ol>
-    <li><a href="#s1">日本株の持ち主（2026年3月末）</a></li>
+    <li><a href="#s1">日本株の持ち主と売買シェア</a></li>
     <li><a href="#s2">コバンザメ投資の仕組み</a></li>
     <li><a href="#s3">スクリーナーと EDINET DB の接続</a></li>
   </ol>
@@ -233,36 +246,28 @@ ol.chain .tag{margin:0 0 0 8px;}
 <!-- ============ §1 ============ -->
 <section class="topic t1" id="s1">
   <span class="badge macro">1　持ち主</span>
-  <h2 class="h">日本株の持ち主（2026年3月末）</h2>
-  <p class="sub">上場会社3,975社の株を、誰がいくら分持っているか。合計は約1,214兆円</p>
+  <h2 class="h">日本株の持ち主と売買シェア</h2>
+  <p class="sub">上場会社の株を、誰がいくら分持っているか。1か月の売買を、誰がいくら分したか</p>
 
   <figure>
-    <svg class="chart" viewBox="0 0 760 330" role="img" aria-label="投資部門別の株式保有金額。海外投資家約421兆円、国内の機関投資家約331兆円、事業法人等約215兆円、個人約211兆円、その他約37兆円">
-      <g>
-        <line class="grid" x1="230" y1="14" x2="230" y2="290"/><line class="grid" x1="337" y1="14" x2="337" y2="290"/><line class="grid" x1="443" y1="14" x2="443" y2="290"/><line class="grid" x1="550" y1="14" x2="550" y2="290"/><line class="grid" x1="657" y1="14" x2="657" y2="290"/>
-        <text class="ax" x="230" y="308" text-anchor="middle">0</text><text class="ax" x="337" y="308" text-anchor="middle">100兆円</text><text class="ax" x="443" y="308" text-anchor="middle">200兆円</text><text class="ax" x="550" y="308" text-anchor="middle">300兆円</text><text class="ax" x="657" y="308" text-anchor="middle">400兆円</text>
-      </g>
-      <!-- 1兆円 = 1.0667px -->
-      <g><text class="lab" x="0" y="36">海外投資家</text><text class="den" x="0" y="52">外国法人等</text>
-        <rect class="b1" x="230" y="24" width="449" height="30" rx="5"/><text class="val" x="687" y="44">約421兆円</text><text class="den" x="687" y="60">35%</text></g>
-      <g><text class="lab" x="0" y="92">国内の機関投資家</text><text class="den" x="0" y="108">信託銀行・生命保険など金融機関</text>
-        <rect x="230" y="80" width="353" height="30" rx="5" fill="var(--word)" stroke="var(--edge)" stroke-width="2"/><text class="val" x="591" y="100">約331兆円</text><text class="den" x="591" y="116">27%</text></g>
-      <g><text class="lab" x="0" y="148">事業法人等</text><text class="den" x="0" y="164">ふつうの会社が持つ他社の株など</text>
-        <rect x="230" y="136" width="229" height="30" rx="5" fill="var(--ink3)" stroke="var(--edge)" stroke-width="2"/><text class="val" x="467" y="156">約215兆円</text><text class="den" x="467" y="172">18%</text></g>
-      <g><text class="lab" x="0" y="204">個人投資家</text><text class="den" x="0" y="220">個人・その他</text>
-        <rect class="b2" x="230" y="192" width="225" height="30" rx="5"/><text class="val" x="463" y="212">約211兆円</text><text class="den" x="463" y="228">17%</text></g>
-      <g><text class="lab" x="0" y="260">その他</text><text class="den" x="0" y="276">証券会社、政府・地方公共団体</text>
-        <rect x="230" y="248" width="39" height="30" rx="5" fill="var(--line)" stroke="var(--edge)" stroke-width="2"/><text class="val" x="277" y="268">約37兆円</text><text class="den" x="277" y="284">3%</text></g>
-    </svg>
-    <figcaption>図1　投資部門別の株式保有金額（2025年度末＝2026年3月末）。一次情報：日本取引所グループ「2025年度株式分布状況調査」表3。対象は東京・名古屋・福岡・札幌の上場会社で、東証だけの数字ではない。％は合計約1,214兆円に対する割合。「国内の機関投資家」は調査の「金融機関」の区分をあてた</figcaption>
+    <div class="sbar" role="img" aria-label="投資部門別の株式保有金額。海外投資家35%、国内の機関投資家27%、事業法人等18%、個人投資家17%、その他3%"><span class="sg c1" style="flex:34.7 0 0"><b>海外投資家</b><i>35%</i></span><span class="sg c2" style="flex:27.3 0 0"><b>国内の機関投資家</b><i>27%</i></span><span class="sg c4" style="flex:17.7 0 0"><b>事業法人等</b><i>18%</i></span><span class="sg c3" style="flex:17.4 0 0"><b>個人投資家</b><i>17%</i></span><span class="sg c6" style="flex:3.0 0 0"></span></div>
+    <ul class="sleg"><li><span class="chip c1"></span><span class="ln"><b>海外投資家</b><small>外国法人等</small></span><span class="lv">約421兆円<i>35%</i></span></li><li><span class="chip c2"></span><span class="ln"><b>国内の機関投資家</b><small>信託銀行・生命保険など金融機関</small></span><span class="lv">約331兆円<i>27%</i></span></li><li><span class="chip c4"></span><span class="ln"><b>事業法人等</b><small>ふつうの会社が持つ他社の株など</small></span><span class="lv">約215兆円<i>18%</i></span></li><li><span class="chip c3"></span><span class="ln"><b>個人投資家</b><small>個人・その他</small></span><span class="lv">約211兆円<i>17%</i></span></li><li><span class="chip c6"></span><span class="ln"><b>その他</b><small>証券会社、政府・地方公共団体</small></span><span class="lv">約37兆円<i>3%</i></span></li></ul>
+    <figcaption>図1　株の持ち主：投資部門別の株式保有金額（2025年度末＝2026年3月末、合計約1,214兆円）。一次情報：日本取引所グループ「2025年度株式分布状況調査」表3。対象は東京・名古屋・福岡・札幌の上場会社で、東証だけの数字ではない。「国内の機関投資家」は調査の「金融機関」の区分をあてた</figcaption>
+  </figure>
+
+  <figure>
+    <div class="sbar" role="img" aria-label="投資部門別の売買代金。海外投資家64%、個人投資家21%、証券会社の自己売買9%、国内の機関投資家4%、事業法人・その他2%"><span class="sg c1" style="flex:64.0 0 0"><b>海外投資家</b><i>64%</i></span><span class="sg c3" style="flex:21.2 0 0"><b>個人投資家</b><i>21%</i></span><span class="sg c5" style="flex:9.1 0 0"></span><span class="sg c2" style="flex:3.9 0 0"></span><span class="sg c4" style="flex:1.8 0 0"></span></div>
+    <ul class="sleg"><li><span class="chip c1"></span><span class="ln"><b>海外投資家</b><small>海外の法人と個人</small></span><span class="lv">約238兆円<i>64%</i></span></li><li><span class="chip c3"></span><span class="ln"><b>個人投資家</b><small>現金取引と信用取引</small></span><span class="lv">約79兆円<i>21%</i></span></li><li><span class="chip c5"></span><span class="ln"><b>証券会社の自己売買</b><small>証券会社が自分のお金で行う売買</small></span><span class="lv">約34兆円<i>9%</i></span></li><li><span class="chip c2"></span><span class="ln"><b>国内の機関投資家</b><small>投資信託、信託銀行、生命保険など</small></span><span class="lv">約14兆円<i>4%</i></span></li><li><span class="chip c4"></span><span class="ln"><b>事業法人・その他</b><small>事業法人、その他法人、証券会社の委託</small></span><span class="lv">約7兆円<i>2%</i></span></li></ul>
+    <figcaption>図2　1か月の売買シェア：投資部門別の売買代金（2026年11月、売りと買いの合計 約372兆円）。一次情報：日本取引所グループ「投資部門別売買状況」月間・二市場（東京・名古屋）・金額。資本金30億円以上の取引参加者を通じた売買の集計。「国内の機関投資家」は投資信託と金融機関の区分を足した</figcaption>
   </figure>
 
   <ul class="pts">
-    <li>金額の性格：保有している株の時価の合計。売買した金額ではない</li>
+    <li>図1の金額：保有している株の時価の合計。対象は上場会社3,975社</li>
+    <li>図2の金額：1か月に売った金額と買った金額の合計</li>
     <li>信託銀行の中身：年金や投資信託から預かって運用している株を含む</li>
     <li>個人の人数：延べでなく名寄せ後で約1,677万人（同調査）</li>
   </ul>
-  <div class="row"><div class="k">用語</div><div class="w"><b>機関投資家</b>：人から集めた大きなお金を運用する組織。信託銀行、生命保険会社、年金、投資信託の運用会社など　<b>海外投資家</b>：外国の機関投資家やファンドなど。調査での区分名は「外国法人等」　<b>個人投資家</b>：自分のお金で株を買う個人　<b>時価総額</b>：株価×株数。会社を丸ごと買う場合の値段　<b>上場会社</b>：証券取引所で株を売買できる会社</div></div>
+  <div class="row"><div class="k">用語</div><div class="w"><b>機関投資家</b>：人から集めた大きなお金を運用する組織。信託銀行、生命保険会社、年金、投資信託の運用会社など　<b>海外投資家</b>：外国の機関投資家やファンドなど。調査での区分名は「外国法人等」　<b>個人投資家</b>：自分のお金で株を買う個人　<b>売買代金</b>：売買が成立した金額。株価×売買した株数　<b>自己売買</b>：証券会社が、客の注文ではなく自分のお金で行う売買　<b>時価総額</b>：株価×株数。会社を丸ごと買う場合の値段　<b>上場会社</b>：証券取引所で株を売買できる会社</div></div>
 </section>
 
 <!-- ============ §2 ============ -->
@@ -284,7 +289,7 @@ ol.chain .tag{margin:0 0 0 8px;}
       <text class="lab" x="364" y="204" style="font-size:15px">個人投資家</text>
       <text class="val" x="364" y="226" style="font-size:18px">約211兆円（17%）</text>
     </svg>
-    <figcaption>図2　大口の投資家と個人投資家の保有金額。図1の「海外投資家」と「国内の機関投資家」を足した値。魚の大きさは金額に比例していない</figcaption>
+    <figcaption>図3　大口の投資家と個人投資家の保有金額。図1の「海外投資家」と「国内の機関投資家」を足した値。魚の大きさは金額に比例していない</figcaption>
   </figure>
 
   <ol class="chain">
@@ -316,7 +321,7 @@ ol.chain .tag{margin:0 0 0 8px;}
       <div class="col"><div class="step"><div class="pic"><span class="em">📱</span></div><div class="sn">スクリーナー</div><div class="st">条件に合う銘柄を自動で探す株アプリ</div></div></div>
       <div class="col"><div class="step"><div class="pic"><span class="em">📋</span></div><div class="sn">候補の一覧</div><div class="st">大口が新しく買った銘柄のリスト</div></div></div>
     </div>
-    <figcaption>図3　スクリーナーにデータが届くまでの流れ</figcaption>
+    <figcaption>図4　スクリーナーにデータが届くまでの流れ</figcaption>
   </figure>
 
   <h3>EDINET DB との接続が必要な理由</h3>
@@ -346,11 +351,14 @@ ol.chain .tag{margin:0 0 0 8px;}
 <footer>
   <h2>数字と記載の性格</h2>
   <ul>
-    <li>一次情報：図1・図2の保有金額と割合、個人株主数。日本取引所グループ「2025年度株式分布状況調査の調査結果について」（2026年7月2日）表3。兆円未満を四捨五入</li>
-    <li>図2の約752兆円（62%）は、外国法人等 約421兆円と金融機関 約331兆円を本ページで足した値</li>
+    <li>一次情報：図1・図3の保有金額と割合、個人株主数。日本取引所グループ「2025年度株式分布状況調査の調査結果について」（2026年7月2日）表3。兆円未満を四捨五入</li>
+    <li>図3の約752兆円（62%）は、外国法人等 約421兆円と金融機関 約331兆円を本ページで足した値</li>
     <li>「国内の機関投資家」に調査の「金融機関」をあてたのは本ページの区分。金融機関には都銀・地銀等を含み、信託銀行には国内の機関投資家から預かった分を含む</li>
     <li>事業法人等には、上場会社が持つ自社の株（約54兆円）の大部分を含む</li>
     <li>調査の対象は4取引所の上場会社。東証だけの値は公表されていない</li>
+    <li>一次情報：図2の売買代金。日本取引所グループ「投資部門別売買状況」2026年11月・月間・二市場・金額。兆円未満を四捨五入し、割合は合計約372兆円に対する値</li>
+    <li>図2の区分は本ページでまとめた。海外投資家＝海外の法人と個人、個人投資家＝現金取引と信用取引、国内の機関投資家＝投資信託・生保損保・都銀地銀等・信託銀行・その他金融機関、事業法人・その他＝事業法人・その他法人等・証券会社の委託</li>
+    <li>図1は年度末の残高、図2は1か月の売買で、時点と対象の取引所が異なる</li>
     <li>2章の仕組み（5%超、5営業日以内、変更報告書）は金融商品取引法の大量保有報告制度による</li>
     <li>3章の条件の例は、本ページで置いた例。特定のアプリの仕様ではない</li>
     <li>特定の銘柄の売買をすすめるものではない</li>
@@ -358,6 +366,7 @@ ol.chain .tag{margin:0 0 0 8px;}
   <h2>一次情報の在り処</h2>
   <ul>
     <li>日本取引所グループ 2025年度株式分布状況調査 <a href="https://www.jpx.co.jp/markets/statistics-equities/examination/t13vrt000001irna-att/j-bunpu2025.pdf">https://www.jpx.co.jp/markets/statistics-equities/examination/t13vrt000001irna-att/j-bunpu2025.pdf</a></li>
+    <li>日本取引所グループ 投資部門別売買状況（月間） <a href="https://www.jpx.co.jp/markets/statistics-equities/investor-type/00-01.html">https://www.jpx.co.jp/markets/statistics-equities/investor-type/00-01.html</a></li>
     <li>EDINET（金融庁） <a href="https://disclosure2.edinet-fsa.go.jp/">https://disclosure2.edinet-fsa.go.jp/</a></li>
   </ul>
 </footer>
