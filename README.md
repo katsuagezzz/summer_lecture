@@ -75,7 +75,6 @@
 
 | 回 | 配信日 | テーマ | ファイル |
 |---|---|---|---|
-| 1年生向け用語クイズ 第1回 | 2026-12-26 | FRB、ハーネス、Gartner、ソブリン、バイブコーディング、SaaS、G20、ASEAN | [HTML](quizzes/word_quiz_01.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/word_quiz_01.html) |
 | 第2回・集計 | 2026-12-22 | 金融・会計の略語、営業利益、AIのサプライチェーン、OpenAIの株主 | [HTML](quizzes/quiz_result_02.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/quiz_result_02.html) |
 | 第1回・集計 | 2026-12-16 | 営業利益、減価償却費、不動産の利回り、国債の利回り | [HTML](quizzes/quiz_result_01.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/quiz_result_01.html) |
 
@@ -92,6 +91,7 @@
 |---|---|---|---|
 | 2026-12-27 | 1年生向け 第3回 | コバンザメ投資のスクリーナー | [HTML](extras/kobanzame_screener.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/kobanzame_screener.html) |
 | 2026-12-27 | 1年生向け 第2回 | カラ売り | [HTML](extras/short_selling.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/short_selling.html) |
+| 2026-12-26 | 1年生向け用語クイズ 第1回 | FRB、ハーネス、Gartner、ソブリン、バイブコーディング、SaaS、G20、ASEAN | [HTML](quizzes/word_quiz_01.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/word_quiz_01.html) |
 | 2026-12-25 | 1年生向け 第1回 | Gartner 戦略的テクノロジのトップ・トレンド 2027年版 | [HTML](extras/tech_trends_2027.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/tech_trends_2027.html) |
 
 ## 個別指導 — 佐々木さん
