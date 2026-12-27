@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コバンザメ投資のスクリーナー</title>
+<style>
+:root{
+  --bg:#fdf6ec; --dot:#efd9bf; --panel:#ffffff; --ink:#1d1a17; --ink2:#4a443d; --ink3:#7a7168; --edge:#1d1a17;
+  --line:#e6dccd; --line2:#f3ebdf;
+  --macro:#2f7be6; --macro-bg:#e3efff;
+  --corp:#f2557a; --corp-bg:#fde6ec;
+  --bridge:#1fa463; --bridge-bg:#ddf5e8;
+  --word:#8b4fe0; --word-bg:#efe6fd;
+  --sun:#f9c74f; --sun-bg:#fdf3d1;
+  --accent:#1d1a17; --note-bg:#fdf3d1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1b1815; --dot:#332c25; --panel:#25211d; --ink:#f5efe6; --ink2:#d4ccc1; --ink3:#a59b8f; --edge:#f0e8dc;
+    --line:#3a332c; --line2:#2e2823;
+    --macro:#6aa6ff; --macro-bg:#1b2a40;
+    --corp:#ff7f9c; --corp-bg:#3d2229;
+    --bridge:#4fd08e; --bridge-bg:#183324;
+    --word:#b48cff; --word-bg:#2c2140;
+    --sun:#f2c53d; --sun-bg:#3a3014;
+    --accent:#f5efe6; --note-bg:#3a3014;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background-color:var(--bg); background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px); background-size:22px 22px; color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px; margin:0 auto; padding:22px 22px 80px;}
+.backlink{display:inline-block; font-size:13px; font-weight:800; color:var(--ink2); text-decoration:none; margin-bottom:14px; background:var(--panel); border:2px solid var(--edge); border-radius:999px; padding:3px 14px;}
+header.masthead{position:relative; overflow:hidden; background:linear-gradient(100deg,#2f7be6 0%,#8b4fe0 45%,#f2557a 100%); color:#fff; border:4px solid var(--edge); border-radius:26px; box-shadow:6px 7px 0 var(--edge); padding:24px 28px 22px; margin-bottom:26px;}
+.vol{display:inline-block; font-size:13px; letter-spacing:.08em; font-weight:900; color:#1d1a17; background:#fff; border:3px solid #1d1a17; border-radius:999px; padding:2px 16px;}
+h1.title{font-size:31px; line-height:1.35; margin:12px 0 14px; font-weight:900; text-shadow:0 2px 0 rgba(0,0,0,.2); max-width:720px;}
+.hero{position:absolute; right:14px; top:10px; width:210px; height:150px; opacity:.95;}
+.meta{display:flex; flex-wrap:wrap; gap:8px 10px; font-size:13.5px;}
+.meta span{background:rgba(255,255,255,.92); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:2px 14px; font-weight:600;}
+.meta b{font-weight:900;}
+.lede{list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; font-size:15.5px; font-weight:800; line-height:1.5;}
+.lede li{background:#fff; color:#1d1a17; border:3px solid #1d1a17; border-radius:16px; padding:10px 14px; box-shadow:3px 3px 0 #1d1a17;}
+.lede li::before{display:block; font-size:22px; line-height:1.2;}
+.lede li:nth-child(1)::before{content:"🦈";} .lede li:nth-child(2)::before{content:"📑";} .lede li:nth-child(3)::before{content:"🔌";}
+
+nav.toc{background:var(--panel); border:3px solid var(--edge); border-radius:18px; box-shadow:4px 4px 0 var(--edge); padding:16px 22px; margin-bottom:26px;}
+nav.toc h2{display:inline-block; font-size:14px; margin:0 0 10px; font-weight:900; background:var(--ink); color:var(--bg); border-radius:999px; padding:2px 16px;}
+nav.toc ol{margin:0; padding-left:1.4em; font-size:15px; font-weight:700;}
+nav.toc li{margin-bottom:4px;}
+nav.toc a{color:var(--ink); text-decoration:none; border-bottom:3px dotted var(--sun);}
+
+section.topic{background:var(--panel); border:4px solid var(--edge); border-radius:24px; box-shadow:6px 7px 0 var(--edge); padding:26px 28px 28px; margin-bottom:30px;}
+section.topic.t1{border-top:14px solid var(--macro);} section.topic.t2{border-top:14px solid var(--corp);} section.topic.t3{border-top:14px solid var(--bridge);}
+.badge{display:inline-block; font-size:13px; font-weight:900; letter-spacing:.06em; padding:3px 16px; border-radius:999px; margin-bottom:10px; border:3px solid var(--edge); color:#fff;}
+.badge.macro{background:var(--macro);} .badge.corp{background:var(--corp);} .badge.bridge{background:var(--bridge);} .badge.word{background:var(--word);}
+@media (prefers-color-scheme: dark){.badge{color:#1b1815;}}
+h2.h{font-size:25px; line-height:1.4; margin:0 0 6px; font-weight:900;}
+.sub{font-size:14.5px; color:var(--ink2); margin:0 0 18px; font-weight:600;}
+h3{font-size:16px; margin:22px 0 8px; font-weight:900;}
+section.topic > h3{display:inline-block; background:var(--panel); border:3px solid var(--edge); border-radius:999px; padding:1px 16px; margin-bottom:12px;}
+
+.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 6px;}
+.fact{border:3px solid var(--edge); border-radius:16px; padding:12px 14px; background:var(--sun-bg); box-shadow:3px 3px 0 var(--edge);}
+.fact .lb{font-size:12px; font-weight:900; letter-spacing:.08em; color:var(--ink2);}
+.fact .v{font-size:16px; font-weight:900; line-height:1.5; margin-top:2px;}
+.fact .n{font-size:13px; color:var(--ink2); line-height:1.6; margin-top:4px;}
+
+dl.words{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:0;}
+dl.words div{background:var(--word-bg); border:2px solid var(--word); border-radius:14px; padding:10px 14px;}
+dl.words dt{font-weight:900; color:var(--word); font-size:15px;}
+dl.words dd{margin:2px 0 0; font-size:14px; line-height:1.65; color:var(--ink);}
+
+figure{margin:22px 0 4px;}
+figcaption{font-size:13px; color:var(--ink3); margin-top:10px; line-height:1.6;}
+.map{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+.map .col{border-radius:18px; padding:14px; border:3px solid var(--edge); box-shadow:4px 4px 0 var(--edge);}
+.map .col.t1{background:var(--macro-bg);} .map .col.t2{background:var(--corp-bg);} .map .col.t3{background:var(--bridge-bg);}
+.map .th{display:inline-block; font-size:12px; font-weight:900; letter-spacing:.08em; color:#fff; border-radius:999px; padding:0 12px; border:2px solid var(--edge);}
+.map .t1 .th{background:var(--macro);} .map .t2 .th{background:var(--corp);} .map .t3 .th{background:var(--bridge);}
+@media (prefers-color-scheme: dark){.map .th{color:#1b1815;}}
+.map .tn{font-size:15.5px; font-weight:900; line-height:1.45; margin:6px 0 10px;}
+.map a{display:flex; align-items:center; gap:8px; background:var(--panel); border:2px solid var(--edge); border-radius:12px; padding:7px 10px; margin-top:7px; font-size:14px; font-weight:800; color:var(--ink); text-decoration:none; line-height:1.4;}
+.map a .no{font-size:12px; font-weight:900; min-width:1.9em; text-align:center; border-radius:999px; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17;}
+
+.trend{border:3px solid var(--edge); border-radius:20px; padding:18px 20px; margin-top:18px; break-inside:avoid; background:var(--panel); box-shadow:4px 4px 0 var(--edge);}
+.trend .top{display:flex; gap:16px; align-items:center; margin-bottom:12px;}
+.trend .ico{flex:none; width:132px; height:99px; border-radius:16px; border:3px solid var(--edge); overflow:hidden;}
+.t1 .ico{background:var(--macro-bg); color:var(--macro);} .t2 .ico{background:var(--corp-bg); color:var(--corp);} .t3 .ico{background:var(--bridge-bg); color:var(--bridge);}
+.ico svg{width:100%; height:100%; display:block;}
+.ico .s{fill:none; stroke:var(--edge); stroke-width:3; stroke-linecap:round; stroke-linejoin:round;}
+.ico .c{fill:currentColor; stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .y{fill:var(--sun); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .w{fill:var(--panel); stroke:var(--edge); stroke-width:3; stroke-linejoin:round;}
+.ico .k{fill:var(--edge);}
+.trend .no{display:inline-block; font-size:13px; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 12px;}
+.trend h3{font-size:21px; margin:4px 0 0; line-height:1.4; font-weight:900;}
+.trend .en{font-size:13px; color:var(--ink3); font-weight:700;}
+.trend ul{margin:0; padding-left:1.3em; font-size:15px;}
+.trend li{margin:3px 0;}
+.trend li::marker{color:var(--ink3);}
+.row{display:grid; grid-template-columns:7.4em 1fr; gap:4px 12px; margin-top:10px; font-size:14.5px; align-items:start;}
+.row .k{font-size:12px; font-weight:900; letter-spacing:.04em; color:var(--ink2); padding-top:6px;}
+.pred{background:var(--sun-bg); border:2px solid var(--edge); border-radius:12px; padding:8px 12px; line-height:1.65; font-weight:700;}
+.tag{display:inline-block; font-size:11px; font-weight:900; border:2px solid var(--edge); border-radius:999px; padding:0 9px; margin-right:6px; color:#1d1a17; background:var(--sun); white-space:nowrap;}
+.w{background:var(--word-bg); border-radius:12px; padding:8px 12px; line-height:1.65;}
+.w b{color:var(--word); font-weight:900;}
+.co{display:flex; flex-wrap:wrap; gap:6px;}
+.co span{border:2px solid var(--edge); border-radius:999px; padding:3px 12px; font-size:13.5px; line-height:1.5; background:var(--panel);}
+.co span b{font-weight:900;} .co span i{font-style:normal; color:var(--ink3); font-size:12.5px;}
+
+.chart text{font-family:inherit; fill:var(--ink);}
+.chart .lab{font-size:13px; font-weight:900;}
+.chart .den{font-size:11.5px; fill:var(--ink3);}
+.chart .val{font-size:14px; font-weight:900;}
+.chart .ax{font-size:11px; fill:var(--ink3);}
+.chart .grid{stroke:var(--line); stroke-width:1.5; stroke-dasharray:3 4;}
+.chart .bg{fill:var(--line2);}
+.chart .b1{fill:var(--macro); stroke:var(--edge); stroke-width:2;} .chart .b2{fill:var(--corp); stroke:var(--edge); stroke-width:2;} .chart .b3{fill:var(--bridge); stroke:var(--edge); stroke-width:2;}
+.chart .now{stroke:var(--sun); stroke-width:5; stroke-linecap:round;}
+
+footer{font-size:13px; color:var(--ink2); line-height:1.8; background:var(--panel); border:3px solid var(--edge); border-radius:18px; padding:20px 24px;}
+footer h2{font-size:14px; margin:0 0 6px; color:var(--ink); font-weight:900;}
+footer h2:not(:first-child){margin-top:16px;}
+footer ul{margin:0; padding-left:1.3em;}
+footer a{color:var(--macro); word-break:break-all;}
+
+@media (max-width:760px){
+  .facts,.map,dl.words,.lede{grid-template-columns:1fr;}
+  .row{grid-template-columns:1fr;}
+  h1.title{font-size:23px;}
+  .hero{display:none;}
+  section.topic,header.masthead{padding:20px 16px;}
+  .trend{padding:14px 14px;}
+  .trend .ico{width:96px; height:72px;}
+  .trend h3{font-size:18px;}
+}
+@media print{
+  body{background:#fff; font-size:12.5px;}
+  .wrap{max-width:none; padding:0;}
+  section.topic,header.masthead,footer,nav.toc,.trend,.fact,.map .col,.lede li{box-shadow:none;}
+  header.masthead{background:#fff; color:#000;} h1.title{text-shadow:none;}
+  nav.toc,.backlink,.hero{display:none;}
+}
+.flow{display:grid; grid-template-columns:repeat(3,1fr); gap:14px 34px;}
+.flow .col{display:flex; flex-direction:column; gap:10px; position:relative;}
+.flow:not(.calc) .col:not(:last-child)::after{content:"▶"; position:absolute; right:-26px; top:52px; font-size:20px; color:var(--edge);}
+.flow.calc .col:nth-child(1)::after{content:"＋"; position:absolute; right:-27px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:900;}
+.flow.calc .col:nth-child(2)::after{content:"＝"; position:absolute; right:-27px; top:50%; transform:translateY(-50%); font-size:22px; font-weight:900;}
+.step{border:3px solid var(--edge); border-radius:16px; padding:10px 10px 12px; text-align:center; background:var(--panel); box-shadow:3px 3px 0 var(--edge); flex:1;}
+.step .sn{font-weight:900; font-size:17px;}
+.step .pic{display:flex; align-items:center; justify-content:center; gap:4px; margin:6px 0 4px;}
+.step .em{font-size:26px; line-height:1;} .step .ar{font-weight:900; color:var(--ink3);}
+.gc{width:74px; height:40px; flex:none;}
+.step .st{font-size:13.5px; color:var(--ink2); line-height:1.5;}
+.step .pr{font-weight:900; font-size:15.5px; margin-top:2px;}
+.cash{border:3px solid var(--edge); border-radius:16px; padding:8px 10px 10px; text-align:center;}
+.cash .cl{font-size:13px; font-weight:900;}
+.cash .cv{font-size:26px; font-weight:900; line-height:1.3;}
+.cash .cs{font-size:12.5px; color:var(--ink2); font-weight:700;}
+.cash.in{background:var(--bridge-bg);} .cash.in .cv{color:var(--bridge);}
+.cash.out{background:var(--corp-bg);} .cash.out .cv{color:var(--corp);}
+.cash.keep{background:var(--sun-bg); border-width:4px; box-shadow:3px 3px 0 var(--edge);}
+.owe{border:2px dashed var(--ink3); border-radius:12px; padding:5px 8px; text-align:center; font-size:13px; font-weight:800; color:var(--ink3);}
+.owe.on{border-color:var(--corp); color:var(--corp);}
+.wallet{margin-top:18px; max-width:640px;}
+.two{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:16px 0 6px;}
+.pt{border:3px solid var(--edge); border-radius:16px; padding:10px 14px;}
+.pt.good{background:var(--bridge-bg);} .pt.bad{background:var(--corp-bg);}
+.pt .ph{font-size:13px; font-weight:900;}
+.pt .pf{font-size:16px; font-weight:700;} .pt .ps{font-size:13px; font-weight:700; color:var(--ink2); line-height:1.55;} .two.jt .chart{display:block; width:100%; margin:4px 0;} .pt .pf b{font-size:20px; font-weight:900;}
+.pt.good .pf b{color:var(--bridge);} .pt.bad .pf b{color:var(--corp);}
+ul.pts{margin:12px 0 0; padding-left:1.3em; font-size:15px;} ul.pts li{margin:3px 0;}
+ol.chain{list-style:none; margin:6px 0 0; padding:0; border-left:5px solid var(--sun); margin-left:8px;}
+ol.chain li{position:relative; padding:5px 0 5px 18px; font-size:15px; line-height:1.65;}
+ol.chain li::before{content:""; position:absolute; left:-12px; top:12px; width:13px; height:13px; border-radius:50%; background:var(--panel); border:3px solid var(--edge);}
+ol.chain .d{display:inline-block; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 10px; margin-right:8px; font-size:13px;}
+ol.chain .tag{margin:0 0 0 8px;}
+.trend ol.chain{margin-bottom:6px;}
+@media (max-width:760px){
+  .flow{grid-template-columns:1fr; gap:26px;}
+  .flow:not(.calc) .col:not(:last-child)::after{content:"▼"; right:auto; left:50%; top:auto; bottom:-25px; transform:translateX(-50%);}
+  .flow.calc .col:nth-child(1)::after,.flow.calc .col:nth-child(2)::after{right:auto; left:50%; top:auto; bottom:-28px; transform:translateX(-50%);}
+  .two{grid-template-columns:1fr;}
+}
+@media print{.step,.cash.keep{box-shadow:none;}}
+.flow.f4{grid-template-columns:repeat(4,1fr); gap:14px 30px;}
+.flow.f4 .col:not(:last-child)::after{top:50%; transform:translateY(-50%); right:-24px;}
+.step.need{border-width:5px; border-color:var(--corp); background:var(--sun-bg); position:relative;}
+.step .nb{position:absolute; top:-15px; left:50%; transform:translateX(-50%); white-space:nowrap; font-size:12.5px; font-weight:900; color:#fff; background:var(--corp); border:2px solid var(--edge); border-radius:999px; padding:0 12px;}
+@media (prefers-color-scheme: dark){.step .nb{color:#1b1815;}}
+@media (max-width:760px){
+  .flow.f4{grid-template-columns:1fr; gap:26px;}
+  .flow.f4 .col:not(:last-child)::after{top:auto; bottom:-25px; right:auto; left:50%; transform:translateX(-50%);}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="../seminar.html">&larr; ゼミ 資料ポータル</a>
+
+<header class="masthead">
+  <svg class="hero" viewBox="0 0 210 150" aria-hidden="true" fill="none" stroke="#1d1a17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M14 70C40 34 124 30 160 62l32-22-8 32 8 30-32-20C124 112 40 108 14 70z" fill="#fff"/>
+    <path d="M84 40l18-26 10 28z" fill="#fff"/><circle cx="40" cy="64" r="4" fill="#1d1a17"/><path d="M62 58v16M70 56v18"/>
+    <path d="M70 124c8-9 28-9 36-1l10-8-3 9 3 9-10-6c-8 8-28 8-36-3z" fill="#f9c74f"/><circle cx="80" cy="122" r="2" fill="#1d1a17"/>
+  </svg>
+  <div class="vol">1年生向け　第3回</div>
+  <h1 class="title">コバンザメ投資のスクリーナー</h1>
+  <div class="meta">
+    <span><b>実物</b>　株の持ち主の内訳、大量保有報告書、EDINET</span>
+    <span><b>図</b>　3点</span>
+  </div>
+  <ul class="lede">
+    <li>日本株の持ち主：海外投資家と国内の機関投資家で約6割</li>
+    <li>コバンザメ投資：大口の買いを開示書類で知り、後から買う手法</li>
+    <li>スクリーナーの条件：EDINET DB との接続</li>
+  </ul>
+</header>
+
+<nav class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#s1">日本株の持ち主（2026年3月末）</a></li>
+    <li><a href="#s2">コバンザメ投資の仕組み</a></li>
+    <li><a href="#s3">スクリーナーと EDINET DB の接続</a></li>
+  </ol>
+</nav>
+
+<!-- ============ §1 ============ -->
+<section class="topic t1" id="s1">
+  <span class="badge macro">1　持ち主</span>
+  <h2 class="h">日本株の持ち主（2026年3月末）</h2>
+  <p class="sub">上場会社3,975社の株を、誰がいくら分持っているか。合計は約1,214兆円</p>
+
+  <figure>
+    <svg class="chart" viewBox="0 0 760 330" role="img" aria-label="投資部門別の株式保有金額。海外投資家約421兆円、国内の機関投資家約331兆円、事業法人等約215兆円、個人約211兆円、その他約37兆円">
+      <g>
+        <line class="grid" x1="230" y1="14" x2="230" y2="290"/><line class="grid" x1="337" y1="14" x2="337" y2="290"/><line class="grid" x1="443" y1="14" x2="443" y2="290"/><line class="grid" x1="550" y1="14" x2="550" y2="290"/><line class="grid" x1="657" y1="14" x2="657" y2="290"/>
+        <text class="ax" x="230" y="308" text-anchor="middle">0</text><text class="ax" x="337" y="308" text-anchor="middle">100兆円</text><text class="ax" x="443" y="308" text-anchor="middle">200兆円</text><text class="ax" x="550" y="308" text-anchor="middle">300兆円</text><text class="ax" x="657" y="308" text-anchor="middle">400兆円</text>
+      </g>
+      <!-- 1兆円 = 1.0667px -->
+      <g><text class="lab" x="0" y="36">海外投資家</text><text class="den" x="0" y="52">外国法人等</text>
+        <rect class="b1" x="230" y="24" width="449" height="30" rx="5"/><text class="val" x="687" y="44">約421兆円</text><text class="den" x="687" y="60">35%</text></g>
+      <g><text class="lab" x="0" y="92">国内の機関投資家</text><text class="den" x="0" y="108">信託銀行・生命保険など金融機関</text>
+        <rect x="230" y="80" width="353" height="30" rx="5" fill="var(--word)" stroke="var(--edge)" stroke-width="2"/><text class="val" x="591" y="100">約331兆円</text><text class="den" x="591" y="116">27%</text></g>
+      <g><text class="lab" x="0" y="148">事業法人等</text><text class="den" x="0" y="164">ふつうの会社が持つ他社の株など</text>
+        <rect x="230" y="136" width="229" height="30" rx="5" fill="var(--ink3)" stroke="var(--edge)" stroke-width="2"/><text class="val" x="467" y="156">約215兆円</text><text class="den" x="467" y="172">18%</text></g>
+      <g><text class="lab" x="0" y="204">個人投資家</text><text class="den" x="0" y="220">個人・その他</text>
+        <rect class="b2" x="230" y="192" width="225" height="30" rx="5"/><text class="val" x="463" y="212">約211兆円</text><text class="den" x="463" y="228">17%</text></g>
+      <g><text class="lab" x="0" y="260">その他</text><text class="den" x="0" y="276">証券会社、政府・地方公共団体</text>
+        <rect x="230" y="248" width="39" height="30" rx="5" fill="var(--line)" stroke="var(--edge)" stroke-width="2"/><text class="val" x="277" y="268">約37兆円</text><text class="den" x="277" y="284">3%</text></g>
+    </svg>
+    <figcaption>図1　投資部門別の株式保有金額（2025年度末＝2026年3月末）。一次情報：日本取引所グループ「2025年度株式分布状況調査」表3。対象は東京・名古屋・福岡・札幌の上場会社で、東証だけの数字ではない。％は合計約1,214兆円に対する割合。「国内の機関投資家」は調査の「金融機関」の区分をあてた</figcaption>
+  </figure>
+
+  <ul class="pts">
+    <li>金額の性格：保有している株の時価の合計。売買した金額ではない</li>
+    <li>信託銀行の中身：年金や投資信託から預かって運用している株を含む</li>
+    <li>個人の人数：延べでなく名寄せ後で約1,677万人（同調査）</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>機関投資家</b>：人から集めた大きなお金を運用する組織。信託銀行、生命保険会社、年金、投資信託の運用会社など　<b>海外投資家</b>：外国の機関投資家やファンドなど。調査での区分名は「外国法人等」　<b>個人投資家</b>：自分のお金で株を買う個人　<b>時価総額</b>：株価×株数。会社を丸ごと買う場合の値段　<b>上場会社</b>：証券取引所で株を売買できる会社</div></div>
+</section>
+
+<!-- ============ §2 ============ -->
+<section class="topic t2" id="s2">
+  <span class="badge corp">2　仕組み</span>
+  <h2 class="h">コバンザメ投資の仕組み</h2>
+  <p class="sub">大口の投資家が買った株を、開示書類で知ってから買う手法</p>
+
+  <figure>
+    <svg class="chart" viewBox="0 0 640 250" role="img" aria-label="大きなサメが海外投資家と国内の機関投資家で合計約752兆円、小さなコバンザメが個人投資家で約211兆円">
+      <path d="M40 100C130 20 400 20 520 88l76-50-22 62 22 60-76-48C400 180 130 180 40 100z" fill="var(--macro-bg)" stroke="var(--edge)" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M270 44l48-40 26 44z" fill="var(--macro-bg)" stroke="var(--edge)" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="104" cy="88" r="7" fill="var(--edge)"/><path d="M150 76v36M164 72v40M178 72v36" stroke="var(--edge)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M62 112c20 12 44 14 62 8" fill="none" stroke="var(--edge)" stroke-width="3" stroke-linecap="round"/>
+      <text class="lab" x="330" y="92" text-anchor="middle" style="font-size:17px">海外投資家＋国内の機関投資家</text>
+      <text class="val" x="330" y="122" text-anchor="middle" style="font-size:24px">約752兆円（62%）</text>
+      <path d="M250 206c14-17 60-17 76-2l22-14-6 17 6 17-22-12c-16 15-62 15-76-6z" fill="var(--corp-bg)" stroke="var(--edge)" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="268" cy="203" r="3.5" fill="var(--edge)"/>
+      <text class="lab" x="364" y="204" style="font-size:15px">個人投資家</text>
+      <text class="val" x="364" y="226" style="font-size:18px">約211兆円（17%）</text>
+    </svg>
+    <figcaption>図2　大口の投資家と個人投資家の保有金額。図1の「海外投資家」と「国内の機関投資家」を足した値。魚の大きさは金額に比例していない</figcaption>
+  </figure>
+
+  <ol class="chain">
+    <li><span class="d">①</span>大口の投資家が、市場で特定の会社の株を買い集める</li>
+    <li><span class="d">②</span>保有割合が5%を超える</li>
+    <li><span class="d">③</span>5営業日以内に大量保有報告書を提出。EDINET で誰でも見られる</li>
+    <li><span class="d">④</span>個人投資家が報告書を見て、後から買う</li>
+  </ol>
+
+  <ul class="pts">
+    <li>知る日：提出日。5%に届くまでの買い集めと、提出までの日数の分だけ遅れる</li>
+    <li>報告書の読みどころ：誰が、何%を、何の目的で持ったか</li>
+    <li>出口：大口が売って保有割合が1%以上減ると、変更報告書が出る</li>
+    <li>大口が買った株が、必ず上がるわけではない</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>コバンザメ</b>：大きな魚に吸い付いて一緒に移動する魚。投資では、大口の投資家の後について行く手法の呼び名　<b>大量保有報告書</b>：上場会社の株を5%より多く持った人が、国に提出する書類。5%ルールとも呼ぶ　<b>保有割合</b>：会社が発行した株のうち、その人が持っている割合　<b>アクティビスト</b>：株を買い集め、経営の改善や株主への還元を会社に求める投資家。物言う株主　<b>EDINET（エディネット）</b>：金融庁が運営する、開示書類を無料で見られるサイト</div></div>
+</section>
+
+<!-- ============ §3 ============ -->
+<section class="topic t3" id="s3">
+  <span class="badge bridge">3　アプリ</span>
+  <h2 class="h">スクリーナーと EDINET DB の接続</h2>
+  <p class="sub">スクリーナー＝条件を入れると、当てはまる銘柄だけを一覧にする株アプリ</p>
+
+  <figure>
+    <div class="flow f4">
+      <div class="col"><div class="step"><div class="pic"><span class="em">🏛️</span></div><div class="sn">EDINET</div><div class="st">金融庁のサイト。報告書の原本が毎日届く</div></div></div>
+      <div class="col"><div class="step need"><div class="nb">接続が必要</div><div class="pic"><span class="em">🗄️</span></div><div class="sn">EDINET DB</div><div class="st">報告書の中身を、表と数値に整理したデータベース</div></div></div>
+      <div class="col"><div class="step"><div class="pic"><span class="em">📱</span></div><div class="sn">スクリーナー</div><div class="st">条件に合う銘柄を自動で探す株アプリ</div></div></div>
+      <div class="col"><div class="step"><div class="pic"><span class="em">📋</span></div><div class="sn">候補の一覧</div><div class="st">大口が新しく買った銘柄のリスト</div></div></div>
+    </div>
+    <figcaption>図3　スクリーナーにデータが届くまでの流れ</figcaption>
+  </figure>
+
+  <h3>EDINET DB との接続が必要な理由</h3>
+  <ul class="pts">
+    <li>EDINET の報告書：1件ずつの書類。人が開いて読む形</li>
+    <li>アプリが必要とする形：会社名・提出者・保有割合・提出日が、列にそろった表</li>
+    <li>EDINET DB の役割：書類から数値を取り出し、会社ごと・提出者ごとに整理して渡す</li>
+    <li>接続がない場合：アプリは新しい報告書を自動で受け取れず、手作業での入力になる</li>
+  </ul>
+
+  <h3>スクリーナーに入れる条件の例</h3>
+  <div class="co">
+    <span><b>直近1週間に大量保有報告書が出た</b></span>
+    <span><b>保有割合が5%以上</b></span>
+    <span><b>提出者がアクティビスト</b></span>
+    <span><b>保有目的に「対話」「提案」</b></span>
+    <span><b>保有割合が前回より増えた</b></span>
+  </div>
+
+  <ul class="pts">
+    <li>EDINET DB の運営：民間の会社。金融庁のサービスではない。元の書類は EDINET</li>
+    <li>一覧は候補。買うかどうかの判断は、報告書の原本と株価を確かめてから</li>
+  </ul>
+  <div class="row"><div class="k">用語</div><div class="w"><b>スクリーナー</b>：ふるい分けの道具。条件に合う銘柄だけを残す　<b>データベース（DB）</b>：大量のデータを、検索しやすい形に整理して保存したもの　<b>接続（コネクト）</b>：アプリが別のサービスのデータを自動で読みに行けるようにする設定　<b>銘柄</b>：売買の対象になる個々の会社の株</div></div>
+</section>
+
+<footer>
+  <h2>数字と記載の性格</h2>
+  <ul>
+    <li>一次情報：図1・図2の保有金額と割合、個人株主数。日本取引所グループ「2025年度株式分布状況調査の調査結果について」（2026年7月2日）表3。兆円未満を四捨五入</li>
+    <li>図2の約752兆円（62%）は、外国法人等 約421兆円と金融機関 約331兆円を本ページで足した値</li>
+    <li>「国内の機関投資家」に調査の「金融機関」をあてたのは本ページの区分。金融機関には都銀・地銀等を含み、信託銀行には国内の機関投資家から預かった分を含む</li>
+    <li>事業法人等には、上場会社が持つ自社の株（約54兆円）の大部分を含む</li>
+    <li>調査の対象は4取引所の上場会社。東証だけの値は公表されていない</li>
+    <li>2章の仕組み（5%超、5営業日以内、変更報告書）は金融商品取引法の大量保有報告制度による</li>
+    <li>3章の条件の例は、本ページで置いた例。特定のアプリの仕様ではない</li>
+    <li>特定の銘柄の売買をすすめるものではない</li>
+  </ul>
+  <h2>一次情報の在り処</h2>
+  <ul>
+    <li>日本取引所グループ 2025年度株式分布状況調査 <a href="https://www.jpx.co.jp/markets/statistics-equities/examination/t13vrt000001irna-att/j-bunpu2025.pdf">https://www.jpx.co.jp/markets/statistics-equities/examination/t13vrt000001irna-att/j-bunpu2025.pdf</a></li>
+    <li>EDINET（金融庁） <a href="https://disclosure2.edinet-fsa.go.jp/">https://disclosure2.edinet-fsa.go.jp/</a></li>
+  </ul>
+</footer>
+
+</div>
+</body>
+</html>
