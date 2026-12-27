@@ -134,7 +134,7 @@
 - `tools/build_quiz_result.py` — 基礎クイズの集計ページを作るスクリプト
 - `quizzes/word_quiz_NN.html` — 1年生向け用語クイズ（4択）。採点と結果リンクの生成に JavaScript を使う。回答は自動送信されず、回答者が結果の文章を送る
 - `quizzes/quiz_result_NN.html` — 基礎クイズの集計ページ（同上）。氏名はイニシャルと仮名
-- `extras/` — 講義回に属さない参考資料（同上）。ゼミのポータルの「1年生向け資料」に載せる
+- `extras/` — 講義回に属さない参考資料（同上）。ゼミのポータルの「1年生向け資料」に載せる。`extras/uneri_support.md` は第4回から配るダウンロード用のファイル
 - `reviews/lecture_review_YYYYMMDD.html` — 各回の復習ページ（同上）
 - `lectures/lecture_YYYYMMDD.html` — 各回の講義資料（同上）。個別指導回は `lecture_<名字ローマ字>_YYYYMMDD.html`
 - `index.html` — トラック振り分けのハブ。`seminar.html` / `sasaki.html` / `toyonaga.html` — トラック別ポータル
