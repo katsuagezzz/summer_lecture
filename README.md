@@ -89,6 +89,7 @@
 
 | 配信日 | 対象 | テーマ | ファイル |
 |---|---|---|---|
+| 2026-12-28 | 1年生向け用語クイズ 第2回 | カラ売り、信用取引、機関投資家、コバンザメ投資、EDINET、うねり投資 | [HTML](quizzes/word_quiz_02.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/quizzes/word_quiz_02.html) |
 | 2026-12-27 | 1年生向け 第5回 | 経済用語辞典 | [HTML](extras/keizai_yougo.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/keizai_yougo.html) |
 | 2026-12-27 | 1年生向け 第4回 | うねり投資の銘柄スクリーナー | [HTML](extras/uneri_screener.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/uneri_screener.html) |
 | 2026-12-27 | 1年生向け 第3回 | コバンザメ投資のスクリーナー | [HTML](extras/kobanzame_screener.html) ・ [Pages](https://katsuagezzz.github.io/summer_lecture/extras/kobanzame_screener.html) |
