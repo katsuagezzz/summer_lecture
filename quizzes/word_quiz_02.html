@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1年生向け用語クイズ 第2回｜カラ売り、信用取引、機関投資家、コバンザメ投資、EDINET、うねり投資</title>
+<style>
+:root{
+  --bg:#fdf6ec; --dot:#efd9bf; --panel:#ffffff; --ink:#1d1a17; --ink2:#4a443d; --ink3:#7a7168; --edge:#1d1a17;
+  --line2:#f3ebdf;
+  --macro:#2f7be6; --macro-bg:#e3efff;
+  --corp:#f2557a; --corp-bg:#fde6ec;
+  --bridge:#1fa463; --bridge-bg:#ddf5e8;
+  --word:#8b4fe0; --word-bg:#efe6fd;
+  --sun:#f9c74f; --sun-bg:#fdf3d1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1b1815; --dot:#332c25; --panel:#25211d; --ink:#f5efe6; --ink2:#d4ccc1; --ink3:#a59b8f; --edge:#f0e8dc;
+    --line2:#2e2823;
+    --macro:#6aa6ff; --macro-bg:#1b2a40;
+    --corp:#ff7f9c; --corp-bg:#3d2229;
+    --bridge:#4fd08e; --bridge-bg:#183324;
+    --word:#b48cff; --word-bg:#2c2140;
+    --sun:#f2c53d; --sun-bg:#3a3014;
+  }
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background-color:var(--bg); background-image:radial-gradient(var(--dot) 1.6px,transparent 1.7px); background-size:22px 22px; color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic","Meiryo","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px; margin:0 auto; padding:22px 18px 80px;}
+.backlink{display:inline-block; font-size:13px; font-weight:800; color:var(--ink2); text-decoration:none; margin-bottom:14px; background:var(--panel); border:2px solid var(--edge); border-radius:999px; padding:3px 14px;}
+@media print{.backlink{display:none;}}
+header.masthead{background:linear-gradient(100deg,#8b4fe0 0%,#f2557a 60%,#f7882f 100%); color:#fff; border:4px solid var(--edge); border-radius:26px; box-shadow:6px 7px 0 var(--edge); padding:22px 24px; margin-bottom:22px;}
+.vol{display:inline-block; font-size:13px; letter-spacing:.08em; font-weight:900; color:#1d1a17; background:#fff; border:3px solid #1d1a17; border-radius:999px; padding:2px 16px;}
+h1.title{font-size:28px; line-height:1.35; margin:10px 0 12px; font-weight:900; text-shadow:0 2px 0 rgba(0,0,0,.2);}
+.meta{display:flex; flex-wrap:wrap; gap:8px; font-size:13.5px;}
+.meta span{background:rgba(255,255,255,.92); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:2px 14px; font-weight:800;}
+
+.banner{display:none; background:var(--sun-bg); border:3px solid var(--edge); border-radius:16px; box-shadow:4px 4px 0 var(--edge); padding:12px 16px; margin-bottom:22px; font-weight:800;}
+.banner.on{display:block;}
+
+fieldset.q{border:3px solid var(--edge); border-radius:20px; background:var(--panel); box-shadow:4px 4px 0 var(--edge); padding:16px 18px 18px; margin:0 0 20px; min-width:0;}
+fieldset.q legend{float:left; width:100%; padding:0; margin-bottom:10px;}
+.qn{display:inline-block; font-size:13px; font-weight:900; background:var(--sun); color:#1d1a17; border:2px solid #1d1a17; border-radius:999px; padding:0 12px; margin-right:8px; vertical-align:middle;}
+.term{font-size:24px; font-weight:900; vertical-align:middle;}
+.ask{display:block; font-size:13.5px; color:var(--ink3); font-weight:700; margin-top:2px;}
+.opts{clear:both; display:grid; gap:8px;}
+.opt{display:flex; gap:10px; align-items:flex-start; border:2px solid var(--edge); border-radius:14px; padding:9px 12px; cursor:pointer; background:var(--panel); font-weight:600; line-height:1.55;}
+.opt input{flex:none; width:20px; height:20px; margin:3px 0 0; accent-color:var(--word);}
+.opt .l{flex:none; font-weight:900; color:var(--ink3);}
+.opt:has(input:checked){background:var(--word-bg); border-color:var(--word);}
+.opt:has(input:focus-visible){outline:3px solid var(--macro); outline-offset:2px;}
+.done .opt{cursor:default;}
+.done .opt.ok{background:var(--bridge-bg); border-color:var(--bridge);}
+.done .opt.ng{background:var(--corp-bg); border-color:var(--corp);}
+.opt .mk{margin-left:auto; flex:none; font-weight:900; font-size:13px; white-space:nowrap;}
+.opt.ok .mk{color:var(--bridge);} .opt.ng .mk{color:var(--corp);}
+.exp{display:none; margin-top:10px; background:var(--sun-bg); border:2px solid var(--edge); border-radius:12px; padding:8px 12px; font-size:14.5px; line-height:1.65;}
+.done .exp{display:block;}
+.exp b{font-weight:900;}
+
+.actions{text-align:center; margin:26px 0 8px;}
+button{font:inherit; font-weight:900; font-size:17px; color:#1d1a17; background:var(--sun); border:3px solid #1d1a17; border-radius:999px; padding:10px 30px; box-shadow:4px 4px 0 var(--edge); cursor:pointer;}
+button:hover{transform:translate(1px,1px); box-shadow:3px 3px 0 var(--edge);}
+button.sm{font-size:14.5px; padding:6px 18px; box-shadow:3px 3px 0 var(--edge);}
+.warn{min-height:1.6em; color:var(--corp); font-weight:800; font-size:14.5px; margin-top:10px;}
+
+#result{display:none; border:4px solid var(--edge); border-radius:24px; background:var(--panel); box-shadow:6px 7px 0 var(--edge); padding:20px 22px; margin:8px 0 22px;}
+#result.on{display:block;}
+#result h2{font-size:16px; margin:0 0 4px; font-weight:900;}
+.score{font-size:44px; font-weight:900; line-height:1.2;}
+.score small{font-size:18px; color:var(--ink3);}
+.send{margin-top:14px; border-top:4px dashed var(--edge); padding-top:14px;}
+.send p{margin:0 0 8px; font-size:14.5px; font-weight:700;}
+textarea{width:100%; font:inherit; font-size:14px; line-height:1.6; color:var(--ink); background:var(--line2); border:2px solid var(--edge); border-radius:12px; padding:8px 10px; resize:vertical;}
+.btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; align-items:center;}
+.copied{font-size:13.5px; font-weight:800; color:var(--bridge);}
+
+footer{font-size:13px; color:var(--ink2); line-height:1.8; background:var(--panel); border:3px solid var(--edge); border-radius:18px; padding:16px 20px; margin-top:26px;}
+footer ul{margin:0; padding-left:1.3em;}
+noscript p{background:var(--corp-bg); border:3px solid var(--edge); border-radius:14px; padding:10px 14px; font-weight:800;}
+
+@media (max-width:560px){h1.title{font-size:22px;} .term{font-size:21px;} .score{font-size:36px;}}
+@media print{
+  body{background:#fff;} .wrap{max-width:none; padding:0;}
+  header.masthead{background:#fff; color:#000; box-shadow:none;} h1.title{text-shadow:none;}
+  fieldset.q,#result,.banner{box-shadow:none; break-inside:avoid;}
+  .actions,.btns{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="backlink" href="../seminar.html">&larr; ゼミ 資料ポータル</a>
+<a class="backlink" href="../seminar.html#extras" style="margin-left:6px">&larr; 1年生向け資料</a>
+
+<header class="masthead">
+  <div class="vol">1年生向け用語クイズ　第2回</div>
+  <h1 class="title">カラ売り、信用取引、機関投資家、コバンザメ投資、EDINET、うねり投資</h1>
+  <div class="meta"><span>全10問</span><span>4択</span><span>言葉の意味と仕組み</span></div>
+</header>
+
+<noscript><p>このページは採点に JavaScript を使います。ブラウザの設定で JavaScript を有効にしてください。</p></noscript>
+
+<div class="banner" id="banner">送られてきた回答結果の表示</div>
+
+<div id="result" aria-live="polite">
+  <h2>結果</h2>
+  <div class="score"><span id="pts">0</span><small> / 10問 正解</small></div>
+  <div class="send" id="send">
+    <p>下の文章を先生に送る。</p>
+    <textarea id="msg" rows="4" readonly></textarea>
+    <div class="btns">
+      <button type="button" class="sm" id="copy">コピーする</button>
+      <button type="button" class="sm" id="share" hidden>共有する</button>
+      <span class="copied" id="copied" role="status"></span>
+    </div>
+  </div>
+</div>
+
+<form id="quiz" novalidate>
+
+<fieldset class="q" data-a="3">
+  <legend><span class="qn">1</span><span class="term">カラ売り</span><span class="ask">取引の順番として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q1" value="1"><span class="l">A</span><span>先に買い、値上がりしたあとで売る</span></label>
+    <label class="opt"><input type="radio" name="q1" value="2"><span class="l">B</span><span>買った株を、長い期間持ち続ける</span></label>
+    <label class="opt"><input type="radio" name="q1" value="3"><span class="l">C</span><span>借りて先に売り、あとで買い戻して返す</span></label>
+    <label class="opt"><input type="radio" name="q1" value="4"><span class="l">D</span><span>同じ株を、同じ日に何度も売り買いする</span></label>
+  </div>
+  <div class="exp"><b>カラ売り</b>：持っていないものを借りて先に売り、あとで買い戻して返す取引。Aは現物買い、Dはデイトレード</div>
+</fieldset>
+
+<fieldset class="q" data-a="1">
+  <legend><span class="qn">2</span><span class="term">カラ売り</span><span class="ask">利益が出る場合として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q2" value="1"><span class="l">A</span><span>売ったあとに、株価が値下がりした場合</span></label>
+    <label class="opt"><input type="radio" name="q2" value="2"><span class="l">B</span><span>売ったあとに、株価が値上がりした場合</span></label>
+    <label class="opt"><input type="radio" name="q2" value="3"><span class="l">C</span><span>売ったあとも、株価が変わらなかった場合</span></label>
+    <label class="opt"><input type="radio" name="q2" value="4"><span class="l">D</span><span>株価の動きとは関係なく、いつでも</span></label>
+  </div>
+  <div class="exp"><b>利益が出る場合</b>：高く売って安く買い戻した差額が利益。値上がりした場合は損失。株価に上限がないので、損失にも上限がない</div>
+</fieldset>
+
+<fieldset class="q" data-a="2">
+  <legend><span class="qn">3</span><span class="term">ゲーム機の設例</span><span class="ask">借りたゲーム機を4万円で売り、あとで2万円で買い直して返した。手元に残る現金</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q3" value="1"><span class="l">A</span><span>0円</span></label>
+    <label class="opt"><input type="radio" name="q3" value="2"><span class="l">B</span><span>2万円</span></label>
+    <label class="opt"><input type="radio" name="q3" value="3"><span class="l">C</span><span>4万円</span></label>
+    <label class="opt"><input type="radio" name="q3" value="4"><span class="l">D</span><span>6万円</span></label>
+  </div>
+  <div class="exp"><b>手元に残る現金</b>：入ってくる4万円 − 出ていく2万円 ＝ 2万円。買い直しの値段が5万円なら、1万円の損失</div>
+</fieldset>
+
+<fieldset class="q" data-a="4">
+  <legend><span class="qn">4</span><span class="term">信用取引</span><span class="ask">意味として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q4" value="1"><span class="l">A</span><span>会社の信用力に点数を付ける仕組み</span></label>
+    <label class="opt"><input type="radio" name="q4" value="2"><span class="l">B</span><span>銀行からお金を借りて家を買う契約</span></label>
+    <label class="opt"><input type="radio" name="q4" value="3"><span class="l">C</span><span>買い物の代金を後払いにする仕組み</span></label>
+    <label class="opt"><input type="radio" name="q4" value="4"><span class="l">D</span><span>証券会社からお金や株を借りて行う売買</span></label>
+  </div>
+  <div class="exp"><b>信用取引</b>：証券会社からお金や株を借りて行う売買。カラ売りはこの一種。専用の口座が必要で、現金や株を担保として預ける。Aは格付け、Bは住宅ローン、Cはクレジットカード</div>
+</fieldset>
+
+<fieldset class="q" data-a="2">
+  <legend><span class="qn">5</span><span class="term">JTの株価</span><span class="ask">2026年11月の急落のきっかけ</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q5" value="1"><span class="l">A</span><span>決算での赤字の発表</span></label>
+    <label class="opt"><input type="radio" name="q5" value="2"><span class="l">B</span><span>ロシアの現地子会社を、一時的にロシア企業の管理下に置く大統領令</span></label>
+    <label class="opt"><input type="radio" name="q5" value="3"><span class="l">C</span><span>日本国内での、たばこ税の引き上げ</span></label>
+    <label class="opt"><input type="radio" name="q5" value="4"><span class="l">D</span><span>大株主による株の売却</span></label>
+  </div>
+  <div class="exp"><b>JTの急落</b>：11月5日の大統領令がきっかけ（報道ベース）。2営業日で 7,769円 → 5,269円。会社の業績とは別の出来事でも株価は動く</div>
+</fieldset>
+
+<fieldset class="q" data-a="3">
+  <legend><span class="qn">6</span><span class="term">機関投資家</span><span class="ask">説明として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q6" value="1"><span class="l">A</span><span>自分のお金で株を売り買いする個人</span></label>
+    <label class="opt"><input type="radio" name="q6" value="2"><span class="l">B</span><span>株の売買を取り次ぐ会社</span></label>
+    <label class="opt"><input type="radio" name="q6" value="3"><span class="l">C</span><span>年金・保険・投資信託など、集めた資金をまとめて運用する法人</span></label>
+    <label class="opt"><input type="radio" name="q6" value="4"><span class="l">D</span><span>証券取引所を運営する会社</span></label>
+  </div>
+  <div class="exp"><b>機関投資家</b>：年金基金、生命保険会社、投資信託の運用会社など。外国の機関投資家やファンドは「海外投資家」に区分。Aは個人投資家、Bは証券会社、Dは日本取引所グループ</div>
+</fieldset>
+
+<fieldset class="q" data-a="4">
+  <legend><span class="qn">7</span><span class="term">売買シェア</span><span class="ask">日本株の1か月の売買代金（2026年11月）で、最も割合が大きいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q7" value="1"><span class="l">A</span><span>個人投資家</span></label>
+    <label class="opt"><input type="radio" name="q7" value="2"><span class="l">B</span><span>国内の機関投資家</span></label>
+    <label class="opt"><input type="radio" name="q7" value="3"><span class="l">C</span><span>事業法人</span></label>
+    <label class="opt"><input type="radio" name="q7" value="4"><span class="l">D</span><span>海外投資家</span></label>
+  </div>
+  <div class="exp"><b>売買シェア</b>：海外投資家 約64%、個人投資家 約21%、証券会社の自己売買 約9%、国内の機関投資家 約4%（分母：売りと買いの合計 約372兆円、東京・名古屋の二市場）</div>
+</fieldset>
+
+<fieldset class="q" data-a="2">
+  <legend><span class="qn">8</span><span class="term">コバンザメ投資</span><span class="ask">説明として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q8" value="1"><span class="l">A</span><span>値下がりしそうな株を、借りて先に売る手法</span></label>
+    <label class="opt"><input type="radio" name="q8" value="2"><span class="l">B</span><span>大口の投資家の売買を公開情報で確かめ、あとから同じ銘柄を買う手法</span></label>
+    <label class="opt"><input type="radio" name="q8" value="3"><span class="l">C</span><span>1つの銘柄の上下の波を、くり返し取る手法</span></label>
+    <label class="opt"><input type="radio" name="q8" value="4"><span class="l">D</span><span>株主優待だけを、値動きの影響を受けずに受け取る手法</span></label>
+  </div>
+  <div class="exp"><b>コバンザメ投資</b>：大口の投資家のあとに付いていく手法。手がかりは大量保有報告書（保有割合が5%を超えたときに出す書類）。Aはカラ売り、Cはうねり投資、Dはクロス取引</div>
+</fieldset>
+
+<fieldset class="q" data-a="1">
+  <legend><span class="qn">9</span><span class="term">EDINET</span><span class="ask">説明として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q9" value="1"><span class="l">A</span><span>上場会社などが国に出した開示書類を、誰でも見られる金融庁のサイト</span></label>
+    <label class="opt"><input type="radio" name="q9" value="2"><span class="l">B</span><span>開示書類の数値を整理して渡す、民間の会社のサービス</span></label>
+    <label class="opt"><input type="radio" name="q9" value="3"><span class="l">C</span><span>株の売買の注文を受け付ける、取引所のシステム</span></label>
+    <label class="opt"><input type="radio" name="q9" value="4"><span class="l">D</span><span>株価のグラフを表示するアプリ</span></label>
+  </div>
+  <div class="exp"><b>EDINET（エディネット）</b>：金融庁が運営する開示書類のサイト。有価証券報告書や大量保有報告書を掲載。Bは EDINET DB。スクリーナーは EDINET DB と接続してデータを受け取る</div>
+</fieldset>
+
+<fieldset class="q" data-a="3">
+  <legend><span class="qn">10</span><span class="term">うねり投資</span><span class="ask">説明として正しいもの</span></legend>
+  <div class="opts">
+    <label class="opt"><input type="radio" name="q10" value="1"><span class="l">A</span><span>値上がりを続けている株を買い、長い期間持ち続ける手法</span></label>
+    <label class="opt"><input type="radio" name="q10" value="2"><span class="l">B</span><span>大口の投資家と同じ銘柄を、あとから買う手法</span></label>
+    <label class="opt"><input type="radio" name="q10" value="3"><span class="l">C</span><span>上下の波をくり返す銘柄を、谷の近くで買い、山の近くで売る手法</span></label>
+    <label class="opt"><input type="radio" name="q10" value="4"><span class="l">D</span><span>1日のうちに売り買いを終える手法</span></label>
+  </div>
+  <div class="exp"><b>うねり投資</b>：1つの銘柄の上下の波を、数か月単位でくり返し取る手法。例：JR東日本は直近1年で山と谷が3回ずつ。Bはコバンザメ投資、Dはデイトレード</div>
+</fieldset>
+
+<div class="actions" id="actions">
+  <button type="submit">採点する</button>
+  <div class="warn" id="warn" role="alert"></div>
+</div>
+</form>
+
+<footer>
+  <ul>
+    <li>出題範囲：1年生向け 第2回「カラ売り」、第3回「コバンザメ投資のスクリーナー」、第4回「うねり投資の銘柄スクリーナー」。数字は各ページの記載による</li>
+    <li>採点後は選び直し不可。やり直すときはページを再読み込み</li>
+    <li>回答はこのページから自動では送信されない。結果の文章を送った相手だけに伝わる</li>
+    <li>結果の文章に含まれるリンクを開くと、選んだ答えと正誤が表示される。氏名は含まれない</li>
+  </ul>
+</footer>
+
+</div>
+<script>
+(function(){
+  var form=document.getElementById('quiz'), qs=[].slice.call(form.querySelectorAll('fieldset.q'));
+  var L=['A','B','C','D'];
+  function show(code, fromLink){
+    var pts=0, parts=[];
+    qs.forEach(function(q,i){
+      var pick=+code[i], ans=+q.dataset.a, ok=pick===ans;
+      if(ok) pts++;
+      q.classList.add('done');
+      [].forEach.call(q.querySelectorAll('.opt'),function(o,j){
+        var inp=o.querySelector('input'); inp.checked=(j+1===pick); inp.disabled=true;
+        var mk=document.createElement('span'); mk.className='mk';
+        if(j+1===ans){o.classList.add('ok'); mk.textContent=ok?'○ 正解':'正解';}
+        else if(j+1===pick){o.classList.add('ng'); mk.textContent='× 選んだ答え';}
+        if(mk.textContent) o.appendChild(mk);
+      });
+      parts.push((i+1)+L[pick-1]+(ok?'○':'×'));
+    });
+    document.getElementById('pts').textContent=pts;
+    document.getElementById('result').classList.add('on');
+    document.getElementById('actions').style.display='none';
+    if(fromLink){
+      document.getElementById('banner').classList.add('on');
+      document.getElementById('send').style.display='none';
+    }else{
+      var url=location.href.split('#')[0]+'#r='+code;
+      var msg='1年生向け用語クイズ 第2回　'+pts+'/10問 正解\n回答：'+parts.join(' ')+'\n'+url;
+      var ta=document.getElementById('msg'); ta.value=msg;
+      var note=document.getElementById('copied');
+      document.getElementById('copy').onclick=function(){
+        function fb(){ta.focus(); ta.select(); try{document.execCommand('copy'); note.textContent='コピー済み';}catch(e){note.textContent='文章を選択して手動でコピー';}}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(function(){note.textContent='コピー済み';},fb);}else fb();
+      };
+      if(navigator.share){var sh=document.getElementById('share'); sh.hidden=false; sh.onclick=function(){navigator.share({text:msg}).catch(function(){});};}
+    }
+    document.getElementById('result').scrollIntoView({block:'start'});
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var code='', miss=[];
+    qs.forEach(function(q,i){var c=q.querySelector('input:checked'); if(c) code+=c.value; else miss.push(i+1);});
+    if(miss.length){document.getElementById('warn').textContent='未回答：問'+miss.join('、問'); return;}
+    show(code,false);
+  });
+  var m=/^#r=([1-4]{10})$/.exec(location.hash);
+  if(m) show(m[1],true);
+})();
+</script>
+</body>
+</html>
